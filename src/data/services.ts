@@ -16,14 +16,22 @@ export const serviceIcons: Record<string, string> = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" class="h-5 w-5"><path d="M4 12a8 8 0 0 1 14-5"/><path d="M18 4v4h-4"/><path d="M20 12a8 8 0 0 1-14 5"/><path d="M6 20v-4h4"/></svg>',
   facilitation:
     '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" class="h-5 w-5"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></svg>',
+  // Not a services-collection entry: the standalone in-house workshops page
+  // (its own card on the Services page, see ServicesPageContent.astro).
+  workshops:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3h-6"/></svg>',
 };
 
-const servicesEn = [
+// A card item is plain text, or a label that links to a standalone page
+// (resolved to a locale-aware URL in ServicesPageContent.astro).
+export type ServiceItem = string | { label: string; page: "workshops" };
+
+const servicesEn: { icon: string; name: string; blurb: string; items: ServiceItem[] }[] = [
   {
     icon: "training",
     name: "Training",
     blurb: "Kanban, Flight Levels and Scrum courses, in-person in Berlin, live online, or self-paced.",
-    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "In-house delivery"],
+    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", { label: "In-house delivery", page: "workshops" }],
   },
   {
     icon: "coaching",
@@ -51,12 +59,12 @@ const servicesEn = [
 // ("Training - Kanban, ... - in-person..."); split apart here into the two
 // fields, with the em dashes converted to commas/full stops per CLAUDE.md's
 // house style.
-const servicesDe = [
+const servicesDe: { icon: string; name: string; blurb: string; items: ServiceItem[] }[] = [
   {
     icon: "training",
     name: "Training",
     blurb: "Kanban-, Flight Levels- und Scrum-Kurse, vor Ort in Berlin, live online oder im Selbststudium.",
-    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "Inhouse-Training"],
+    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", { label: "Inhouse-Training", page: "workshops" }],
   },
   {
     icon: "coaching",

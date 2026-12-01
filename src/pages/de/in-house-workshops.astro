@@ -1,0 +1,15 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import WorkshopsPageContent from "@/components/pages/WorkshopsPageContent.astro";
+
+const copy = (await getEntry("workshops-page", "de"))!.data;
+---
+
+<BaseLayout
+  title={copy.metaTitle}
+  description={copy.metaDescription}
+  translations={{ en: "/in-house-workshops", de: "/de/in-house-workshops" }}
+>
+  <WorkshopsPageContent copy={copy} />
+</BaseLayout>

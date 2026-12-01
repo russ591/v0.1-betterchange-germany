@@ -463,6 +463,43 @@ const courseFaqs = defineCollection({
   }),
 });
 
+// The standalone /in-house-workshops page (and /de/in-house-workshops): one
+// file per locale, all of the page's copy. Long-form and story-led, so it is
+// not a services-collection entry. `navLabel` is the short name used in the
+// Services menu and on the Services page card; `lead` is also the card text.
+const workshopsPage = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/workshops-page" }),
+  schema: z.object({
+    metaTitle: z.string(),
+    metaDescription: z.string(),
+    navLabel: z.string(),
+    heading: z.string(),
+    lead: z.string(),
+    ctaLabel: z.string(),
+    heroImageAlt: z.string(),
+    stuckHeading: z.string(),
+    stuck: z.array(z.string()),
+    daysHeading: z.string(),
+    days: z.array(z.string()),
+    leaveHeading: z.string(),
+    leave: z.array(z.string()),
+    howWeWorkHeading: z.string(),
+    howWeWork: z.array(z.string()),
+    leadsHeading: z.string(),
+    leads: z.array(z.string()),
+    teamHeading: z.string(),
+    team: z.array(z.string()),
+    teamLinkLabel: z.string(),
+    profileImageAlt: z.string(),
+    startHeading: z.string(),
+    start: z.array(z.string()),
+    startEmailPrefix: z.string(),
+    email: z.string(),
+    faqHeading: z.string(),
+    faq: z.array(z.object({ question: z.string(), answer: z.string() })),
+  }),
+});
+
 export const collections = {
   "course-faqs": courseFaqs,
   "training-categories": trainingCategory,
@@ -480,4 +517,5 @@ export const collections = {
   "thank-you-page": thankYouPage,
   "register-thank-you-page": registerThankYouPage,
   "not-found-page": notFoundPage,
+  "workshops-page": workshopsPage,
 };
