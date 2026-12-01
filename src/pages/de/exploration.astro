@@ -1,0 +1,11 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ExplorationPageContent from "@/components/pages/ExplorationPageContent.astro";
+
+const copy = (await getEntry("exploration-page", "de"))!.data;
+---
+
+<BaseLayout title={copy.metaTitle} description={copy.metaDescription} translations={{ en: "/exploration", de: "/de/exploration" }}>
+  <ExplorationPageContent copy={copy} />
+</BaseLayout>

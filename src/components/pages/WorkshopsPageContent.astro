@@ -13,6 +13,8 @@ import ConversationWidget from "@/components/ConversationWidget.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import FaqAccordion from "@/components/FaqAccordion.astro";
+import LinkedText from "@/components/LinkedText.astro";
+import { pageLinks } from "@/data/pageLinks";
 import { faqPageSchema } from "@/lib/faqSchema";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import kanbanBoard from "@/assets/workshops/russ-hill-kanban-board.jpg";
@@ -107,7 +109,13 @@ const prose = "text-[length:var(--text-body)] leading-relaxed text-neutral-600";
   <div
     class="max-w-3xl rounded-[var(--radius-card)] border border-l-4 border-neutral-200 border-l-lime bg-surface p-6 shadow-card sm:p-8"
   >
-    {copy.leads.map((paragraph) => <p class={prose}>{paragraph}</p>)}
+    {
+      copy.leads.map((paragraph) => (
+        <p class={prose}>
+          <LinkedText text={paragraph} links={pageLinks(locale)} />
+        </p>
+      ))
+    }
   </div>
 </Section>
 
