@@ -18,7 +18,7 @@ Last updated: 2026-12-01, after PR #74 (workshops page booking form). "Live" mea
 
 - **Open PRs:** none.
 - **To check on Netlify:** `node scripts/check-live-redirects.mjs <url>` passed on the #73 preview (292 checks), so run it once on production; one contact-form test and one booking-form test (forms cannot be tested from here); Rich Results Test on a Kanban, a Flight Levels and the workshops page.
-- **Waiting on Russ:** whether the registration emails (signature, reply-to, owner notifications, Gmail sender) move from russ@betterchange-consulting.de to the .com address; three AGB figures that differ from the FAQ wording (PR #54); saved pages, theme and plugin list for the .com switcher.
+- **Waiting on Russ:** three AGB figures that differ from the FAQ wording (PR #54); saved pages, theme and plugin list for the .com switcher.
 - **Not started:** 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles; a Google Calendar booking link for the form (an embed needs the Datenschutz updated first).
 - **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist.
 
@@ -31,7 +31,7 @@ Last updated: 2026-12-01, after PR #74 (workshops page booking form). "Live" mea
 
 ## Decisions
 
-- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; Russ's address is russ@betterchange-consulting.com, office@ stays on .de (the .com office@ goes to Denmark); his credential is "Kanban University Accredited Trainer"; Kanban courses are English only; no price on the workshops page.
+- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; every site address is on .de (russ@ and office@betterchange-consulting.de; the .com office@ goes to Denmark); his credential is "Kanban University Accredited Trainer"; Kanban courses are English only; no price on the workshops page.
 - **Navigation:** the workshops page is first in the Services menu, with its own card above the four services; schedule links go to `/training/#schedule`; the switcher shows a map pin and country name, never a flag or "DE"; on .com it links only to the .de site until the Italian and Dutch teams agree; `lg` is 960px.
 - **SEO:** `metaTitle` at most 45 characters, `metaDescription` at most 155 as a whole sentence, German articles and courses have their own German title; the Kanban and Flight Levels hubs target "training in Berlin" with no venue named until one is on record; the workshops page targets "in-house Kanban and flow workshops, Berlin" with FAQPage markup; every internal link, canonical, hreflang, sitemap URL and redirect target ends in a slash.
 

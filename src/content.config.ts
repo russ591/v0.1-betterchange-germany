@@ -484,6 +484,7 @@ const workshopsPage = defineCollection({
       subject: z.string(),
       emailLabel: z.string(),
       messageLabel: z.string(),
+      note: z.string(),
       submitLabel: z.string(),
       sendingLabel: z.string(),
       successMessage: z.string(),
