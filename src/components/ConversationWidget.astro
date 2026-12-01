@@ -14,14 +14,13 @@
 // button is replaced by a plain link to the contact page.
 import type { CollectionEntry } from "astro:content";
 import Button from "@/components/Button.astro";
+import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
 
 interface Props {
   /** Unique per instance on a page: ids of the panel and the fields. */
   id: string;
   label: string;
   conversation: CollectionEntry<"workshops-page">["data"]["conversation"];
-  /** Address named in the error message. */
-  email: string;
   consentLabel: string;
   honeypotLabel: string;
   /** The existing Netlify form this posts to: "contact" or "contact-de". */
@@ -31,7 +30,7 @@ interface Props {
   locale: string;
 }
 
-const { id, label, conversation, email, consentLabel, honeypotLabel, formName, contactHref, locale } = Astro.props;
+const { id, label, conversation, consentLabel, honeypotLabel, formName, contactHref, locale } = Astro.props;
 const panelId = `${id}-panel`;
 const inputClass = "mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 bg-surface px-4 py-2.5";
 // What Russ sees as the subject in his inbox, whatever language the page is in.
@@ -45,12 +44,11 @@ const inboxSubject = "30-minute conversation: in-house workshops";
   data-locale={locale}
   data-sending={conversation.sendingLabel}
   data-submit={conversation.submitLabel}
-  data-error={conversation.errorMessage.replace("{email}", email)}
+  data-error={conversation.errorMessage}
 >
   <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
     <Button href={contactHref} variant="primary" data-conversation-fallback>{label}</Button>
     <Button variant="primary" hidden aria-expanded="false" aria-controls={panelId} data-conversation-toggle>{label}</Button>
-    <slot />
   </div>
 
   <div
@@ -75,10 +73,7 @@ const inboxSubject = "30-minute conversation: in-house workshops";
         <label for={`${id}-remarks`} class="block text-[length:var(--text-small)] font-medium">{conversation.messageLabel}</label>
         <textarea id={`${id}-remarks`} name="remarks" rows="4" class={inputClass}></textarea>
       </div>
-      <label class="flex items-start gap-2 text-[length:var(--text-caption)] text-neutral-600">
-        <input type="checkbox" name="consent" required class="mt-1" />
-        {consentLabel}
-      </label>
+      <ConsentCheckbox label={consentLabel} name="consent" />
       <p data-conversation-error role="alert" hidden class="text-[length:var(--text-small)] font-medium text-red-700"></p>
       <button
         type="submit"

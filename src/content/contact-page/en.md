@@ -18,6 +18,6 @@ honeypotLabel: "Don't fill this out if you're human:"
 nameLabel: Name
 emailLabel: Email
 messageLabel: Tell us what you're working on
-consentLabel: I agree to my data being used to respond to this enquiry, in line with the privacy policy.
+consentLabel: "I agree to my data being used to respond to this enquiry, in line with the [privacy policy](privacy)."
 submitLabel: Send message
 ---

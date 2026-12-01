@@ -279,7 +279,7 @@ export const en = {
   "register.apply": "Apply",
   "register.anythingWeShouldKnow": "Anything we should know? (optional)",
   "register.consentLabel":
-    "I agree to my data being used to process this registration, in line with the privacy policy.",
+    "I agree to my data being used to process this registration, in line with the [privacy policy](privacy).",
   "register.confirmRegistration": "Confirm registration",
   // Sold-out/waitlist messaging, the meta description's verb phrase, the
   // price-breakdown offer line, and the discount-code JS feedback strings
@@ -583,7 +583,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "register.apply": "Anwenden",
   "register.anythingWeShouldKnow": "Sonstige Hinweise (optional)",
   "register.consentLabel":
-    "Ich bin damit einverstanden, dass meine Daten gemäß der Datenschutzerklärung zur Bearbeitung dieser Anmeldung verwendet werden.",
+    "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Bearbeitung dieser Anmeldung verwendet werden.",
   "register.confirmRegistration": "Anmeldung bestätigen",
 
   // Sold-out/waitlist messaging, the meta description's verb phrase, the

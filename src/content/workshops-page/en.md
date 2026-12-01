@@ -14,7 +14,7 @@ conversation:
   submitLabel: "Send request"
   sendingLabel: "Sending"
   successMessage: "Thank you. We'll be in touch by email with some calendar options for a 30-minute conversation."
-  errorMessage: "That didn't go through. Please try again, or email {email}."
+  errorMessage: "That didn't go through. Please try again, or use the contact page."
 heroImageAlt: "Russ Hill pointing at a Kanban board in a workshop"
 stuckHeading: "Where work gets stuck"
 stuck:
@@ -43,8 +43,6 @@ profileImageAlt: "Russ Hill running a workshop between two flipcharts"
 startHeading: "How to start"
 start:
   - "Start with a 30-minute conversation about what's going on. If a workshop makes sense, we'll put together a short outline for your situation. The most useful thing you can bring is real data: a three-to-six-month export from your tracker (item, type, start date, done date) lets the groups work with their own numbers on day two. Nothing changes the mood in a room quite like discovering that its two-week items have an 85th percentile of seven weeks."
-startEmailPrefix: "or email"
-email: "russ@betterchange-consulting.de"
 faqHeading: "Questions people ask"
 faq:
   - question: "Is this a Kanban course?"
