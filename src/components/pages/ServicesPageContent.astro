@@ -8,6 +8,7 @@ import Button from "@/components/Button.astro";
 import InsightsArticleCard from "@/components/InsightsArticleCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import LinkedText from "@/components/LinkedText.astro";
 import { getServices, serviceIcons } from "@/data/services";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
@@ -99,7 +100,9 @@ const serviceLinks: Record<string, { href: string; label: string }> = {
             {i + 1}
           </span>
           <h3 class="mt-4 text-[length:var(--text-h4)]">{step.heading}</h3>
-          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{step.body}</p>
+          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">
+            <LinkedText text={step.body} links={pageLinks} />
+          </p>
         </div>
       ))
     }

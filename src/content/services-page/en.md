@@ -1,19 +1,19 @@
 ---
-metaDescription: "A European network of practitioners, not a large consultancy. Training, coaching, consulting and facilitation built around your situation."
+metaDescription: "Training, coaching and consulting that get work moving, from a single team to the whole organisation, without a reorg. Based in Berlin, in English."
 heroEyebrow: What we do
-heroHeading: Real support, from people who've done the work
-heroBody: Better Change is a European network of practitioners, not a large consultancy. Training, coaching, consulting and facilitation, built around your actual situation.
+heroHeading: We help organisations get work moving
+heroBody: "Without a reorg, and without adopting yet another method. Better Change is a European network of practitioners, not a large consultancy. In Germany we're based in Berlin and work with organisations where work gets stuck, inside a team, between teams or across the whole organisation. Workshops and training are delivered in English, with German to fall back on when it helps."
 servicesEyebrow: Services
 servicesHeading: Four ways we work with you
-howItWorksEyebrow: How it works
-howItWorksHeading: What an engagement looks like
+howItWorksEyebrow: Where to start
+howItWorksHeading: Understand it, change it, make it stick
 steps:
-  - heading: Discover
-    body: A conversation about where you're stuck, the team, the leadership layer, or the wider organisation, and what "better" would actually look like.
-  - heading: Design
-    body: We shape the right mix of training, coaching or facilitation for your situation, rather than defaulting to a fixed package.
-  - heading: Deliver
-    body: Hands-on work with your teams and leaders, in Berlin, on site, or online, for as long as the change needs to stick.
+  - heading: Understand
+    body: "Before anything changes, we find out what's really going on. That starts with a conversation, and often continues with The Exploration: workshops, one-to-ones and a culture profile, from an express version over about a week to a thorough one that covers every team."
+  - heading: Change
+    body: "Then we change the system, not the org chart. An [in-house flow workshop](workshops) gets people designing their own system in two days, and Flight Levels design connects the work across teams, portfolios and strategy."
+  - heading: Make it stick
+    body: "Coaching for teams, leaders and coaches keeps it going, often as an ongoing programme such as two days a month. Certified training, in Berlin or in-house, can come with follow-up coaching on real work."
 insightsEyebrow: From our insights
 insightsHeading: Written by the people doing the work
 ---

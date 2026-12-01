@@ -1,26 +1,22 @@
 ---
-# Phase B: reviewed, approved German copy from the translation draft's
-# "Services page - UPDATED to match current live content" table
-# (betterchange-de-translation-draft-homepage-services.md), redone by the
-# Fellow reviewer after the earlier draft's services-page section turned
-# out to be stale. metaDescription reuses heroBody's translation since both
-# fields are the same English sentence in services-page/en.md. Em dashes in
-# the draft's step bodies converted to commas per CLAUDE.md's house style.
-metaDescription: "Ein europäisches Netzwerk von Praktiker:innen, keine große Unternehmensberatung. Training, Coaching, Consulting und Facilitation, passend zur Situation."
+# Copy rewritten 2026-12-01 (Russ). Step bodies may carry a link written
+# [text](key); the only key the page offers is `workshops` (the in-house
+# workshops page), and an unknown key fails the build.
+metaDescription: "Training, Coaching und Consulting, die Arbeit in Fluss bringen, vom Team bis zur ganzen Organisation, ohne Reorganisation. Aus Berlin, auf Englisch."
 heroEyebrow: "Was wir tun"
-heroHeading: "Echte Unterstützung von Menschen, die es selbst gemacht haben"
-heroBody: "Better Change ist ein europäisches Netzwerk von Praktiker:innen, keine große Unternehmensberatung. Training, Coaching, Consulting und Facilitation, ausgerichtet an der tatsächlichen Situation."
+heroHeading: "Wir helfen Organisationen, Arbeit in Fluss zu bringen"
+heroBody: "Ohne Reorganisation und ohne schon wieder eine neue Methode einzuführen. Better Change ist ein europäisches Netzwerk von Praktiker:innen, keine große Unternehmensberatung. In Deutschland sitzen wir in Berlin und arbeiten mit Organisationen, in denen Arbeit hängen bleibt, innerhalb eines Teams, zwischen Teams oder in der ganzen Organisation. Workshops und Trainings finden auf Englisch statt, mit Deutsch als Rückfallebene, wenn es hilft."
 servicesEyebrow: "Leistungen"
 servicesHeading: "Vier Wege der Zusammenarbeit"
-howItWorksEyebrow: "Ablauf"
-howItWorksHeading: "Wie eine Zusammenarbeit abläuft"
+howItWorksEyebrow: "Der Einstieg"
+howItWorksHeading: "Verstehen, verändern, verankern"
 steps:
   - heading: "Verstehen"
-    body: "Ein Gespräch darüber, wo es hakt, im Team, auf Führungsebene oder in der gesamten Organisation, und wie „besser\" konkret aussehen würde."
-  - heading: "Gestalten"
-    body: "Wir entwickeln die passende Mischung aus Training, Coaching oder Facilitation für die jeweilige Situation, statt auf ein starres Paket zurückzugreifen."
-  - heading: "Umsetzen"
-    body: "Praxisnahe Arbeit mit Teams und Führungskräften, in Berlin, vor Ort oder online, so lange, wie es braucht, damit die Veränderung nachhaltig wirkt."
+    body: "Bevor sich etwas ändert, finden wir heraus, was wirklich los ist. Am Anfang steht ein Gespräch, oft folgt die Exploration: Workshops, Einzelgespräche und ein Kulturprofil, von einer Express-Version über etwa eine Woche bis zu einer gründlichen Variante, die alle Teams einbezieht."
+  - heading: "Verändern"
+    body: "Dann verändern wir das System, nicht das Organigramm. Ein [Inhouse-Workshop](workshops) bringt Teams in zwei Tagen dazu, ihr eigenes System zu entwerfen, und Flight-Levels-Design verbindet die Arbeit über Teams, Portfolios und Strategie hinweg."
+  - heading: "Verankern"
+    body: "Coaching für Teams, Führungskräfte und Coaches sorgt dafür, dass es hält, oft als fortlaufendes Programm, etwa zwei Tage im Monat. Zertifizierte Trainings, in Berlin oder inhouse, lassen sich mit begleitendem Coaching an echter Arbeit verbinden."
 insightsEyebrow: "Aus unseren Insights"
 insightsHeading: "Geschrieben von den Menschen, die die Arbeit machen"
 ---
