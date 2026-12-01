@@ -476,6 +476,19 @@ const workshopsPage = defineCollection({
     heading: z.string(),
     lead: z.string(),
     ctaLabel: z.string(),
+    // The little request form that opens under each "Book a 30-minute
+    // conversation" button (ConversationWidget.astro). `errorMessage` may
+    // contain {email}, replaced with `email` below.
+    conversation: z.object({
+      subjectLabel: z.string(),
+      subject: z.string(),
+      emailLabel: z.string(),
+      messageLabel: z.string(),
+      submitLabel: z.string(),
+      sendingLabel: z.string(),
+      successMessage: z.string(),
+      errorMessage: z.string(),
+    }),
     heroImageAlt: z.string(),
     stuckHeading: z.string(),
     stuck: z.array(z.string()),

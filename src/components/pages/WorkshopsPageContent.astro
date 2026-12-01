@@ -5,10 +5,11 @@
 // standalone, story-led page (not a services-collection entry): hero with the
 // lead and a button, sections in the order of the copy, the FAQ, and the
 // site's usual closing banner.
-import type { CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
 import Button from "@/components/Button.astro";
+import ConversationWidget from "@/components/ConversationWidget.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import FaqAccordion from "@/components/FaqAccordion.astro";
@@ -27,6 +28,19 @@ const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 
 const contactHref = withSlash(`${prefix}/contact`);
+// The widget reuses the contact form's own consent and honeypot wording and
+// posts to that form (see ConversationWidget.astro).
+const contact = (await getEntry("contact-page", locale))!.data;
+const widgetProps = {
+  label: copy.ctaLabel,
+  conversation: copy.conversation,
+  email: copy.email,
+  consentLabel: contact.consentLabel,
+  honeypotLabel: contact.honeypotLabel,
+  formName: locale === "de" ? "contact-de" : "contact",
+  contactHref,
+  locale,
+};
 const profileHref = withSlash(`${prefix}/about/russell-hill`);
 const prose = "text-[length:var(--text-body)] leading-relaxed text-neutral-600";
 ---
@@ -34,12 +48,12 @@ const prose = "text-[length:var(--text-body)] leading-relaxed text-neutral-600";
 <Breadcrumbs items={[{ label: t("nav.services"), href: withSlash(`${prefix}/services`) }, { label: copy.navLabel }]} />
 
 <Section class="bg-mist-light">
-  <div class="grid items-center gap-10 md:grid-cols-[1.1fr_1fr] md:gap-14">
-    <div>
+  <div class="grid items-start gap-10 md:grid-cols-[1.1fr_1fr] md:gap-14">
+    <div class="md:pt-8">
       <h1 class="text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">{copy.heading}</h1>
       <p class="mt-6 max-w-xl text-[length:var(--text-body)] text-neutral-600">{copy.lead}</p>
       <div class="mt-8">
-        <Button href={contactHref} variant="primary">{copy.ctaLabel}</Button>
+        <ConversationWidget id="hero" {...widgetProps} />
       </div>
     </div>
     <Image
@@ -121,12 +135,13 @@ const prose = "text-[length:var(--text-body)] leading-relaxed text-neutral-600";
 <Section heading={copy.startHeading}>
   <div class="max-w-3xl">
     {copy.start.map((paragraph) => <p class={prose}>{paragraph}</p>)}
-    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-      <Button href={contactHref} variant="primary">{copy.ctaLabel}</Button>
-      <span class="text-[length:var(--text-body)] text-neutral-600">
-        {copy.startEmailPrefix}
-        <a href={`mailto:${copy.email}`} class="font-semibold text-ink underline underline-offset-4">{copy.email}</a>
-      </span>
+    <div class="mt-8">
+      <ConversationWidget id="start" {...widgetProps}>
+        <span class="text-[length:var(--text-body)] text-neutral-600">
+          {copy.startEmailPrefix}
+          <a href={`mailto:${copy.email}`} class="font-semibold text-ink underline underline-offset-4">{copy.email}</a>
+        </span>
+      </ConversationWidget>
     </div>
   </div>
 </Section>

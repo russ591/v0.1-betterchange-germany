@@ -1,11 +1,13 @@
 ---
 interface Props {
-  href: string;
+  /** Omit for a real <button type="button"> (e.g. one that opens a panel). */
+  href?: string;
   variant?: "primary" | "secondary" | "link";
   class?: string;
+  [attr: string]: unknown;
 }
 
-const { href, variant = "primary", class: className = "" } = Astro.props;
+const { href, variant = "primary", class: className = "", ...attrs } = Astro.props;
 
 const base = "inline-flex items-center gap-2 cursor-pointer font-semibold transition-colors";
 const variants = {
@@ -15,15 +17,24 @@ const variants = {
     "rounded-control border border-ink px-6 py-3 text-ink hover:bg-ink hover:text-surface rounded-[var(--radius-control)]",
   link: "text-ink underline-offset-4 hover:underline",
 };
+const classes = `${base} ${variants[variant]} ${className}`;
 ---
 
-<a href={href} class={`${base} ${variants[variant]} ${className}`}>
-  <slot />
-  {
-    variant === "link" && (
-      <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
-        →
-      </span>
-    )
-  }
-</a>
+{
+  href ? (
+    <a href={href} class={classes} {...attrs}>
+      <slot />
+      {
+        variant === "link" && (
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
+            →
+          </span>
+        )
+      }
+    </a>
+  ) : (
+    <button type="button" class={classes} {...attrs}>
+      <slot />
+    </button>
+  )
+}
