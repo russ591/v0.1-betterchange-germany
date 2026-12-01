@@ -1,0 +1,39 @@
+# Site status: betterchange-consulting.de
+
+Last updated: 2026-12-01, after PR #72 (this page). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+
+## Live
+
+- **Site:** Astro on Netlify, English and German (`/de/`), 491 pages: home, services, the training hub (which is the full schedule), 6 category hubs, 22 courses with self-paced pages, registration, About with Fellow profiles, contact, legal pages.
+- **Insights:** 181 English articles, 134 translated; `/de/insights` lists all and falls back to the English page.
+- **Training:** 13 dated sessions booked here (Berlin), 19 on partner sites, 4 self-paced; 3 marked closed; no German-language session scheduled; Flight Levels has 3-for-2.
+- **Registration:** per-locale Netlify Forms, bilingual confirmation email, Lexware invoice, bank transfer only.
+- **Network switcher:** .com, Italy and the Netherlands link live; Spain and Sweden "coming soon".
+- **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
+- **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
+- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec).
+
+## In progress
+
+- **Open PRs:** none.
+- **To check on Netlify (no access from here):** `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban and a Flight Levels page.
+- **Waiting on Russ:** three AGB figures that differ from the approved FAQ wording (PR #54); saved pages, theme and plugin list for the .com site switcher.
+- **Not started:** 158 English descriptions that still end in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles.
+- **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist.
+
+## Analytics and tracking
+
+- **Netlify Web Analytics:** server-side from CDN logs; no script, cookies or consent banner (Datenschutz, section 2).
+- **Google Search Console:** 3 Oct to 18 Nov 2026 gave 13,610 impressions, 45 clicks, average position 44, the baseline for the November SEO work. Verification method not in the repo.
+- **Nothing else:** no Google Analytics, tag manager, pixels or third-party embeds on public pages; fonts are self-hosted. Any new tracker needs the Datenschutz updated first.
+- **Data collected:** Netlify Forms submissions, emailed via Google Workspace SMTP.
+
+## Decisions
+
+- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; Kanban courses are English only.
+- **Navigation:** schedule links go to `/training/#schedule`; the switcher shows a map pin and country name, never a flag or "DE"; on .com it links only to the .de site until the Italian and Dutch teams agree; `lg` is 960px.
+- **SEO:** `metaTitle` at most 45 characters, `metaDescription` at most 155 as a whole sentence, German articles and courses have their own German title; the Kanban and Flight Levels hubs target "training in Berlin" with no venue named until one is on record; every internal link, canonical, hreflang, sitemap URL and redirect target ends in a slash.
+
+## Keeping this page current
+
+Update it in the same PR, before asking to merge: move finished work to "Live", record new decisions or analytics changes, refresh counts, set the date and latest PR number. Self-merging daily sync PRs are exempt. Keep it to one page; replace stale lines rather than adding.
