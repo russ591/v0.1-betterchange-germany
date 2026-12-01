@@ -17,7 +17,7 @@ Last updated: 2026-12-01, after PR #73 (in-house workshops page). "Live" means m
 ## In progress
 
 - **Open PRs:** none.
-- **To check on Netlify (no access from here):** `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban, a Flight Levels and the workshops page.
+- **To check on Netlify:** `node scripts/check-live-redirects.mjs <url>` passed on the #73 deploy preview (292 checks, 0 failed; preview URLs are reachable from here), so run it once on production; one contact-form test (its thank-you redirect changed; forms cannot be tested from here); Rich Results Test on a Kanban, a Flight Levels and the workshops page.
 - **Waiting on Russ:** the workshops page's email (`russ@betterchange.consulting`, a different domain from the site's) and its "Kanban University Accredited Trainer" wording (profile says "KU Certified Trainer"); three AGB figures that differ from the FAQ wording (PR #54); saved pages, theme and plugin list for the .com switcher.
 - **Not started:** 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles.
 - **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist.
