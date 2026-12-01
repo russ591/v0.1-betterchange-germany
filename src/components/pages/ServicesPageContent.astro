@@ -1,7 +1,7 @@
 ---
 // Shared body for /services (English) and /de/services (German) -- see
 // CategoryPageContent.astro for the same split pattern.
-import type { CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 import Section from "@/components/Section.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
 import Button from "@/components/Button.astro";
@@ -21,6 +21,14 @@ const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 const services = getServices(locale);
+
+// The standalone in-house workshops page has its own card, above the grid of
+// the four services (so "Four ways we work with you" stays true): its name and
+// text come from that page's own content, and the "In-house delivery" item on
+// the Training card links to it too.
+const workshops = (await getEntry("workshops-page", locale))!.data;
+const workshopsHref = withSlash(`${prefix}/in-house-workshops`);
+const pageLinks = { workshops: workshopsHref };
 
 // Each card is a whole-card link (see ServiceCard.astro) to that service's
 // own /services/<slug> detail page -- the hub at /training is still one
@@ -55,6 +63,12 @@ const serviceLinks: Record<string, { href: string; label: string }> = {
   </div>
 </Section>
 
+<Section class="!pb-0">
+  <ServiceCard name={workshops.navLabel} blurb={workshops.lead} href={workshopsHref}>
+    <Fragment slot="icon" set:html={serviceIcons.workshops} />
+  </ServiceCard>
+</Section>
+
 <Section eyebrow={copy.servicesEyebrow} heading={copy.servicesHeading}>
   <div class="grid gap-6 sm:grid-cols-2">
     {
@@ -62,7 +76,7 @@ const serviceLinks: Record<string, { href: string; label: string }> = {
         <ServiceCard
           name={service.name}
           blurb={service.blurb}
-          items={service.items}
+          items={service.items.map((item) => (typeof item === "string" ? item : { label: item.label, href: pageLinks[item.page] }))}
           href={serviceLinks[service.icon].href}
           learnLabel={serviceLinks[service.icon].label}
         >

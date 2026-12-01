@@ -1,39 +1,56 @@
 ---
 import { resolveLocale, useTranslations } from "@/i18n/utils";
 
+// A list item is plain text, or a label with its own link (the Training card's
+// "In-house delivery" points at the in-house workshops page).
+interface CardItem {
+  label: string;
+  href?: string;
+}
+
 interface Props {
   name: string;
-  items?: string[];
+  items?: (string | CardItem)[];
   blurb?: string;
   href?: string;
   learnLabel?: string;
+  class?: string;
 }
 
 const t = useTranslations(resolveLocale(Astro.currentLocale));
-const { name, items, blurb, href, learnLabel = t("cta.learnMore") } = Astro.props;
+const { name, items, blurb, href, learnLabel = t("cta.learnMore"), class: className = "" } = Astro.props;
+const listItems = items?.map((item): CardItem => (typeof item === "string" ? { label: item } : item));
 // Whole-card link (same pattern as the training category cards on
-// /training) rather than just the "Learn more" line -- with the entire
-// card already a link, that line becomes plain text underneath it, group-hover
-// underlined, instead of a second, nested <a>.
-const Tag = href ? "a" : "div";
+// /training), done as a stretched link: the heading's own <a> covers the card
+// with an ::after overlay, so the whole card is clickable while an item can
+// still carry a link of its own (a nested <a> inside a card-sized <a> would be
+// invalid HTML). The "Learn more" line stays plain text under that link,
+// group-hover underlined.
 ---
 
-<Tag
-  href={href}
-  class="group flex flex-col rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-8 shadow-card transition-shadow hover:shadow-card-hover"
+<div
+  class={`group relative flex flex-col rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-8 shadow-card transition-shadow hover:shadow-card-hover ${className}`}
 >
   <span aria-hidden="true" class="blob-dot flex h-11 w-11 items-center justify-center bg-lime">
     <slot name="icon" />
   </span>
-  <h3 class="mt-4 text-[length:var(--text-h4)]">{name}</h3>
+  <h3 class="mt-4 text-[length:var(--text-h4)]">
+    {href ? <a href={href} class="after:absolute after:inset-0 after:content-['']">{name}</a> : name}
+  </h3>
   {blurb && <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{blurb}</p>}
   {
-    items && (
+    listItems && (
       <ul class="mt-4 space-y-2 text-[length:var(--text-small)] text-neutral-600">
-        {items.map((item) => (
+        {listItems.map((item) => (
           <li class="flex items-start gap-2">
             <span aria-hidden="true" class="blob-dot mt-2 h-1.5 w-1.5 shrink-0 bg-lime" />
-            {item}
+            {item.href ? (
+              <a href={item.href} class="relative z-10 font-semibold text-ink underline underline-offset-4">
+                {item.label}
+              </a>
+            ) : (
+              item.label
+            )}
           </li>
         ))}
       </ul>
@@ -46,4 +63,4 @@ const Tag = href ? "a" : "div";
       </span>
     )
   }
-</Tag>
+</div>

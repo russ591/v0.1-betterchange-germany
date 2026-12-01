@@ -3,16 +3,22 @@
 // Header.astro, which wraps this in a `.group` exactly like Training's
 // mega-menu, so the same group-hover/group-focus-within CSS opens it --
 // no JS needed). Deliberately plainer than TrainingMegaMenuDesktop.astro:
-// a flat list of the 4 service pages, icon + label only, no columns, no
+// a flat list (the in-house workshops page first, then the 4 service pages),
+// icon + label only, no columns, no
 // descriptions, no "not sure where to start" panel -- these pages don't
 // have the course-level depth underneath them that Training's menu needs
 // to surface.
+import { getEntry } from "astro:content";
 import { getServices } from "@/data/services";
 import { servicesNavIcons } from "@/data/servicesNavIcons";
-import { resolveLocale } from "@/i18n/utils";
+import { resolveLocale, withSlash } from "@/i18n/utils";
 
 const locale = resolveLocale(Astro.currentLocale);
 const services = getServices(locale);
+const prefix = locale === "de" ? "/de" : "";
+// First item: the standalone in-house workshops page (locale-aware, unlike the
+// English-only service pages below), named by that page's own content.
+const workshops = (await getEntry("workshops-page", locale))!.data;
 
 // English-only for now, same graceful-fallback rule as
 // ServicesPageContent.astro's own serviceLinks: none of the 4
@@ -34,6 +40,17 @@ const hrefs: Record<string, string> = {
 >
   <div class="w-60 pt-3">
     <div class="flex flex-col gap-0.5 rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-2 shadow-card-hover">
+      <a
+        href={withSlash(`${prefix}/in-house-workshops`)}
+        class="flex items-center gap-2.5 rounded-[var(--radius-control)] px-3 py-2.5 text-[length:var(--text-small)] font-medium text-ink transition-colors hover:bg-mist-light"
+      >
+        <span
+          aria-hidden="true"
+          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime [&_svg]:h-3.5 [&_svg]:w-3.5"
+          set:html={servicesNavIcons.workshops}
+        />
+        {workshops.navLabel}
+      </a>
       {
         services.map((service) => (
           <a
