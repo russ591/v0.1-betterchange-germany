@@ -14,6 +14,7 @@
 // button is replaced by a plain link to the contact page.
 import type { CollectionEntry } from "astro:content";
 import Button from "@/components/Button.astro";
+import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
 
 interface Props {
   /** Unique per instance on a page: ids of the panel and the fields. */
@@ -75,10 +76,7 @@ const inboxSubject = "30-minute conversation: in-house workshops";
         <label for={`${id}-remarks`} class="block text-[length:var(--text-small)] font-medium">{conversation.messageLabel}</label>
         <textarea id={`${id}-remarks`} name="remarks" rows="4" class={inputClass}></textarea>
       </div>
-      <label class="flex items-start gap-2 text-[length:var(--text-caption)] text-neutral-600">
-        <input type="checkbox" name="consent" required class="mt-1" />
-        {consentLabel}
-      </label>
+      <ConsentCheckbox label={consentLabel} name="consent" />
       <p data-conversation-error role="alert" hidden class="text-[length:var(--text-small)] font-medium text-red-700"></p>
       <button
         type="submit"
