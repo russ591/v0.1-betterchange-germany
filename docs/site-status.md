@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-01, after PR #75 (privacy links on consent ticks). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-01, after PR #75 (privacy links on consent ticks; no email on the workshops page). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -31,7 +31,7 @@ Last updated: 2026-12-01, after PR #75 (privacy links on consent ticks). "Live" 
 
 ## Decisions
 
-- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; every site address is on .de (russ@ and office@betterchange-consulting.de; the .com office@ goes to Denmark); his credential is "Kanban University Accredited Trainer"; Kanban courses are English only; no price on the workshops page; consent ticks link to `/datenschutz/` in a new tab.
+- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; every site address is on .de (russ@ and office@betterchange-consulting.de; the .com office@ goes to Denmark); his credential is "Kanban University Accredited Trainer"; Kanban courses are English only; no price and no email address on the workshops page (enquiries go through its form); consent ticks link to `/datenschutz/` in a new tab.
 - **Navigation:** the workshops page is first in the Services menu, with its own card above the four services; schedule links go to `/training/#schedule`; the switcher shows a map pin and country name, never a flag or "DE"; on .com it links only to the .de site until the Italian and Dutch teams agree; `lg` is 960px.
 - **SEO:** `metaTitle` at most 45 characters, `metaDescription` at most 155 as a whole sentence, German articles and courses have their own German title; the Kanban and Flight Levels hubs target "training in Berlin" with no venue named until one is on record; the workshops page targets "in-house Kanban and flow workshops, Berlin" with FAQPage markup; every internal link, canonical, hreflang, sitemap URL and redirect target ends in a slash.
 

@@ -34,7 +34,6 @@ const contact = (await getEntry("contact-page", locale))!.data;
 const widgetProps = {
   label: copy.ctaLabel,
   conversation: copy.conversation,
-  email: copy.email,
   consentLabel: contact.consentLabel,
   honeypotLabel: contact.honeypotLabel,
   formName: locale === "de" ? "contact-de" : "contact",
@@ -136,12 +135,7 @@ const prose = "text-[length:var(--text-body)] leading-relaxed text-neutral-600";
   <div class="max-w-3xl">
     {copy.start.map((paragraph) => <p class={prose}>{paragraph}</p>)}
     <div class="mt-8">
-      <ConversationWidget id="start" {...widgetProps}>
-        <span class="text-[length:var(--text-body)] text-neutral-600">
-          {copy.startEmailPrefix}
-          <a href={`mailto:${copy.email}`} class="font-semibold text-ink underline underline-offset-4">{copy.email}</a>
-        </span>
-      </ConversationWidget>
+      <ConversationWidget id="start" {...widgetProps} />
     </div>
   </div>
 </Section>

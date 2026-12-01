@@ -14,7 +14,7 @@ conversation:
   submitLabel: "Anfrage senden"
   sendingLabel: "Wird gesendet"
   successMessage: "Vielen Dank. Per E-Mail folgen ein paar Terminvorschläge für ein Gespräch von 30 Minuten."
-  errorMessage: "Das hat leider nicht geklappt. Bitte noch einmal versuchen oder eine E-Mail an {email} schreiben."
+  errorMessage: "Das hat leider nicht geklappt. Bitte noch einmal versuchen oder die Kontaktseite nutzen."
 heroImageAlt: "Russ Hill zeigt in einem Workshop auf ein Kanban-Board"
 stuckHeading: "Wo Arbeit hängen bleibt"
 stuck:
@@ -43,8 +43,6 @@ profileImageAlt: "Russ Hill moderiert einen Workshop zwischen zwei Flipcharts"
 startHeading: "So geht es los"
 start:
   - "Am Anfang steht ein Gespräch von 30 Minuten über die aktuelle Lage. Wenn ein Workshop sinnvoll ist, folgt ein kurzer Entwurf für die konkrete Situation. Am meisten helfen echte Daten: Ein Export aus dem Ticketsystem über drei bis sechs Monate (Aufgabe, Typ, Start- und Enddatum) erlaubt es den Gruppen, am zweiten Tag mit ihren eigenen Zahlen zu arbeiten. Kaum etwas verändert die Stimmung im Raum so sehr wie die Entdeckung, dass die eigenen Zwei-Wochen-Aufgaben beim 85. Perzentil sieben Wochen brauchen."
-startEmailPrefix: "oder per E-Mail an"
-email: "russ@betterchange-consulting.de"
 faqHeading: "Häufige Fragen"
 faq:
   - question: "Ist das ein Kanban-Kurs?"
