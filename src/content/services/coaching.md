@@ -1,6 +1,6 @@
 ---
 icon: coaching
-metaTitle: Coaching | Better Change
+metaTitle: Coaching
 metaDescription: "Team coaching, leadership coaching and embedded Scrum Master support, for long-term engagements that build lasting capability, not dependency."
 conceptGrid:
   heading: "Four coaching stances"

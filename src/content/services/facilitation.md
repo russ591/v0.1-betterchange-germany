@@ -1,6 +1,6 @@
 ---
 icon: facilitation
-metaTitle: Facilitation | Better Change
+metaTitle: Facilitation
 metaDescription: "Retrospectives, design sprints and user story mapping, run by facilitators who know how to get a room to a genuine decision, not just a good discussion."
 offerCardsHeading: "What we offer"
 offerCards:
