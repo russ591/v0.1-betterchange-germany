@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { withSlash } from "@/lib/withSlash";
 
 // Shared verbatim copy (spec §6) used on both the Home and Services pages,
 // defined once so the two pages can't drift apart. `blurb` is a compressed
@@ -93,21 +94,42 @@ export function getServices(locale: Locale) {
   return locale === "de" ? servicesDe : servicesEn;
 }
 
-// Sidebar "At a glance" CTA for each /services/<slug> detail page (English
-// only for now, same as the services collection itself). `secondary` is
-// optional -- only Training currently has a second, less prominent
-// destination worth surfacing (in-house delivery) alongside its primary
-// CTA (the schedule).
-export const serviceDetailCta: Record<
-  string,
-  { label: string; href: string; secondary?: { label: string; href: string } }
-> = {
-  training: {
-    label: "See the full training schedule",
-    href: "/training/#schedule",
-    secondary: { label: "Contact us about in-house delivery", href: "/contact/" },
-  },
-  coaching: { label: "Get in touch about coaching", href: "/contact/" },
-  consulting: { label: "Talk to us about your organisation", href: "/contact/" },
-  facilitation: { label: "Get in touch about a workshop", href: "/contact/" },
-};
+// The detail page of one service, in the page's own language: /services/<slug>/
+// or /de/services/<slug>/ (keyed by the same stable `icon` id as everything
+// above). Every link to one of the four service pages goes through this, so
+// the menu, the cards and the pages themselves can never disagree.
+export function serviceHref(icon: string, locale: Locale): string {
+  return withSlash(`${locale === "de" ? "/de" : ""}/services/${icon}`);
+}
+
+// The CTA at the bottom of each /services/<slug> detail page. `secondary` is
+// optional: only Training has a second, less prominent destination worth
+// surfacing (in-house delivery) next to its primary CTA (the schedule).
+export function getServiceDetailCta(
+  locale: Locale
+): Record<string, { label: string; href: string; secondary?: { label: string; href: string } }> {
+  const prefix = locale === "de" ? "/de" : "";
+  const contact = withSlash(`${prefix}/contact`);
+  if (locale === "de") {
+    return {
+      training: {
+        label: "Alle Trainingstermine ansehen",
+        href: withSlash(`${prefix}/training#schedule`),
+        secondary: { label: "Inhouse-Durchführung anfragen", href: contact },
+      },
+      coaching: { label: "Coaching anfragen", href: contact },
+      consulting: { label: "Gespräch über die Organisation vereinbaren", href: contact },
+      facilitation: { label: "Workshop anfragen", href: contact },
+    };
+  }
+  return {
+    training: {
+      label: "See the full training schedule",
+      href: withSlash(`${prefix}/training#schedule`),
+      secondary: { label: "Contact us about in-house delivery", href: contact },
+    },
+    coaching: { label: "Get in touch about coaching", href: contact },
+    consulting: { label: "Talk to us about your organisation", href: contact },
+    facilitation: { label: "Get in touch about a workshop", href: contact },
+  };
+}

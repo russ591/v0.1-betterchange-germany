@@ -52,7 +52,7 @@ find:
   - "In einem Software-Unternehmen, das remote-first arbeitet, ergab sich nach Gesprächen mit 18 Menschen über rund 25 Stunden das Bild eines freundlichen Ortes mit viel Vertrauen, an dem die Menschen ihre Freiheit schätzten. Dieselbe Freiheit führte zu Unklarheit und langsamen Entscheidungen, und niemand fasste so recht nach. Die Führungskräfte waren sich einig, wie die Kultur aussieht. Die Antworten der Teammitglieder lagen weit auseinander. Die ersten Empfehlungen waren klein: regelmäßige Feedbackschleifen, ein Strategie-Board, das alle sehen können, und ein Portfolio-Board, das zeigt, wie viel tatsächlich gleichzeitig läuft."
 nextHeading: "Wie es weitergeht"
 next:
-  - "Die meisten Explorationen führen zu etwas Konkretem: zu einem [Inhouse-Workshop](workshops), zu Flight-Levels-Design für die Koordination über Teams hinweg oder die Verbindung von Strategie und Arbeit, oder zu Coaching für Teams und Führungskräfte. Die Empfehlungen sagen, was davon und warum."
+  - "Die meisten Explorationen führen zu etwas Konkretem: zu einem [Inhouse-Workshop](workshops), zu Flight-Levels-Design für die Koordination über Teams hinweg oder die Verbindung von Strategie und Arbeit, oder zu [Coaching für Teams und Führungskräfte](coaching). Die Empfehlungen sagen, was davon und warum."
 needHeading: "Was wir dafür brauchen"
 need:
   - "Eine:n Sponsor:in im Leadership-Team, einen Raum, in dem man sich bewegen kann, und Unterstützung beim Organisieren der Termine. Das heißt ganze Teams für die Workshops, nicht nur ein paar Delegierte, und Freiwillige für die Einzelgespräche, so gemischt wie möglich. Freiwillige reden offener als Menschen, die geschickt wurden."

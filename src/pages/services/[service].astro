@@ -17,10 +17,9 @@ export async function getStaticPaths() {
 const { service } = Astro.props;
 const grid = getServices("en").find((s) => s.icon === service.data.icon)!;
 
-// No German services yet (EN-first, per Russ) -- this stays defensive
-// like every other detail page on the site (coach profiles, insights
-// articles), so a future German entry picks up the switcher/hreflang
-// automatically without this file needing to change.
+// The German twin lives in src/pages/de/services/[service].astro; this stays
+// defensive like every other detail page on the site (coach profiles, insights
+// articles), so a missing German entry simply means no language-switcher pair.
 const deService = await getEntry("services", `de/${baseSlug(service.id)}`);
 ---
 

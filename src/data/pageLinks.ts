@@ -4,12 +4,12 @@
 // (see resolvePageLinks below). One list, locale-aware and with the trailing
 // slash, so a page moving means one edit here.
 //
-// A key only exists for a locale if the page does: the service detail pages
-// (/services/coaching/ and the rest) have no German version, so `coaching` is
-// English only and German copy leaves that text unlinked. A key that is not
-// listed fails the build wherever it is used.
+// A key only exists for a locale if the page does; a key that is not listed
+// fails the build wherever it is used. The four service pages (coaching,
+// consulting, facilitation, training) all exist in English and German.
 import type { Locale } from "@/lib/i18n";
 import { withSlash } from "@/lib/withSlash";
+import { serviceHref } from "@/data/services";
 
 export function pageLinks(locale: Locale): Record<string, string> {
   const prefix = locale === "de" ? "/de" : "";
@@ -17,7 +17,9 @@ export function pageLinks(locale: Locale): Record<string, string> {
     workshops: withSlash(`${prefix}/in-house-workshops`),
     exploration: withSlash(`${prefix}/exploration`),
     russ: withSlash(`${prefix}/about/russell-hill`),
-    ...(locale === "en" ? { coaching: "/services/coaching/" } : {}),
+    coaching: serviceHref("coaching", locale),
+    consulting: serviceHref("consulting", locale),
+    facilitation: serviceHref("facilitation", locale),
   };
 }
 

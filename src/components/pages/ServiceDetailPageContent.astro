@@ -1,8 +1,7 @@
 ---
-// Shared body for /services/[service] -- English only for now (no German
-// services collection yet), but built as a locale-aware split-body
-// component like every other detail page on the site, so a future German
-// route can reuse it without changes.
+// Shared body for /services/[service] and /de/services/[service], the same
+// split-body pattern as every other detail page on the site: the English and
+// German routes pass in their own entry of the `services` collection.
 //
 // Icon-led structured-grid template (Option B) -- see the approved
 // coaching-page-option-b-mockup.md / services-template-option-b-spec.md
@@ -18,7 +17,7 @@ import CTABanner from "@/components/CTABanner.astro";
 import ServiceIconCardGrid from "@/components/ServiceIconCardGrid.astro";
 import ServiceOfferCards from "@/components/ServiceOfferCards.astro";
 import ServiceAtAGlanceRow from "@/components/ServiceAtAGlanceRow.astro";
-import { getServices, serviceIcons, serviceDetailCta } from "@/data/services";
+import { getServices, serviceIcons, getServiceDetailCta } from "@/data/services";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
 interface Props {
@@ -30,7 +29,7 @@ const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 const grid = getServices(locale).find((s) => s.icon === service.data.icon)!;
-const cta = serviceDetailCta[service.data.icon];
+const cta = getServiceDetailCta(locale)[service.data.icon];
 const { conceptGrid, offerCardsHeading, offerCards, closingParagraphHtml, atAGlanceHeading, atAGlance } = service.data;
 
 // Sections below the hero render in a fixed order but several are

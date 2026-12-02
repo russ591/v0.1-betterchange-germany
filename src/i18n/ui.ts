@@ -427,6 +427,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "cta.readAllReviews": "Alle Bewertungen lesen",
   "cta.viewAllInsights": "Alle Insights ansehen",
   "cta.learnMore": "Mehr erfahren",
+  "training.readMoreAboutApproach": "Mehr über unseren Trainingsansatz",
   "cta.closingHeading": notSureWhereToStartDe,
   "cta.inHouseWorkshops": "Oder mit einem Inhouse-Workshop starten",
   "cta.closingBody":

@@ -10,7 +10,7 @@ import ServiceCard from "@/components/ServiceCard.astro";
 import ScheduleList from "@/components/ScheduleList.astro";
 import InsightsArticleCard from "@/components/InsightsArticleCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
-import { getServices, serviceIcons } from "@/data/services";
+import { getServices, serviceHref, serviceIcons } from "@/data/services";
 import { certificationLogos } from "@/data/certifications";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
@@ -33,16 +33,13 @@ const prefix = locale === "de" ? "/de" : "";
 const services = getServices(locale);
 
 // The Training card goes to the training hub itself (both locales exist), per
-// Russ, not the /services/training overview. The other three are English-only
-// for now, same graceful-fallback rule as ServicesPageContent.astro's
-// serviceLinks: none of the /services/<slug> detail pages has a German version
-// yet, so those cards point at the English URL regardless of locale rather
-// than the usual `${prefix}` treatment, which would 404 on this page specifically.
+// Russ, not the /services/training overview. The other three go to their own
+// detail page, in the page's own language.
 const serviceHrefs: Record<string, string> = {
   training: withSlash(`${prefix}/training`),
-  coaching: "/services/coaching/",
-  consulting: "/services/consulting/",
-  facilitation: "/services/facilitation/",
+  coaching: serviceHref("coaching", locale),
+  consulting: serviceHref("consulting", locale),
+  facilitation: serviceHref("facilitation", locale),
 };
 
 const clients = [
