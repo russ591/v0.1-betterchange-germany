@@ -67,13 +67,13 @@ const servicesDe: { icon: string; name: string; blurb: string; items: ServiceIte
   {
     icon: "training",
     name: "Training",
-    blurb: "Kanban-, Flight Levels- und Scrum-Kurse, vor Ort in Berlin, live online oder im Selbststudium.",
+    blurb: "Kanban-, Flight-Levels- und Scrum-Kurse, vor Ort in Berlin, live online oder im Selbststudium.",
     items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", { label: "Inhouse-Training", page: "workshops" }],
   },
   {
     icon: "coaching",
     name: "Coaching",
-    blurb: "Team-Coaching, Leadership-Coaching und Scrum-Master-Mentoring, auch über längere Zeit.",
+    blurb: "Team-Coaching, Leadership-Coaching und Scrum-Master-Mentoring, auch langfristig.",
     items: ["Team-Coaching", "Leadership-Coaching", "Scrum-Master-Mentoring", "Langfristige Zusammenarbeit"],
   },
   {
@@ -85,8 +85,8 @@ const servicesDe: { icon: string; name: string; blurb: string; items: ServiceIte
   {
     icon: "facilitation",
     name: "Facilitation",
-    blurb: "Retrospectives, Design Sprints und User Story Mapping, durchgeführt von erfahrenen Facilitator:innen.",
-    items: ["Retrospectives", "Design Sprints", "User Story Mapping", "Leadership-Workshops"],
+    blurb: "Retrospektiven, Design Sprints und User Story Mapping, durchgeführt von erfahrenen Facilitator:innen.",
+    items: ["Retrospektiven", "Design Sprints", "User Story Mapping", "Leadership-Workshops"],
   },
 ];
 
@@ -118,7 +118,7 @@ export function getServiceDetailCta(
         secondary: { label: "Inhouse-Durchführung anfragen", href: contact },
       },
       coaching: { label: "Coaching anfragen", href: contact },
-      consulting: { label: "Gespräch über die Organisation vereinbaren", href: contact },
+      consulting: { label: "Gespräch vereinbaren", href: contact },
       facilitation: { label: "Workshop anfragen", href: contact },
     };
   }

@@ -11,7 +11,7 @@ conceptGrid:
       description: "Die Fragen stellen, die jemandem helfen, zu einer eigenen Einsicht zu kommen."
     - icon: book
       label: "Lehren"
-      description: "Eine echte Lücke bei Fähigkeiten oder Wissen schließen, bevor alles andere möglich ist."
+      description: "Eine echte Lücke bei Fähigkeiten oder Wissen schließen, wenn ohne sie nichts anderes weitergeht."
     - icon: route
       label: "Mentoring"
       description: "Relevante Erfahrung direkt weitergeben, wenn genau das hilft."
@@ -29,8 +29,8 @@ offerCards:
     description: "Einzelcoaching, das sich an der tatsächlichen Situation einer Führungskraft orientiert, nicht an einem Standardcurriculum. Es reicht von laufendem Sparring zu konkreten Entscheidungen bis zur strukturierten Entwicklung für Menschen, die in größere Rollen hineinwachsen."
   - icon: user-check
     label: "Scrum-Master-Mentoring"
-    description: "Coaches arbeiten für einen festgelegten Zeitraum direkt im Team, übernehmen die Aufgabe selbst und bauen dabei intern die Fähigkeiten auf, sie nach dem Ende des Einsatzes zu übernehmen. Kein dauerhaftes Outsourcing, sondern ein Team, das danach spürbar mehr kann."
-closingParagraphHtml: "Coaching, das tatsächlich verändert, wie Menschen arbeiten, braucht länger als einen einzelnen Workshop. Die meisten Einsätze laufen über Monate, mit einem bewussten Bogen: die wirkliche Situation verstehen, direkt neben dem Team oder der Führungskraft arbeiten und sich schrittweise zurückziehen, wenn die Fähigkeiten wirklich wachsen."
+    description: "Coaches arbeiten für einen festgelegten Zeitraum direkt im Team, übernehmen die Rolle zunächst selbst und bauen dabei die Fähigkeiten auf, damit jemand im Team sie nach dem Einsatz ausfüllen kann. Kein dauerhaftes Outsourcing, sondern ein Team, das danach spürbar mehr kann."
+closingParagraphHtml: "Coaching, das tatsächlich verändert, wie Menschen arbeiten, braucht mehr als einen einzelnen Workshop. Die meisten Einsätze laufen über Monate, mit einem bewussten Bogen: die Lage vor Ort verstehen, Seite an Seite mit dem Team oder der Führungskraft arbeiten und sich schrittweise zurückziehen, je mehr die Fähigkeiten wachsen. Die Zusammenarbeit läuft überwiegend auf Englisch, weil viele Teams international besetzt sind und nicht alle Deutsch als Muttersprache sprechen. Deutsch dient als Rückfallebene, wenn es hilft."
 atAGlanceHeading: "Auf einen Blick"
 atAGlance:
   - icon: users
