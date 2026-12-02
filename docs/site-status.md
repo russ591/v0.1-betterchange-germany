@@ -1,5 +1,7 @@
 # Site status: betterchange-consulting.de
 
+**This is the `content-project` branch: everything marked Live below up to PR #80 is held on this branch and is NOT on production.** Production (`main`) is held at commit `8d3c3dd` (PR #72, 1 Dec 2026) until the one big merge; see `docs/content-project.md`.
+
 Last updated: 2026-12-02, after PR #80 (article titles). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
