@@ -186,6 +186,10 @@ const insightsArticle = defineCollection({
     excerpt: z.string(),
     featured: z.boolean().default(false),
     imageUrl: z.string().optional(),
+    // Alt text for the hero image on the article page, per locale. Optional:
+    // without it the alt is the article title. (Cards and hubs keep their own
+    // alt, since the title sits next to the picture there.)
+    imageAlt: z.string().optional(),
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
     bodyHtml: z.string(),
@@ -218,6 +222,13 @@ const insightsArticle = defineCollection({
     // locale, so a German entry needs its own (no direct address, per
     // house style); a German entry without one gets the German template.
     relatedTrainingIntro: z.string().optional(),
+    // Optional: name the courses the Related training card shows, by course id
+    // (the base slug, e.g. [fl2d, flin, fl3d]), most relevant first. It replaces
+    // the computed picks (src/lib/relatedTraining.ts) for this article only, so
+    // nothing else changes. Set it on the ENGLISH entry: the German page reuses
+    // the English article's picks and shows the German course pages. An id that
+    // is not a course fails the build.
+    relatedCourses: z.array(z.string()).optional(),
   }),
 });
 

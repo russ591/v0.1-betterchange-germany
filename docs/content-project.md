@@ -2,13 +2,14 @@
 
 **Production (`main`) is deliberately held at the state of commit `8d3c3dd` (PR #72, 1 Dec 2026, 12:34 CET).** Everything done in the content project since then is on the branch **`content-project`** and goes live in **one big merge** when Russ says the project is finished. Nothing from it is on the live site until then.
 
-## What is on the branch (PRs #73 to #80, 1 to 2 Dec 2026)
+## What is on the branch (PRs #73 to #83, 1 to 2 Dec 2026)
 
 - In-house flow workshops page (EN and DE), its inline 30-minute conversation form, privacy links on every consent checkbox, no email address on that page (#73 to #75)
 - Services overview copy rewrite (#76)
 - The Exploration page (EN and DE), Services menu and card, the `pageLinks.ts` link registry (#77)
 - German versions of the four service pages and German-language links to them (#78)
 - Title and hyphen fixes (#79, #80)
+- Insights "Article 1" by Russ, "Things used to get done round here" / "Früher wurde hier noch was fertig", with hero photo and three diagrams in both languages (#83)
 
 ## Rules while the project is held
 

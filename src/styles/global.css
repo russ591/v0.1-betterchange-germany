@@ -249,6 +249,62 @@
     max-width: 100%;
   }
 
+  /* A figure inside an article body: an inline SVG drawn by a script in
+     scripts/diagrams/, with its title, key and note as plain HTML around it so
+     they wrap and scale like body text. The picture keeps a readable size and
+     scrolls sideways on a narrow screen instead of shrinking. */
+  .article-body .article-figure {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .article-body .figure-title {
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .article-body .figure-scroll {
+    margin-top: 0.75em;
+    overflow-x: auto;
+    border: 1px solid var(--color-neutral-200);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
+    padding: 0.5rem;
+  }
+
+  .article-body .figure-key {
+    list-style: none;
+    padding: 0;
+    margin-top: 0.75em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: var(--text-caption);
+    color: var(--color-neutral-600);
+  }
+
+  .article-body .figure-key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+
+  .article-body .key-swatch {
+    display: inline-block;
+    width: 1.3em;
+    height: 0.85em;
+    border: 1px solid;
+    border-radius: 2px;
+  }
+
+  .article-body .figure-note,
+  .article-body figcaption {
+    margin-top: 0.75em;
+    font-size: var(--text-small);
+    color: var(--color-neutral-600);
+  }
+
   .article-body iframe[src*="youtube"],
   .article-body iframe[src*="vimeo"] {
     aspect-ratio: 16 / 9;

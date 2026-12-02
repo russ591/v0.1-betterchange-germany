@@ -108,7 +108,7 @@ const railMore = "mt-3 inline-block text-[length:var(--text-caption)] font-semib
         article.data.imageUrl && (
           <img
             src={article.data.imageUrl}
-            alt={article.data.title}
+            alt={article.data.imageAlt ?? article.data.title}
             class="mb-10 aspect-[16/9] w-full max-w-2xl rounded-[var(--radius-card)] object-cover"
           />
         )

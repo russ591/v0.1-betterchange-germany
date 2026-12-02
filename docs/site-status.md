@@ -1,20 +1,20 @@
 # Site status: betterchange-consulting.de
 
-**This is the `content-project` branch: everything marked Live below up to PR #80 is held on this branch and is NOT on production.** Production (`main`) is held at commit `8d3c3dd` (PR #72, 1 Dec 2026) until the one big merge; see `docs/content-project.md`.
+**This is the `content-project` branch: everything marked Live below up to PR #83 is held on this branch and is NOT on production.** Production (`main`) is held at commit `8d3c3dd` (PR #72, 1 Dec 2026) until the one big merge; see `docs/content-project.md`.
 
-Last updated: 2026-12-02, after PR #80 (article titles). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-02, after PR #83 (Article 1). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
-- **Site:** Astro on Netlify, English and German (`/de/`), 499 pages: home, services (four detail pages, each in English and German), the training hub (which is the full schedule), 6 category hubs, 22 courses, registration, About with Fellow profiles, contact, legal pages.
+- **Site:** Astro on Netlify, English and German (`/de/`), 501 pages: home, services (four detail pages, each in English and German), the training hub (which is the full schedule), 6 category hubs, 22 courses, registration, About with Fellow profiles, contact, legal pages.
 - **In-house flow workshops** and **The Exploration** (`/in-house-workshops/`, `/exploration/`, both with `/de/`): first and second in the Services menu, two cards on the Services page, linked from the Services steps; their booking buttons open an inline request form that posts to the contact form (the Exploration's is tagged "The Exploration").
-- **Insights:** 181 English articles, 134 translated; `/de/insights` lists all and falls back to the English page.
+- **Insights:** 182 English articles, 135 translated; `/de/insights` lists all and falls back to the English page. Russ's flagship article (dated 14 Dec 2026, three diagrams) has a German title and URL and leads the homepage. Articles can now carry an `imageAlt` and a hand-picked `relatedCourses` list.
 - **Training:** 13 dated sessions booked here (Berlin), 19 on partner sites, 4 self-paced; none in German; Flight Levels has 3-for-2.
 - **Registration:** per-locale Netlify Forms, bilingual confirmation email, Lexware invoice, bank transfer only. The consent tick on every form (contact, workshops request, registration) links to the privacy policy.
 - **Network switcher:** .com, Italy and the Netherlands live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** workshops page #73, its form #74, privacy links #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78 and title and hyphen fixes #79, article titles #80 (2 Dec).
+- **Latest:** workshops page #73 to #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78, title fixes #79 and #80, Article 1 #83 (2 Dec).
 
 ## In progress
 
@@ -32,7 +32,7 @@ Last updated: 2026-12-02, after PR #80 (article titles). "Live" means merged to 
 
 ## Decisions
 
-- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; every site address is on .de (the .com office@ goes to Denmark); Russ is a "Kanban University Accredited Trainer"; Kanban courses are English only; consent ticks link to `/datenschutz/` in a new tab; the Services overview speaks of getting work moving (Understand, Change, Make it stick); the workshops and Exploration pages show no price or email address; the German service pages say delivery is mostly in English, with German as a fallback.
+- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; every site address is on .de (the .com office@ goes to Denmark); Russ is a "Kanban University Accredited Trainer"; Kanban courses are English only; consent ticks link to `/datenschutz/` in a new tab; the Services overview speaks of getting work moving; the workshops and Exploration pages show no price or email address; the German service pages say delivery is mostly in English, with German as a fallback.
 - **Navigation:** the workshops page is first and The Exploration second in the Services menu, each with a card above the four services, which now open in the visitor's language; copy links to pages by key (`src/data/pageLinks.ts`), always in the same language; schedule links go to `/training/#schedule`; the switcher shows a map pin and country name, never a flag or "DE"; on .com it links only to the .de site until the Italian and Dutch teams agree; `lg` is 960px.
 - **SEO:** `metaTitle` at most 45 characters, `metaDescription` at most 155 as a whole sentence, German articles and courses have their own German title; the Kanban and Flight Levels hubs target "training in Berlin" with no venue named until one is on record; the workshops page targets "in-house Kanban and flow workshops, Berlin"; every internal link, canonical, hreflang, sitemap URL and redirect target ends in a slash.
 
