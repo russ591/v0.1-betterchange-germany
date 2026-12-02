@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-02, after PR #78 (German service pages). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-02, after PR #79 (title and hyphen fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -12,7 +12,7 @@ Last updated: 2026-12-02, after PR #78 (German service pages). "Live" means merg
 - **Network switcher:** .com, Italy and the Netherlands live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** workshops page #73, its form #74, privacy links #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78 (2 Dec).
+- **Latest:** workshops page #73, its form #74, privacy links #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78 and title and hyphen fixes #79 (2 Dec).
 
 ## In progress
 
@@ -20,7 +20,7 @@ Last updated: 2026-12-02, after PR #78 (German service pages). "Live" means merg
 - **To check on Netlify:** `node scripts/check-live-redirects.mjs <url>` once on production (passed on a preview); one test each of the contact, request (workshops, Exploration) and booking forms, which cannot be tested from here; Rich Results Test on a Kanban, a Flight Levels and the workshops page.
 - **Waiting on Russ:** three AGB figures that differ from the FAQ wording (PR #54); saved pages, theme and plugin list for the .com switcher.
 - **Not started:** consent tick and privacy link on the waitlist form; 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles; a Google Calendar booking link (needs the Datenschutz updated first).
-- **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist. No "Flight Levels design" page exists (The Exploration names it unlinked, by decision). The English service pages' titles show the brand twice ("Coaching | Better Change · Better Change"); the German ones do not.
+- **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist. No "Flight Levels design" page exists (The Exploration names it unlinked, by decision). Four English articles (Planning Poker, Scrum Roles, Scrum Meetings, The Scrum Guide) have "| Better Change Consulting" in their `metaTitle`, so their titles show the brand twice.
 
 ## Analytics and tracking
 
