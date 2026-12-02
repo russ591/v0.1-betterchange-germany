@@ -13,7 +13,12 @@ readTimeMinutes: 7
 author: russell-hill
 excerpt: "An online services company grew from about 50 people to 350 in three years and stopped finishing things. One shared board, no reorg and no new meetings got the work moving again."
 featured: true
+relatedCourses:
+  - fl2d
+  - flin
+  - fl3d
 imageUrl: /insights/things-used-to-get-done-round-here.webp
+imageAlt: 'Russ Hill in front of a flipchart headed "Make work visible" and a board of sticky notes'
 metaTitle: "Things used to get done round here"
 metaDescription: "A company grew from 50 to 350 people and stopped finishing things. One shared board, no reorg and no new meetings got the work moving again."
 bodyHtml: |-

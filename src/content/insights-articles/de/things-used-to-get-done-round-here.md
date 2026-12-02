@@ -15,6 +15,7 @@ author: russell-hill
 excerpt: "Ein Onlinedienstleister wuchs in drei Jahren von rund 50 auf 350 Menschen, und nichts wurde mehr fertig. Ein gemeinsames Board, ohne Reorganisation und ohne neue Meetings, brachte die Arbeit wieder in Fluss."
 featured: true
 imageUrl: /insights/things-used-to-get-done-round-here.webp
+imageAlt: 'Russ Hill vor einem Flipchart mit der Überschrift „Make work visible“ und einem Board mit Haftnotizen'
 metaTitle: "Früher wurde hier noch was fertig"
 metaDescription: "Ein Unternehmen wuchs von 50 auf 350 Menschen, und plötzlich wurde nichts mehr fertig. Ein gemeinsames Board brachte die Arbeit wieder in Fluss."
 bodyHtml: |-

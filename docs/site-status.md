@@ -8,7 +8,7 @@ Last updated: 2026-12-02, after PR #83 (Article 1). "Live" means merged to `main
 
 - **Site:** Astro on Netlify, English and German (`/de/`), 501 pages: home, services (four detail pages, each in English and German), the training hub (which is the full schedule), 6 category hubs, 22 courses, registration, About with Fellow profiles, contact, legal pages.
 - **In-house flow workshops** and **The Exploration** (`/in-house-workshops/`, `/exploration/`, both with `/de/`): first and second in the Services menu, two cards on the Services page, linked from the Services steps; their booking buttons open an inline request form that posts to the contact form (the Exploration's is tagged "The Exploration").
-- **Insights:** 182 English articles, 135 translated; `/de/insights` lists all and falls back to the English page. Russ's flagship article (dated 14 Dec 2026, three diagrams) has a German title and URL and leads the homepage.
+- **Insights:** 182 English articles, 135 translated; `/de/insights` lists all and falls back to the English page. Russ's flagship article (dated 14 Dec 2026, three diagrams) has a German title and URL and leads the homepage. Articles can now carry an `imageAlt` and a hand-picked `relatedCourses` list.
 - **Training:** 13 dated sessions booked here (Berlin), 19 on partner sites, 4 self-paced; none in German; Flight Levels has 3-for-2.
 - **Registration:** per-locale Netlify Forms, bilingual confirmation email, Lexware invoice, bank transfer only. The consent tick on every form (contact, workshops request, registration) links to the privacy policy.
 - **Network switcher:** .com, Italy and the Netherlands live; Spain and Sweden "coming soon".
