@@ -1,0 +1,43 @@
+---
+// German twin of src/pages/services/[service].astro: one page per entry of the
+// `services` collection in src/content/services/de/, rendered by the same
+// ServiceDetailPageContent component. The URL segment is the shared base slug
+// (training, coaching, consulting, facilitation), as for every other German
+// detail page.
+import { getCollection, getEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ServiceDetailPageContent from "@/components/pages/ServiceDetailPageContent.astro";
+import { getServices } from "@/data/services";
+import { toPathSegment } from "@/lib/urlSlug";
+import { localeOfId, baseSlug } from "@/lib/i18n";
+
+export async function getStaticPaths() {
+  const services = await getCollection("services", (s) => localeOfId(s.id) === "de");
+  return services.map((service) => ({
+    params: { service: service.data.urlSlug ?? baseSlug(service.id) },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const grid = getServices("de").find((s) => s.icon === service.data.icon)!;
+
+// The English original this page translates (hreflang and the language
+// switcher), falling back to no pair if one were ever missing.
+const enService = await getEntry("services", baseSlug(service.id));
+---
+
+<BaseLayout
+  title={service.data.metaTitle ?? grid.name}
+  description={service.data.metaDescription ?? grid.blurb}
+  translations={
+    enService
+      ? {
+          en: `/services/${toPathSegment(enService.data.urlSlug ?? baseSlug(enService.id))}`,
+          de: `/de/services/${toPathSegment(service.data.urlSlug ?? baseSlug(service.id))}`,
+        }
+      : undefined
+  }
+>
+  <ServiceDetailPageContent service={service} />
+</BaseLayout>

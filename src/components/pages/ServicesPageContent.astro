@@ -9,7 +9,7 @@ import InsightsArticleCard from "@/components/InsightsArticleCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import LinkedText from "@/components/LinkedText.astro";
-import { getServices, serviceIcons } from "@/data/services";
+import { getServices, serviceHref, serviceIcons } from "@/data/services";
 import { pageLinks } from "@/data/pageLinks";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
@@ -35,23 +35,12 @@ const exploration = (await getEntry("exploration-page", locale))!.data;
 const links = pageLinks(locale);
 
 // Each card is a whole-card link (see ServiceCard.astro) to that service's
-// own /services/<slug> detail page -- the hub at /training is still one
-// click away via the hero's separate "See all training" button below,
-// unaffected by this. Keyed by the same stable `icon` id as getServices()
-// rather than `name`, which carries a "[DE] " placeholder on the German
-// variant.
-//
-// Deliberately NOT prefix-aware: the services collection is English-only
-// for now (no /de/services/* pages exist yet), so even on /de/services
-// every card here points at the English page -- same graceful-fallback
-// pattern as the German Insights hub linking out to English-only articles
-// -- rather than the usual `${prefix}` treatment, which would 404 here.
-const serviceLinks: Record<string, { href: string; label: string }> = {
-  training: { href: "/services/training/", label: t("cta.learnMore") },
-  coaching: { href: "/services/coaching/", label: t("cta.learnMore") },
-  consulting: { href: "/services/consulting/", label: t("cta.learnMore") },
-  facilitation: { href: "/services/facilitation/", label: t("cta.learnMore") },
-};
+// own detail page, in the page's own language -- the hub at /training is still
+// one click away via the hero's separate "See all training" button below.
+// Keyed by the same stable `icon` id as getServices() rather than `name`.
+const serviceLinks = Object.fromEntries(
+  services.map((s) => [s.icon, { href: serviceHref(s.icon, locale), label: t("cta.learnMore") }])
+);
 ---
 
 <Breadcrumbs items={[{ label: t("nav.services") }]} />

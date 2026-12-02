@@ -11,7 +11,7 @@
 // can't also double as the "go to /services" navigation the desktop
 // hover-trigger link gives for free.
 import { getEntry } from "astro:content";
-import { getServices } from "@/data/services";
+import { getServices, serviceHref } from "@/data/services";
 import { servicesNavIcons } from "@/data/servicesNavIcons";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
@@ -30,14 +30,8 @@ const services = getServices(locale);
 const workshops = (await getEntry("workshops-page", locale))!.data;
 const exploration = (await getEntry("exploration-page", locale))!.data;
 
-// Same English-only fallback as ServicesDropdownDesktop.astro -- see that
-// component's comment for why these 4 aren't `${prefix}`-prefixed.
-const hrefs: Record<string, string> = {
-  training: "/services/training/",
-  coaching: "/services/coaching/",
-  consulting: "/services/consulting/",
-  facilitation: "/services/facilitation/",
-};
+// Each service's detail page, in the page's own language.
+const hrefs: Record<string, string> = Object.fromEntries(services.map((s) => [s.icon, serviceHref(s.icon, locale)]));
 ---
 
 <details class="group/services border-b border-neutral-100">

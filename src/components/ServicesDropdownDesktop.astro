@@ -9,31 +9,19 @@
 // have the course-level depth underneath them that Training's menu needs
 // to surface.
 import { getEntry } from "astro:content";
-import { getServices } from "@/data/services";
+import { getServices, serviceHref } from "@/data/services";
 import { servicesNavIcons } from "@/data/servicesNavIcons";
 import { resolveLocale, withSlash } from "@/i18n/utils";
 
 const locale = resolveLocale(Astro.currentLocale);
 const services = getServices(locale);
 const prefix = locale === "de" ? "/de" : "";
-// First item: the standalone in-house workshops page (locale-aware, unlike the
-// English-only service pages below), named by that page's own content.
+// First item: the standalone in-house workshops page, named by that page's own content.
 const workshops = (await getEntry("workshops-page", locale))!.data;
 const exploration = (await getEntry("exploration-page", locale))!.data;
 
-// English-only for now, same graceful-fallback rule as
-// ServicesPageContent.astro's own serviceLinks: none of the 4
-// /services/<slug> detail pages has a German version yet (unlike the
-// /services hub itself, which the "Services" link above this dropdown
-// already points at via its own prefix-aware href), so every item here
-// points at the English URL regardless of locale rather than the usual
-// `${prefix}` treatment, which would 404 on this page specifically.
-const hrefs: Record<string, string> = {
-  training: "/services/training/",
-  coaching: "/services/coaching/",
-  consulting: "/services/consulting/",
-  facilitation: "/services/facilitation/",
-};
+// Each service's detail page, in the page's own language.
+const hrefs: Record<string, string> = Object.fromEntries(services.map((s) => [s.icon, serviceHref(s.icon, locale)]));
 ---
 
 <div
