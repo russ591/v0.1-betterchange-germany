@@ -5,7 +5,6 @@
 import type { CollectionEntry } from "astro:content";
 import Section from "@/components/Section.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
-import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
 interface Props {
@@ -115,7 +114,10 @@ const contactFormName = locale === "de" ? "contact-de" : "contact";
             class="mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 bg-surface px-4 py-2.5"
           ></textarea>
         </div>
-        <ConsentCheckbox label={copy.consentLabel} />
+        <label class="flex items-start gap-2 text-[length:var(--text-caption)] text-neutral-600">
+          <input type="checkbox" required class="mt-1" />
+          {copy.consentLabel}
+        </label>
         <button
           type="submit"
           class="w-full cursor-pointer rounded-[var(--radius-control)] bg-ink px-6 py-3 font-semibold text-surface transition-colors hover:bg-neutral-800 sm:w-auto"

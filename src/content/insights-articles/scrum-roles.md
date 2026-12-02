@@ -10,7 +10,7 @@ author: gregor-heidinger
 excerpt: At the centre of each Scrum is a small team of people called the Scrum Team. The Scrum Team is made up of three key accountabilities which include the Scrum Master .
 featured: false
 imageUrl: /insights/scrum-roles.webp
-metaTitle: Scrum Roles
+metaTitle: Scrum Roles | Better Change Consulting
 metaDescription: At the centre of each Scrum is a small team of people called the Scrum Team. The Scrum Team is made up of three key accountabilities which include the...
 bodyHtml: |-
   <p><span>At the centre of each Scrum is a small team of people called the Scrum Team. The Scrum Team is made up of three key accountabilities which include the <a href="https://www.betterchange-consulting.com/front/trainings/scrummaster/">Scrum Master</a>, the <a href="https://www.betterchange-consulting.com/front/trainings/product-owner/">Product Owner</a> and the team of Developers.</span></p>

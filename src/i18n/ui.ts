@@ -120,7 +120,6 @@ export const en = {
   "cta.viewAllInsights": "View all insights",
   "cta.learnMore": "Learn more",
   "cta.closingHeading": "Not sure where to start?",
-  "cta.inHouseWorkshops": "Or start with an in-house flow workshop",
   "cta.closingBody": "Talk to us. We'll help you find the right training or coaching approach for your situation.",
   "cta.categoryClosingHeading": "Let's talk about how we can help",
   "cta.moreCoursesInPrefix": "More courses in",
@@ -279,7 +278,7 @@ export const en = {
   "register.apply": "Apply",
   "register.anythingWeShouldKnow": "Anything we should know? (optional)",
   "register.consentLabel":
-    "I agree to my data being used to process this registration, in line with the [privacy policy](privacy).",
+    "I agree to my data being used to process this registration, in line with the privacy policy.",
   "register.confirmRegistration": "Confirm registration",
   // Sold-out/waitlist messaging, the meta description's verb phrase, the
   // price-breakdown offer line, and the discount-code JS feedback strings
@@ -427,9 +426,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "cta.readAllReviews": "Alle Bewertungen lesen",
   "cta.viewAllInsights": "Alle Insights ansehen",
   "cta.learnMore": "Mehr erfahren",
-  "training.readMoreAboutApproach": "Mehr über unseren Trainingsansatz",
   "cta.closingHeading": notSureWhereToStartDe,
-  "cta.inHouseWorkshops": "Oder mit einem Inhouse-Workshop starten",
   "cta.closingBody":
     "Ein kurzes Gespräch hilft oft weiter. Wir unterstützen gerne dabei, den passenden Trainings- oder Coaching-Ansatz für die jeweilige Situation zu finden.",
   "cta.categoryClosingHeading": "Wie wir unterstützen können",
@@ -584,7 +581,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "register.apply": "Anwenden",
   "register.anythingWeShouldKnow": "Sonstige Hinweise (optional)",
   "register.consentLabel":
-    "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Bearbeitung dieser Anmeldung verwendet werden.",
+    "Ich bin damit einverstanden, dass meine Daten gemäß der Datenschutzerklärung zur Bearbeitung dieser Anmeldung verwendet werden.",
   "register.confirmRegistration": "Anmeldung bestätigen",
 
   // Sold-out/waitlist messaging, the meta description's verb phrase, the

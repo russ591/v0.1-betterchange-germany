@@ -37,7 +37,7 @@ specialities:
 certifications:
   - FL Guide®
   - FL Coach®
-  - Kanban University Accredited Trainer
+  - KU Certified Trainer
   - ICAgile Authorised Trainer
   - Scrum Alliance CEC & CTC
 coursesDelivered:

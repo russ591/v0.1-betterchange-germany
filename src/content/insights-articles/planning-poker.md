@@ -12,7 +12,7 @@ author: anders-hojgaard-nielsen
 excerpt: Estimation is probably one of the most controversial topics in the Agile domain. The reason is likely related to assumptions about what these estimations are going to be used for.
 featured: false
 imageUrl: /insights/planning-poker.webp
-metaTitle: Planning Poker
+metaTitle: Planning Poker | Better Change Consulting
 metaDescription: Estimation is probably one of the most controversial topics in the Agile domain. The reason is likely related to assumptions about what these...
 bodyHtml: |-
   <p>Estimation is probably one of the most controversial topics in the Agile domain. The reason is likely related to assumptions about what these estimations are going to be used for. Some fear teams are going to be held accountable for the provided estimates, which will not be driving better estimations since teams are probably going to add some contingency to the estimates. Others claim estimating is pointless in a Complex domain since there are too many unknowns.</p>
