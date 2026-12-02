@@ -1,6 +1,6 @@
 ---
 icon: training
-metaTitle: Training
+metaTitle: Training | Better Change
 metaDescription: "Kanban, Flight Levels and Scrum training built on brain-science learning principles, not slide decks. In-person in Berlin, live online, or self-paced."
 conceptGrid:
   heading: "Six principles behind every course"

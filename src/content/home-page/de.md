@@ -9,7 +9,7 @@ metaDescription: "Ein europäisches Netzwerk von Trainer:innen und Coaches. Kanb
 heroEyebrow: "Training, Coaching & Consulting · Berlin & Europa"
 heroHeadingLead: "Wir helfen Organisationen,"
 heroHeadingTrail: "besser zu werden"
-heroBody: "Better Change ist ein europäisches Netzwerk erfahrener Trainer:innen und Coaching-Praktiker:innen. Wir bieten Kanban-, Flight-Levels- und Scrum-Training, Team- und Leadership-Coaching sowie organisatorische Transformation an, auf Englisch und Deutsch."
+heroBody: "Better Change ist ein europäisches Netzwerk erfahrener Trainer:innen und Coaching-Praktiker:innen. Wir bieten Kanban-, Flight Levels- und Scrum-Training, Team- und Leadership-Coaching sowie organisatorische Transformation an, auf Englisch und Deutsch."
 stats:
   - label: "Erfahrung"
     value: "30+"

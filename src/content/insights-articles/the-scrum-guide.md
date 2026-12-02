@@ -12,7 +12,7 @@ author: niels-verdonk
 excerpt: In the realm of agile project management, the Scrum Guide stands as a crucial framework, providing a set of principles and guidelines that empower teams to deliver value through adaptive solutions.
 featured: false
 imageUrl: /insights/the-scrum-guide.webp
-metaTitle: The Scrum Guide
+metaTitle: The Scrum Guide | Better Change Consulting
 metaDescription: In the realm of agile project management, the Scrum Guide stands as a crucial framework, providing a set of principles and guidelines that empower...
 bodyHtml: |-
   <p>In the realm of agile project management, the Scrum Guide stands as a crucial framework, providing a set of principles and guidelines that empower teams to deliver value through adaptive solutions. Developed as a result of the collaborative efforts of Jeff Sutherland and Ken Schwaber in the early 1990s, the Scrum Guide has evolved to become the cornerstone of agile methodologies, enabling teams to efficiently tackle complex projects while fostering a culture of collaboration and adaptability.</p>

@@ -463,104 +463,6 @@ const courseFaqs = defineCollection({
   }),
 });
 
-// The standalone /in-house-workshops page (and /de/in-house-workshops): one
-// file per locale, all of the page's copy. Long-form and story-led, so it is
-// not a services-collection entry. `navLabel` is the short name used in the
-// Services menu and on the Services page card; `lead` is also the card text.
-const workshopsPage = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/workshops-page" }),
-  schema: z.object({
-    metaTitle: z.string(),
-    metaDescription: z.string(),
-    navLabel: z.string(),
-    heading: z.string(),
-    lead: z.string(),
-    ctaLabel: z.string(),
-    // The little request form that opens under each "Book a 30-minute
-    // conversation" button (ConversationWidget.astro).
-    conversation: z.object({
-      subjectLabel: z.string(),
-      subject: z.string(),
-      emailLabel: z.string(),
-      messageLabel: z.string(),
-      note: z.string(),
-      submitLabel: z.string(),
-      sendingLabel: z.string(),
-      successMessage: z.string(),
-      errorMessage: z.string(),
-    }),
-    heroImageAlt: z.string(),
-    stuckHeading: z.string(),
-    stuck: z.array(z.string()),
-    daysHeading: z.string(),
-    days: z.array(z.string()),
-    leaveHeading: z.string(),
-    leave: z.array(z.string()),
-    howWeWorkHeading: z.string(),
-    howWeWork: z.array(z.string()),
-    leadsHeading: z.string(),
-    leads: z.array(z.string()),
-    teamHeading: z.string(),
-    team: z.array(z.string()),
-    teamLinkLabel: z.string(),
-    profileImageAlt: z.string(),
-    startHeading: z.string(),
-    start: z.array(z.string()),
-    faqHeading: z.string(),
-    faq: z.array(z.object({ question: z.string(), answer: z.string() })),
-  }),
-});
-
-// The standalone /exploration page (and /de/exploration), same idea as
-// workshops-page: one file per locale holding all of the page's copy. The
-// request form's labels are shared with workshops-page (`conversation`), only
-// the subject differs (`conversationSubject`). `next` and the other paragraph
-// strings may carry `[text](key)` links (see src/data/pageLinks.ts).
-const explorationPage = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/exploration-page" }),
-  schema: z.object({
-    metaTitle: z.string(),
-    metaDescription: z.string(),
-    navLabel: z.string(),
-    heading: z.string(),
-    tagline: z.string(),
-    lead: z.string(),
-    ctaLabel: z.string(),
-    cardBlurb: z.string(),
-    conversationSubject: z.string(),
-    helpsHeading: z.string(),
-    helps: z.array(z.string()),
-    perspectivesHeading: z.string(),
-    perspectivesIntro: z.string(),
-    diagramAlt: z.string(),
-    diagram: z.object({
-      center: z.string(),
-      leadership: z.string(),
-      teams: z.string(),
-      individuals: z.string(),
-      culture: z.string(),
-    }),
-    perspectives: z.array(z.object({ label: z.string(), body: z.string() })),
-    perspectivesNote: z.string(),
-    notHeading: z.string(),
-    not: z.array(z.string()),
-    getHeading: z.string(),
-    get: z.array(z.string()),
-    sizesHeading: z.string(),
-    sizes: z.array(z.object({ label: z.string(), body: z.string() })),
-    sizesNote: z.string(),
-    sizesLinkLabel: z.string(),
-    findHeading: z.string(),
-    find: z.array(z.string()),
-    nextHeading: z.string(),
-    next: z.array(z.string()),
-    needHeading: z.string(),
-    need: z.array(z.string()),
-    faqHeading: z.string(),
-    faq: z.array(z.object({ question: z.string(), answer: z.string() })),
-  }),
-});
-
 export const collections = {
   "course-faqs": courseFaqs,
   "training-categories": trainingCategory,
@@ -578,6 +480,4 @@ export const collections = {
   "thank-you-page": thankYouPage,
   "register-thank-you-page": registerThankYouPage,
   "not-found-page": notFoundPage,
-  "workshops-page": workshopsPage,
-  "exploration-page": explorationPage,
 };

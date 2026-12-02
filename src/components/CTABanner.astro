@@ -10,13 +10,9 @@ interface Props {
   ctaLabel: string;
   ctaHref: string;
   tone?: "dark" | "light";
-  /** Optional second, quieter link under the text (the homepage points at
-   * the in-house workshops page from here). */
-  secondaryLabel?: string;
-  secondaryHref?: string;
 }
 
-const { heading, body, ctaLabel, ctaHref, tone = "dark", secondaryLabel, secondaryHref } = Astro.props;
+const { heading, body, ctaLabel, ctaHref, tone = "dark" } = Astro.props;
 const isDark = tone === "dark";
 ---
 
@@ -27,19 +23,6 @@ const isDark = tone === "dark";
     <div>
       <h2 class={`text-[length:var(--text-h3)] ${isDark ? "text-surface" : "text-ink"}`}>{heading}</h2>
       {body && <p class={`mt-2 max-w-xl text-[length:var(--text-body)] ${isDark ? "text-neutral-300" : "text-neutral-600"}`}>{body}</p>}
-      {
-        secondaryLabel && secondaryHref && (
-          <a
-            href={secondaryHref}
-            class={`group mt-3 inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline ${isDark ? "text-surface" : "text-ink"}`}
-          >
-            {secondaryLabel}
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
-          </a>
-        )
-      }
     </div>
     <Button href={ctaHref} variant="primary" class="shrink-0">{ctaLabel}</Button>
   </div>

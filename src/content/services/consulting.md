@@ -1,6 +1,6 @@
 ---
 icon: consulting
-metaTitle: "Consulting & Transformation"
+metaTitle: Consulting & Transformation | Better Change
 metaDescription: "Flight Levels design, portfolio management and strategy activation for organisations trying to move beyond team-level agility to genuine business agility."
 offerCardsHeading: "What we offer"
 offerCards:

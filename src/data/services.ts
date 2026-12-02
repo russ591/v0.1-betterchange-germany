@@ -1,5 +1,4 @@
 import type { Locale } from "@/lib/i18n";
-import { withSlash } from "@/lib/withSlash";
 
 // Shared verbatim copy (spec §6) used on both the Home and Services pages,
 // defined once so the two pages can't drift apart. `blurb` is a compressed
@@ -17,25 +16,14 @@ export const serviceIcons: Record<string, string> = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" class="h-5 w-5"><path d="M4 12a8 8 0 0 1 14-5"/><path d="M18 4v4h-4"/><path d="M20 12a8 8 0 0 1-14 5"/><path d="M6 20v-4h4"/></svg>',
   facilitation:
     '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" class="h-5 w-5"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/></svg>',
-  // Not a services-collection entry: the standalone in-house workshops page
-  // (its own card on the Services page, see ServicesPageContent.astro).
-  workshops:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3h-6"/></svg>',
-  // The Exploration, the standalone diagnostic page (clipboard with a tick).
-  exploration:
-    '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 13l2 2 4-4"/></svg>',
 };
 
-// A card item is plain text, or a label that links to a standalone page
-// (resolved to a locale-aware URL in ServicesPageContent.astro).
-export type ServiceItem = string | { label: string; page: "workshops" };
-
-const servicesEn: { icon: string; name: string; blurb: string; items: ServiceItem[] }[] = [
+const servicesEn = [
   {
     icon: "training",
     name: "Training",
     blurb: "Kanban, Flight Levels and Scrum courses, in-person in Berlin, live online, or self-paced.",
-    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", { label: "In-house delivery", page: "workshops" }],
+    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "In-house delivery"],
   },
   {
     icon: "coaching",
@@ -63,17 +51,17 @@ const servicesEn: { icon: string; name: string; blurb: string; items: ServiceIte
 // ("Training - Kanban, ... - in-person..."); split apart here into the two
 // fields, with the em dashes converted to commas/full stops per CLAUDE.md's
 // house style.
-const servicesDe: { icon: string; name: string; blurb: string; items: ServiceItem[] }[] = [
+const servicesDe = [
   {
     icon: "training",
     name: "Training",
-    blurb: "Kanban-, Flight-Levels- und Scrum-Kurse, vor Ort in Berlin, live online oder im Selbststudium.",
-    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", { label: "Inhouse-Training", page: "workshops" }],
+    blurb: "Kanban-, Flight Levels- und Scrum-Kurse, vor Ort in Berlin, live online oder im Selbststudium.",
+    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "Inhouse-Training"],
   },
   {
     icon: "coaching",
     name: "Coaching",
-    blurb: "Team-Coaching, Leadership-Coaching und Scrum-Master-Mentoring, auch langfristig.",
+    blurb: "Team-Coaching, Leadership-Coaching und Scrum-Master-Mentoring, auch über längere Zeit.",
     items: ["Team-Coaching", "Leadership-Coaching", "Scrum-Master-Mentoring", "Langfristige Zusammenarbeit"],
   },
   {
@@ -85,8 +73,8 @@ const servicesDe: { icon: string; name: string; blurb: string; items: ServiceIte
   {
     icon: "facilitation",
     name: "Facilitation",
-    blurb: "Retrospektiven, Design Sprints und User Story Mapping, durchgeführt von erfahrenen Facilitator:innen.",
-    items: ["Retrospektiven", "Design Sprints", "User Story Mapping", "Leadership-Workshops"],
+    blurb: "Retrospectives, Design Sprints und User Story Mapping, durchgeführt von erfahrenen Facilitator:innen.",
+    items: ["Retrospectives", "Design Sprints", "User Story Mapping", "Leadership-Workshops"],
   },
 ];
 
@@ -94,42 +82,21 @@ export function getServices(locale: Locale) {
   return locale === "de" ? servicesDe : servicesEn;
 }
 
-// The detail page of one service, in the page's own language: /services/<slug>/
-// or /de/services/<slug>/ (keyed by the same stable `icon` id as everything
-// above). Every link to one of the four service pages goes through this, so
-// the menu, the cards and the pages themselves can never disagree.
-export function serviceHref(icon: string, locale: Locale): string {
-  return withSlash(`${locale === "de" ? "/de" : ""}/services/${icon}`);
-}
-
-// The CTA at the bottom of each /services/<slug> detail page. `secondary` is
-// optional: only Training has a second, less prominent destination worth
-// surfacing (in-house delivery) next to its primary CTA (the schedule).
-export function getServiceDetailCta(
-  locale: Locale
-): Record<string, { label: string; href: string; secondary?: { label: string; href: string } }> {
-  const prefix = locale === "de" ? "/de" : "";
-  const contact = withSlash(`${prefix}/contact`);
-  if (locale === "de") {
-    return {
-      training: {
-        label: "Alle Trainingstermine ansehen",
-        href: withSlash(`${prefix}/training#schedule`),
-        secondary: { label: "Inhouse-Durchführung anfragen", href: contact },
-      },
-      coaching: { label: "Coaching anfragen", href: contact },
-      consulting: { label: "Gespräch vereinbaren", href: contact },
-      facilitation: { label: "Workshop anfragen", href: contact },
-    };
-  }
-  return {
-    training: {
-      label: "See the full training schedule",
-      href: withSlash(`${prefix}/training#schedule`),
-      secondary: { label: "Contact us about in-house delivery", href: contact },
-    },
-    coaching: { label: "Get in touch about coaching", href: contact },
-    consulting: { label: "Talk to us about your organisation", href: contact },
-    facilitation: { label: "Get in touch about a workshop", href: contact },
-  };
-}
+// Sidebar "At a glance" CTA for each /services/<slug> detail page (English
+// only for now, same as the services collection itself). `secondary` is
+// optional -- only Training currently has a second, less prominent
+// destination worth surfacing (in-house delivery) alongside its primary
+// CTA (the schedule).
+export const serviceDetailCta: Record<
+  string,
+  { label: string; href: string; secondary?: { label: string; href: string } }
+> = {
+  training: {
+    label: "See the full training schedule",
+    href: "/training/#schedule",
+    secondary: { label: "Contact us about in-house delivery", href: "/contact/" },
+  },
+  coaching: { label: "Get in touch about coaching", href: "/contact/" },
+  consulting: { label: "Talk to us about your organisation", href: "/contact/" },
+  facilitation: { label: "Get in touch about a workshop", href: "/contact/" },
+};
