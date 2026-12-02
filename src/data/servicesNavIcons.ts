@@ -17,4 +17,5 @@ export const servicesNavIcons: Record<string, string> = {
   consulting: serviceSectionIcons.split,
   facilitation: serviceSectionIcons.users,
   workshops: serviceSectionIcons.route,
+  exploration: serviceSectionIcons["clipboard-check"],
 };

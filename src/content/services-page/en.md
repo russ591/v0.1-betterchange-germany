@@ -9,7 +9,7 @@ howItWorksEyebrow: Where to start
 howItWorksHeading: Understand it, change it, make it stick
 steps:
   - heading: Understand
-    body: "Before anything changes, we find out what's really going on. That starts with a conversation, and often continues with The Exploration: workshops, one-to-ones and a culture profile, from an express version over about a week to a thorough one that covers every team."
+    body: "Before anything changes, we find out what's really going on. That starts with a conversation, and often continues with [The Exploration](exploration): workshops, one-to-ones and a culture profile, from an express version over about a week to a thorough one that covers every team."
   - heading: Change
     body: "Then we change the system, not the org chart. An [in-house flow workshop](workshops) gets people designing their own system in two days, and Flight Levels design connects the work across teams, portfolios and strategy."
   - heading: Make it stick

@@ -20,6 +20,9 @@ export const serviceIcons: Record<string, string> = {
   // (its own card on the Services page, see ServicesPageContent.astro).
   workshops:
     '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 3-3v-3a3 3 0 0 0-3-3h-6"/></svg>',
+  // The Exploration, the standalone diagnostic page (clipboard with a tick).
+  exploration:
+    '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"/><path d="M9 13l2 2 4-4"/></svg>',
 };
 
 // A card item is plain text, or a label that links to a standalone page

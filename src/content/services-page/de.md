@@ -12,7 +12,7 @@ howItWorksEyebrow: "Der Einstieg"
 howItWorksHeading: "Verstehen, verändern, verankern"
 steps:
   - heading: "Verstehen"
-    body: "Bevor sich etwas ändert, finden wir heraus, was wirklich los ist. Am Anfang steht ein Gespräch, oft folgt die Exploration: Workshops, Einzelgespräche und ein Kulturprofil, von einer Express-Version über etwa eine Woche bis zu einer gründlichen Variante, die alle Teams einbezieht."
+    body: "Bevor sich etwas ändert, finden wir heraus, was wirklich los ist. Am Anfang steht ein Gespräch, oft folgt [die Exploration](exploration): Workshops, Einzelgespräche und ein Kulturprofil, von einer Express-Version über etwa eine Woche bis zu einer gründlichen Variante, die alle Teams einbezieht."
   - heading: "Verändern"
     body: "Dann verändern wir das System, nicht das Organigramm. Ein [Inhouse-Workshop](workshops) bringt Teams in zwei Tagen dazu, ihr eigenes System zu entwerfen, und Flight-Levels-Design verbindet die Arbeit über Teams, Portfolios und Strategie hinweg."
   - heading: "Verankern"

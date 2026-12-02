@@ -511,6 +511,56 @@ const workshopsPage = defineCollection({
   }),
 });
 
+// The standalone /exploration page (and /de/exploration), same idea as
+// workshops-page: one file per locale holding all of the page's copy. The
+// request form's labels are shared with workshops-page (`conversation`), only
+// the subject differs (`conversationSubject`). `next` and the other paragraph
+// strings may carry `[text](key)` links (see src/data/pageLinks.ts).
+const explorationPage = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/exploration-page" }),
+  schema: z.object({
+    metaTitle: z.string(),
+    metaDescription: z.string(),
+    navLabel: z.string(),
+    heading: z.string(),
+    tagline: z.string(),
+    lead: z.string(),
+    ctaLabel: z.string(),
+    cardBlurb: z.string(),
+    conversationSubject: z.string(),
+    helpsHeading: z.string(),
+    helps: z.array(z.string()),
+    perspectivesHeading: z.string(),
+    perspectivesIntro: z.string(),
+    diagramAlt: z.string(),
+    diagram: z.object({
+      center: z.string(),
+      leadership: z.string(),
+      teams: z.string(),
+      individuals: z.string(),
+      culture: z.string(),
+    }),
+    perspectives: z.array(z.object({ label: z.string(), body: z.string() })),
+    perspectivesNote: z.string(),
+    notHeading: z.string(),
+    not: z.array(z.string()),
+    getHeading: z.string(),
+    get: z.array(z.string()),
+    sizesHeading: z.string(),
+    sizes: z.array(z.object({ label: z.string(), body: z.string() })),
+    sizesNote: z.string(),
+    sizesLinkLabel: z.string(),
+    findHeading: z.string(),
+    find: z.array(z.string()),
+    nextHeading: z.string(),
+    next: z.array(z.string()),
+    needHeading: z.string(),
+    need: z.array(z.string()),
+    faqHeading: z.string(),
+    faq: z.array(z.object({ question: z.string(), answer: z.string() })),
+  }),
+});
+
 export const collections = {
   "course-faqs": courseFaqs,
   "training-categories": trainingCategory,
@@ -529,4 +579,5 @@ export const collections = {
   "register-thank-you-page": registerThankYouPage,
   "not-found-page": notFoundPage,
   "workshops-page": workshopsPage,
+  "exploration-page": explorationPage,
 };

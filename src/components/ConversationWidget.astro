@@ -28,19 +28,22 @@ interface Props {
   /** No-JavaScript fallback. */
   contactHref: string;
   locale: string;
+  /** What lands in the inbox as the subject (always English). */
+  inboxSubject?: string;
+  /** Tags the enquiry with the page it came from; defaults to the page path. */
+  source?: string;
 }
 
-const { id, label, conversation, consentLabel, honeypotLabel, formName, contactHref, locale } = Astro.props;
+const { id, label, conversation, consentLabel, honeypotLabel, formName, contactHref, locale, inboxSubject = "30-minute conversation: in-house workshops", source } = Astro.props;
 const panelId = `${id}-panel`;
 const inputClass = "mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 bg-surface px-4 py-2.5";
-// What Russ sees as the subject in his inbox, whatever language the page is in.
-const inboxSubject = "30-minute conversation: in-house workshops";
 ---
 
 <div
   data-conversation
   data-form-name={formName}
   data-inbox-subject={inboxSubject}
+  data-source={source}
   data-locale={locale}
   data-sending={conversation.sendingLabel}
   data-submit={conversation.submitLabel}
@@ -130,7 +133,7 @@ const inboxSubject = "30-minute conversation: in-house workshops";
       const body = new URLSearchParams({
         "form-name": root.dataset.formName ?? "contact",
         subject,
-        source: window.location.pathname,
+        source: root.dataset.source ?? window.location.pathname,
         locale: root.dataset.locale ?? "en",
         email: String(data.get("email") ?? ""),
         message: remarks ? `${subject}\n\n${remarks}` : subject,

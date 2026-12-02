@@ -28,6 +28,7 @@ const prefix = locale === "de" ? "/de" : "";
 const services = getServices(locale);
 // First item: the standalone in-house workshops page, named by its own content.
 const workshops = (await getEntry("workshops-page", locale))!.data;
+const exploration = (await getEntry("exploration-page", locale))!.data;
 
 // Same English-only fallback as ServicesDropdownDesktop.astro -- see that
 // component's comment for why these 4 aren't `${prefix}`-prefixed.
@@ -81,6 +82,17 @@ const hrefs: Record<string, string> = {
         set:html={servicesNavIcons.workshops}
       />
       {workshops.navLabel}
+    </a>
+    <a
+      href={withSlash(`${prefix}/exploration`)}
+      class="flex items-center gap-2.5 py-2.5 text-[length:var(--text-small)] text-neutral-700"
+    >
+      <span
+        aria-hidden="true"
+        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-surface [&_svg]:h-3.5 [&_svg]:w-3.5"
+        set:html={servicesNavIcons.exploration}
+      />
+      {exploration.navLabel}
     </a>
     {
       services.map((service) => (

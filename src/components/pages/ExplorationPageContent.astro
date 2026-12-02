@@ -1,0 +1,157 @@
+---
+// Shared body for /exploration (English) and /de/exploration (German), built
+// like WorkshopsPageContent.astro from the same pieces (Section, Button,
+// ConversationWidget with its consent tick, FaqAccordion, LinkedText), minus the
+// photo: a diagram of the four perspectives instead. All copy is the
+// exploration-page content collection. The booking form's labels are the
+// workshops page's (same form); only its subject changes, and the enquiry is
+// tagged "The Exploration" so it can be told apart from the workshops ones.
+// The page ends with the booking button, so there is no extra closing banner.
+import { getEntry, type CollectionEntry } from "astro:content";
+import Section from "@/components/Section.astro";
+import Button from "@/components/Button.astro";
+import ConversationWidget from "@/components/ConversationWidget.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import FaqAccordion from "@/components/FaqAccordion.astro";
+import LinkedText from "@/components/LinkedText.astro";
+import ExplorationDiagram from "@/components/ExplorationDiagram.astro";
+import { faqPageSchema } from "@/lib/faqSchema";
+import { pageLinks } from "@/data/pageLinks";
+import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
+
+interface Props {
+  copy: CollectionEntry<"exploration-page">["data"];
+}
+
+const { copy } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const prefix = locale === "de" ? "/de" : "";
+const links = pageLinks(locale);
+
+const contactHref = withSlash(`${prefix}/contact`);
+const contact = (await getEntry("contact-page", locale))!.data;
+const form = (await getEntry("workshops-page", locale))!.data.conversation;
+const widgetProps = {
+  label: copy.ctaLabel,
+  conversation: { ...form, subject: copy.conversationSubject },
+  consentLabel: contact.consentLabel,
+  honeypotLabel: contact.honeypotLabel,
+  formName: locale === "de" ? "contact-de" : "contact",
+  contactHref,
+  locale,
+  inboxSubject: "30-minute conversation: The Exploration",
+  source: "The Exploration",
+};
+const prose = "text-[length:var(--text-body)] leading-relaxed text-neutral-600";
+const card = "rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-8";
+---
+
+<Breadcrumbs items={[{ label: t("nav.services"), href: withSlash(`${prefix}/services`) }, { label: copy.navLabel }]} />
+
+<Section class="bg-mist-light">
+  <div class="max-w-3xl">
+    <h1 class="text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">{copy.heading}</h1>
+    <p class="mt-4 text-[length:var(--text-h3)] font-semibold leading-snug text-ink">{copy.tagline}</p>
+    <p class={`mt-6 ${prose}`}>{copy.lead}</p>
+    <div class="mt-8">
+      <ConversationWidget id="hero" {...widgetProps} />
+    </div>
+  </div>
+</Section>
+
+<Section heading={copy.helpsHeading}>
+  <div class="max-w-3xl space-y-5">
+    {copy.helps.map((paragraph) => <p class={prose}>{paragraph}</p>)}
+  </div>
+</Section>
+
+<Section heading={copy.perspectivesHeading} class="bg-mist-light">
+  <p class={`max-w-3xl ${prose}`}>{copy.perspectivesIntro}</p>
+  <div class="my-10">
+    <ExplorationDiagram alt={copy.diagramAlt} labels={copy.diagram} />
+  </div>
+  <div class="grid gap-6 md:grid-cols-2">
+    {
+      copy.perspectives.map((item) => (
+        <div class={card}>
+          <p class={prose}>
+            <strong class="font-semibold text-ink">{item.label}</strong> {item.body}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <p class={`mt-8 max-w-3xl ${prose}`}>{copy.perspectivesNote}</p>
+</Section>
+
+<Section heading={copy.notHeading}>
+  <div class="max-w-3xl space-y-5">
+    {copy.not.map((paragraph) => <p class={prose}>{paragraph}</p>)}
+  </div>
+</Section>
+
+<Section heading={copy.getHeading} class="bg-mist-light">
+  <div class="max-w-3xl space-y-5">
+    {copy.get.map((paragraph) => <p class={prose}>{paragraph}</p>)}
+  </div>
+</Section>
+
+<Section heading={copy.sizesHeading}>
+  <div class="grid gap-6 md:grid-cols-3">
+    {
+      copy.sizes.map((item) => (
+        <div class={card}>
+          <p class={prose}>
+            <strong class="font-semibold text-ink">{item.label}</strong> {item.body}
+          </p>
+        </div>
+      ))
+    }
+  </div>
+  <div class="mt-8 max-w-3xl space-y-3">
+    <p class={prose}>{copy.sizesNote}</p>
+    <p>
+      <Button href={links.russ} variant="link" class="group">{copy.sizesLinkLabel}</Button>
+    </p>
+  </div>
+</Section>
+
+<Section heading={copy.findHeading} class="bg-mist-light">
+  <div class="max-w-3xl space-y-6">
+    {
+      copy.find.map((paragraph) => (
+        <div class="rounded-[var(--radius-card)] border border-l-4 border-neutral-200 border-l-lime bg-surface p-6 shadow-card sm:p-8">
+          <p class={prose}>{paragraph}</p>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<Section heading={copy.nextHeading}>
+  <div class="max-w-3xl space-y-5">
+    {
+      copy.next.map((paragraph) => (
+        <p class={prose}>
+          <LinkedText text={paragraph} links={links} />
+        </p>
+      ))
+    }
+  </div>
+</Section>
+
+<Section heading={copy.needHeading} class="bg-mist-light">
+  <div class="max-w-3xl space-y-5">
+    {copy.need.map((paragraph) => <p class={prose}>{paragraph}</p>)}
+  </div>
+</Section>
+
+<Section heading={copy.faqHeading} id="faq" class="border-t border-neutral-200">
+  <FaqAccordion items={copy.faq} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqPageSchema(copy.faq))} />
+</Section>
+
+<Section class="border-t border-neutral-200 bg-mist-light">
+  <ConversationWidget id="end" {...widgetProps} />
+</Section>
