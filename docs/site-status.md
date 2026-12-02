@@ -20,8 +20,9 @@ Last updated: 2026-12-01, after PR #77 (The Exploration page). "Live" means merg
 - **Open PRs:** none.
 - **To check on Netlify:** `node scripts/check-live-redirects.mjs <url>` once on production (passed on a preview); one test each of the contact, request (workshops, Exploration) and booking forms, which cannot be tested from here; Rich Results Test on a Kanban, a Flight Levels and the workshops page.
 - **Waiting on Russ:** three AGB figures that differ from the FAQ wording (PR #54); saved pages, theme and plugin list for the .com switcher.
+- **Next:** German versions of the four service pages (Training, Coaching, Consulting, Facilitation), which today are English only, so the German menu and Services cards open English pages.
 - **Not started:** consent tick and privacy link on the waitlist form; 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles; a Google Calendar booking link (needs the Datenschutz updated first).
-- **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist. No "Flight Levels design" page exists yet (The Exploration names it unlinked); the German site has no coaching service page.
+- **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist. No "Flight Levels design" page exists yet (The Exploration names it unlinked, by decision).
 
 ## Analytics and tracking
 
