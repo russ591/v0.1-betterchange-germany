@@ -1,6 +1,7 @@
 // Local-only preview: renders the booker confirmation email in both
 // languages and both variants (with/without a discount) to standalone
-// HTML and plain-text files, plus the owner notification, so they can be
+// HTML and plain-text files, plus the owner notification and the withdrawal
+// emails (consumer confirmation of receipt, owner notification), so they can be
 // read or screenshotted without an email service. Not part of the build.
 //
 // Usage: node scripts/preview-registration-email.mjs <output-dir>
@@ -13,6 +14,14 @@ import {
   buildOwnerNotificationHtml,
   buildOwnerNotificationText,
 } from "../netlify/functions/lib/registration-email.js";
+import {
+  buildWithdrawalConfirmationSubject,
+  buildWithdrawalConfirmationHtml,
+  buildWithdrawalConfirmationText,
+  buildWithdrawalOwnerSubject,
+  buildWithdrawalOwnerHtml,
+  buildWithdrawalOwnerText,
+} from "../netlify/functions/lib/withdrawal-email.js";
 import { buildGoogleCalendarUrl } from "../netlify/functions/lib/calendarLink.js";
 
 const outDir = process.argv[2];
@@ -84,4 +93,20 @@ for (const locale of ["en", "de"]) {
 }
 writeFileSync(join(outDir, "owner-notification.html"), buildOwnerNotificationHtml(sample.de, { discountBreakdown }));
 writeFileSync(join(outDir, "owner-notification.txt"), buildOwnerNotificationText(sample.de, { discountBreakdown }));
+
+// The withdrawal page's emails (/widerruf/). Received at 14:07 Berlin time on
+// 3 Dec 2026 (13:07 UTC, winter time) and, for the summer-time stamp, a July date.
+const withdrawal = { name: "Anna Weber", booking: "FL2D Berlin, 24-25 November 2026 (invoice 2026-0123)", email: "anna.weber@example-corp.de" };
+const winter = new Date("2026-12-03T13:07:11Z");
+const summer = new Date("2026-07-03T13:07:11Z");
+for (const [label, receivedAt] of [["winter", winter], ["summer", summer]]) {
+  const stem = join(outDir, `withdrawal-confirmation-${label}`);
+  writeFileSync(`${stem}.html`, buildWithdrawalConfirmationHtml(withdrawal, { receivedAt }));
+  writeFileSync(`${stem}.txt`, `Subject: ${buildWithdrawalConfirmationSubject()}\n\n${buildWithdrawalConfirmationText(withdrawal, { receivedAt })}\n`);
+}
+for (const confirmation of ["sent", "failed"]) {
+  const stem = join(outDir, `withdrawal-owner-${confirmation}`);
+  writeFileSync(`${stem}.html`, buildWithdrawalOwnerHtml(withdrawal, { receivedAt: winter, confirmation }));
+  writeFileSync(`${stem}.txt`, `Subject: ${buildWithdrawalOwnerSubject(withdrawal)}\n\n${buildWithdrawalOwnerText(withdrawal, { receivedAt: winter, confirmation })}\n`);
+}
 console.log(`written to ${outDir}`);

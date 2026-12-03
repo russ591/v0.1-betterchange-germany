@@ -1,0 +1,27 @@
+---
+// A plain line of copy with inline legal links, written `[text](key)` (see
+// src/lib/linkText.ts). Used for the terms line directly above the booking
+// button (§ 312j BGB): it is a notice, not a consent, so there is no tick box.
+// Links open in a new tab so nothing typed is lost.
+import { parseLinkText } from "@/lib/linkText";
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className = "" } = Astro.props;
+const parts = parseLinkText(text, "LegalNotice");
+---
+
+<p class:list={["text-[length:var(--text-caption)] text-neutral-600", className]}>
+  {
+    parts.map((part) =>
+      part.href ? (
+        <a href={part.href} target="_blank" rel="noopener" class="font-semibold text-ink underline underline-offset-2">{part.text}</a>
+      ) : (
+        part.text
+      )
+    )
+  }
+</p>

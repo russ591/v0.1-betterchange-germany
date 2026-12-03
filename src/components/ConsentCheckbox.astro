@@ -10,7 +10,7 @@
 //
 // A label without that link fails the build: every consent text mentions the
 // privacy policy, so it must always be reachable from it.
-import { withSlash } from "@/i18n/utils";
+import { parseLinkText } from "@/lib/linkText";
 
 interface Props {
   label: string;
@@ -20,18 +20,7 @@ interface Props {
 
 const { label, name } = Astro.props;
 
-const LINKS: Record<string, string> = { privacy: withSlash("/datenschutz") };
-
-const parts: { text: string; href?: string }[] = [];
-let cursor = 0;
-for (const match of label.matchAll(/\[([^\]]+)\]\(([a-z]+)\)/g)) {
-  const href = LINKS[match[2]];
-  if (!href) throw new Error(`ConsentCheckbox: unknown link key "${match[2]}" in "${label}"`);
-  if (match.index! > cursor) parts.push({ text: label.slice(cursor, match.index) });
-  parts.push({ text: match[1], href });
-  cursor = match.index! + match[0].length;
-}
-if (cursor < label.length) parts.push({ text: label.slice(cursor) });
+const parts = parseLinkText(label, "ConsentCheckbox");
 if (!parts.some((part) => part.href)) {
   throw new Error(`ConsentCheckbox: the consent label must link to the privacy policy, as [text](privacy): "${label}"`);
 }

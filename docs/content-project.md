@@ -14,6 +14,7 @@
 ## Already live through main
 
 - **Consent ticks (#87, 3 Dec 2026).** A legal fix, so under the rules below it went to `main` on its own: the privacy-policy link on the contact and registration ticks, and a tick on the waitlist form. `ConsentCheckbox.astro`, the contact and registration labels and the waitlist tick are identical on both branches, and `main` was merged into this branch afterwards (that merge keeps the workshops request form using the component). PR #85, the same waitlist change aimed at this branch, was closed unmerged.
+- **Legal fixes (#89, 3 Dec 2026).** Also went to `main` on its own: the new AGB, the course FAQ answers for cancellation, rebooking and course cancelled (English and German), the booking button "Zahlungspflichtig buchen" / "Book with obligation to pay" with the AGB line above it, the withdrawal page `/widerruf/` with its footer link on every page, and § 6 of the AGB appended to the booker confirmation email (generated from `agb.md`). `main` was merged into this branch afterwards; the footer link, the workshops and Exploration pages and the Datenschutz-adjacent copy sit side by side without conflict. Anything new on this branch that has a form or a footer must keep the withdrawal link and, for a form that collects data, say whether the Datenschutz covers it.
 
 ## Rules while the project is held
 

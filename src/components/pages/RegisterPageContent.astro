@@ -11,6 +11,7 @@ import Badge from "@/components/Badge.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
+import LegalNotice from "@/components/LegalNotice.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
 import { formatSessionDate, isCancelled, isRegistrationClosed } from "@/lib/dates";
 import { certificationLogos } from "@/data/certifications";
@@ -619,12 +620,17 @@ const scriptCopy = {
         ></textarea>
       </div>
       <ConsentCheckbox label={t("register.consentLabel")} />
-      <button
-        type="submit"
-        class="w-full cursor-pointer rounded-[var(--radius-control)] bg-ink px-6 py-3 font-semibold text-surface transition-colors hover:bg-neutral-800 sm:w-auto"
-      >
-        {t("register.confirmRegistration")}
-      </button>
+      {/* § 312j BGB: the button must say it commits the booker to pay, and the
+          terms line sits directly above it. A plain line, not a tick box. */}
+      <div class="space-y-3">
+        <LegalNotice text={t("register.agbNotice")} />
+        <button
+          type="submit"
+          class="w-full cursor-pointer rounded-[var(--radius-control)] bg-ink px-6 py-3 font-semibold text-surface transition-colors hover:bg-neutral-800 sm:w-auto"
+        >
+          {t("register.confirmRegistration")}
+        </button>
+      </div>
     </form>
   </div>
 </Section>
