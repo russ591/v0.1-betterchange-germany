@@ -8,7 +8,7 @@ const cases = [
   // pages gain the slash
   ["/training", "/training/"],
   ["/de/training", "/de/training/"],
-  ["/training/kanban/kanban-system-design-(kmp1)", "/training/kanban/kanban-system-design-(kmp1)/"],
+  ["/training/kanban/kanban-for-teams-(kft)", "/training/kanban/kanban-for-teams-(kft)/"],
   ["/insights/agile-mishap-4:-incompetent-coaches-and-trainers", "/insights/agile-mishap-4:-incompetent-coaches-and-trainers/"],
   ["/insights/agile-mishap-1:-do-it-by-the-book!", "/insights/agile-mishap-1:-do-it-by-the-book!/"],
   ["/insights/scrum-3.0-explained", "/insights/scrum-3.0-explained/"],

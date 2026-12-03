@@ -3,9 +3,6 @@ import fl2d from "@/assets/badges/fl2d.png";
 import fl3d from "@/assets/badges/fl3d.png";
 import flsa from "@/assets/badges/flsa.png";
 import flin from "@/assets/badges/flin.png";
-import kmp from "@/assets/badges/kmp.webp";
-import esk from "@/assets/badges/esk.png";
-import flowManager from "@/assets/badges/flow-manager.png";
 import csm from "@/assets/badges/csm.png";
 import cspo from "@/assets/badges/cspo.png";
 import aCsm from "@/assets/badges/a-csm.png";
@@ -23,17 +20,14 @@ import safeForTeams from "@/assets/badges/safe-for-teams.png";
 
 // Certification badges, keyed by training-course id (the content
 // collection slug, e.g. src/content/training-courses/fl2d.md -> "fl2d").
-// Every course has one; the UI still skips the sticker for any id
+// Every course has one except the Better Change Kanban courses (KFT, A-KFT),
+// which carry no badge; the UI still skips the sticker for any id
 // missing here rather than showing a mismatched generic image.
 export const courseBadges: Record<string, ImageMetadata> = {
   fl2d,
   fl3d,
   flsa,
   flin,
-  kmp1: kmp,
-  kmp2: kmp,
-  esk,
-  "flow-manager": flowManager,
   csm,
   cspo,
   "a-csm": aCsm,

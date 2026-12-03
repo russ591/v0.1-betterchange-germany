@@ -28,7 +28,7 @@ offerCardsHeading: "What we deliver"
 offerCards:
   - icon: kanban
     label: "Kanban & Flight Levels"
-    description: "Kanban System Design (KMP1), Kanban System Improvement (KMP2), Flow Manager, and Enterprise Scale Kanban, plus the full Flight Levels series from introduction through system architecture."
+    description: "Kanban for Teams (KFT) and Advanced Kanban for Teams (A-KFT), plus the full Flight Levels series from introduction through system architecture."
   - icon: scrum
     label: "Scrum"
     description: "Certified Scrum Master (CSM) and Advanced CSM, Certified Scrum Product Owner (CSPO) and Advanced CSPO."

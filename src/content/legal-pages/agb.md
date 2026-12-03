@@ -24,9 +24,9 @@ Der Vertrag kommt zustande, wenn der Anbieter die Buchung per E-Mail bestätigt 
 
 Der Anbieter erbringt Trainings- und Schulungsleistungen gemäß der Kursbeschreibung auf der Website zum Zeitpunkt der Buchung. Hierzu gehören insbesondere:
 
-* Zertifizierte Präsenz-, Live-Online- und Selbstlernkurse (KMP1, KMP2, FL2D, FL3D, ICP-ACC u. a.)
+* Zertifizierte Präsenz-, Live-Online- und Selbstlernkurse (KFT, A-KFT, FL2D, FL3D, ICP-ACC u. a.)
 * Kursunterlagen in digitaler Form, die dauerhaft beim Kunden verbleiben
-* Zertifizierungen durch die jeweilige Zertifizierungsstelle (Kanban University, Flight Levels Academy, Scrum Alliance, ICAgile)
+* Zertifizierungen durch die jeweilige Zertifizierungsstelle (Flight Levels Academy, Scrum Alliance, ICAgile)
 * Bei Selbstlernkursen: Zugang zur Kursplattform ohne zeitliche Begrenzung; der Zugang wird nach Zahlungseingang freigeschaltet
 
 Der Anbieter behält sich vor, Referenten auszutauschen oder das Programm geringfügig anzupassen, sofern dies dem Kunden zumutbar ist und die Qualität der Leistung nicht wesentlich beeinträchtigt wird.

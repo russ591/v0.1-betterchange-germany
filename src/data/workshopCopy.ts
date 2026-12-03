@@ -1,0 +1,113 @@
+// Shared copy for the Better Change Kanban workshops (Kanban for Teams and
+// Advanced Kanban for Teams), approved by Russ on 3 Dec 2026 (handover
+// "Kanban for Teams and Advanced Kanban for Teams"). Used by every course
+// with `workshop: true`: the two cards under the title, the "why teams book
+// it for themselves" section and the booking-page offers line. Change the
+// wording only with Russ. The FAQ lives in src/content/course-faqs.
+//
+// German follows the site rules: no direct address, English course names.
+import type { Locale } from "@/lib/i18n";
+
+export interface WorkshopCopy {
+  deliveryLabel: string;
+  waysHeading: string;
+  publicCard: {
+    heading: string;
+    inPerson: string;
+    liveOnline: string;
+    // Goes before the start date of the online workshop ("starting 6 September 2027").
+    starting: string;
+    terms: string;
+    button: string;
+  };
+  teamCard: {
+    heading: string;
+    body: string;
+    button: string;
+  };
+  whyHeading: string;
+  whyBody: string;
+  // Above the booking form on a Kanban workshop's registration page.
+  offersLine: string;
+  // The Kanban package option inside the booking form.
+  package: {
+    heading: string;
+    intro: string;
+    tick: string;
+    chooseDate: string;
+    noDates: string;
+    savingsLabel: string;
+    onePerBooking: string;
+    summaryName: string;
+  };
+}
+
+const en: WorkshopCopy = {
+  deliveryLabel: "Delivered in English, with German to fall back on when it helps.",
+  waysHeading: "Two ways to take this workshop",
+  publicCard: {
+    heading: "Join a public workshop",
+    inPerson: "In person in Berlin: two days",
+    liveOnline: "Live online: four half days",
+    starting: "starting",
+    terms: "€990 per person, plus VAT; up to 12 people",
+    button: "Book a place",
+  },
+  teamCard: {
+    heading: "Bring it to your team",
+    body: "At your office, or online for teams spread across locations; one team or several, up to 12 people; price on request",
+    button: "Talk to us",
+  },
+  whyHeading: "Why teams book it for themselves",
+  whyBody:
+    "With your own team, the second part stops being an exercise. Your team builds the system it will actually use, on its own work and, if you can export it, its own data, with the people who'll live with it taking part. One team can design its board together, or three or four teams can each build their own and see where they meet. We come to your office anywhere in Germany, or run it online for teams spread across locations.",
+  offersLine:
+    "Three for the price of two: book three places on the same course and pay for two. Taking both courses? The Kanban package saves 20 %. One offer per booking. Coming with more colleagues? It's often better to bring the workshop in-house.",
+  package: {
+    heading: "Kanban package",
+    intro: "Taking both Kanban courses? Add the other course here and both cost 20 % less, per person, in either format.",
+    tick: "Add",
+    chooseDate: "Choose a date for the second course",
+    noDates: "There is no bookable date for the other course at the moment.",
+    savingsLabel: "Kanban package (20 %)",
+    onePerBooking: "One offer per booking: with the Kanban package, the 3-for-2 offer does not apply.",
+    summaryName: "Kanban package",
+  },
+};
+
+const de: WorkshopCopy = {
+  deliveryLabel: "Auf Englisch, mit Deutsch als Rückfallebene, wenn es hilft.",
+  waysHeading: "Zwei Wege zum Workshop",
+  publicCard: {
+    heading: "Offener Workshop",
+    inPerson: "Vor Ort in Berlin an zwei Tagen",
+    liveOnline: "Live online an vier halben Tagen",
+    starting: "ab",
+    terms: "€990 pro Person zzgl. MwSt.; höchstens 12 Personen",
+    button: "Platz buchen",
+  },
+  teamCard: {
+    heading: "Für das eigene Team",
+    body: "Vor Ort im Unternehmen oder online für Teams an mehreren Standorten; ein Team oder mehrere gleichzeitig, bis zu 12 Personen; Preis auf Anfrage",
+    button: "Kontakt aufnehmen",
+  },
+  whyHeading: "Warum Teams den Workshop exklusiv buchen",
+  whyBody:
+    "Mit dem eigenen Team wird der zweite Teil zur echten Arbeit. Das Team baut das System, das es tatsächlich nutzen wird, mit der eigenen Arbeit und, wenn ein Export möglich ist, mit den eigenen Daten, und alle, die damit arbeiten werden, sind dabei. Ein Team gestaltet sein Board gemeinsam, oder drei, vier Teams bauen jeweils ihr eigenes und sehen, wo sie sich berühren. Der Workshop findet vor Ort statt, überall in Deutschland, oder online für Teams an mehreren Standorten.",
+  offersLine:
+    "Drei Plätze zum Preis von zwei: drei Plätze im selben Kurs buchen, zwei bezahlen. Beide Kurse? Mit dem Kanban-Paket gibt es 20 % Rabatt. Pro Buchung gilt ein Angebot. Mit noch mehr Kolleginnen und Kollegen? Dann lohnt sich oft ein Inhouse-Workshop.",
+  package: {
+    heading: "Kanban-Paket",
+    intro: "Beide Kanban-Kurse? Der zweite Kurs lässt sich hier ergänzen, beide kosten dann pro Person 20 % weniger, in jedem Format.",
+    tick: "Ergänzen",
+    chooseDate: "Termin für den zweiten Kurs wählen",
+    noDates: "Für den anderen Kurs ist derzeit kein Termin buchbar.",
+    savingsLabel: "Kanban-Paket (20 %)",
+    onePerBooking: "Pro Buchung gilt ein Angebot: mit dem Kanban-Paket entfällt das Angebot 3 für 2.",
+    summaryName: "Kanban-Paket",
+  },
+};
+
+export function getWorkshopCopy(locale: Locale): WorkshopCopy {
+  return locale === "de" ? de : en;
+}

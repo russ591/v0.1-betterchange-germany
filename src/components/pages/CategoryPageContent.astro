@@ -150,6 +150,7 @@ const berlinDates = upcomingWithCourse
 {
   category.data.berlinHeading && category.data.berlinBody && (
     <Section class="!py-10 sm:!py-12">
+      <div class={category.data.teamHeading && category.data.teamBody ? "grid gap-6 lg:grid-cols-2" : ""}>
       <div class="rounded-[var(--radius-card)] border border-l-4 border-neutral-200 border-l-lime bg-surface p-6 shadow-card sm:p-8">
         <p class="eyebrow">{t("training.berlinEyebrow")}</p>
         <h2 class="mt-3 text-[length:var(--text-h3)] leading-[var(--text-h3--line-height)]">{category.data.berlinHeading}</h2>
@@ -186,6 +187,23 @@ const berlinDates = upcomingWithCourse
             </div>
           )
         }
+      </div>
+      {
+        category.data.teamHeading && category.data.teamBody && (
+          <div class="flex flex-col rounded-[var(--radius-card)] border border-lime bg-lime/10 p-6 shadow-card sm:p-8">
+            <h2 class="text-[length:var(--text-h3)] leading-[var(--text-h3--line-height)]">{category.data.teamHeading}</h2>
+            <p class="mt-4 text-[length:var(--text-body)] text-neutral-600">{category.data.teamBody}</p>
+            {category.data.teamButton && (
+              <a
+                href={withSlash(`${prefix}/contact`)}
+                class="mt-6 inline-flex w-fit items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800 lg:mt-auto"
+              >
+                {category.data.teamButton} <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        )
+      }
       </div>
     </Section>
   )

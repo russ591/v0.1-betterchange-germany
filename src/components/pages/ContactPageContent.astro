@@ -6,7 +6,9 @@ import type { CollectionEntry } from "astro:content";
 import Section from "@/components/Section.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
+import { getCollection } from "astro:content";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
+import { baseSlug, localeOfId } from "@/lib/i18n";
 
 interface Props {
   copy: CollectionEntry<"contact-page">["data"];
@@ -20,6 +22,15 @@ const prefix = locale === "de" ? "/de" : "";
 // name (redirect target included), so a shared name sent English
 // submissions to the German thank-you page. See RegisterPageContent.astro.
 const contactFormName = locale === "de" ? "contact-de" : "contact";
+// "Talk to us" on a Kanban workshop page links here with ?course=<id>. The
+// course is noted on the page and sent with the message in a hidden field, so
+// the form itself stays as it was. Only ids of real courses are accepted.
+const courseNames = Object.fromEntries(
+  (await getCollection("training-courses", (c) => localeOfId(c.id) === locale && c.data.workshop)).map((c) => [
+    baseSlug(c.id),
+    c.data.name,
+  ])
+);
 ---
 
 <Breadcrumbs items={[{ label: t("nav.contact") }]} />
@@ -76,6 +87,10 @@ const contactFormName = locale === "de" ? "contact-de" : "contact";
         class="space-y-5"
       >
         <input type="hidden" name="form-name" value={contactFormName} />
+        <input type="hidden" name="course" id="contact-course" value="" />
+        <p id="contact-course-note" class="text-[length:var(--text-small)] text-neutral-600" hidden>
+          {t("contact.enquiryAbout")} <strong id="contact-course-name" class="text-ink"></strong>
+        </p>
         <p class="hidden">
           <label>
             {copy.honeypotLabel} <input name="bot-field" />
@@ -126,3 +141,15 @@ const contactFormName = locale === "de" ? "contact-de" : "contact";
     </div>
   </div>
 </Section>
+
+<script define:vars={{ courseNames }}>
+  try {
+    const id = new URLSearchParams(location.search).get("course");
+    const name = id && Object.prototype.hasOwnProperty.call(courseNames, id) ? courseNames[id] : "";
+    if (name) {
+      document.getElementById("contact-course").value = name;
+      document.getElementById("contact-course-name").textContent = name;
+      document.getElementById("contact-course-note").hidden = false;
+    }
+  } catch {}
+</script>

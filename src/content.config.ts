@@ -32,6 +32,11 @@ const trainingCategory = defineCollection({
     // next Berlin dates for the category (computed, never listed here).
     berlinHeading: z.string().optional(),
     berlinBody: z.string().optional(),
+    // Optional "For your team" card beside the "In Berlin" card: heading,
+    // paragraph and button label (the button goes to the contact page).
+    teamHeading: z.string().optional(),
+    teamBody: z.string().optional(),
+    teamButton: z.string().optional(),
   }),
 });
 
@@ -55,12 +60,29 @@ const trainingCourse = defineCollection({
     // shared list from src/data/formatDetails.ts (e.g. the FLIN line on the
     // three advanced Flight Levels courses). Per locale, like all copy here.
     includedExtra: z.array(z.string()).default([]),
-    // true for a course that no longer leads to a certificate: its format
-    // cards leave out the "Certification credential" line and its page hides
-    // the general certificate FAQ. Set on the four Kanban courses (KMP1,
-    // KMP2, Flow Manager, ESK) since Russ's Kanban University licence ended
-    // on 3 Dec 2026. Per locale, so set it on the English and German entry.
+    // true for a course that carries no certificate: its format cards leave
+    // out the "Certification credential" line and its page hides the general
+    // certificate FAQ. No course sets it today (the four Kanban courses did
+    // from 3 Dec 2026 until the Better Change Kanban courses replaced them).
+    // Per locale, so set it on the English and German entry.
     noCertificate: z.boolean().default(false),
+    // Replaces the shared "Certification credential" line in this course's
+    // "Included" lists (per locale), for a course whose certificate is Better
+    // Change's own: "Better Change certificate of completion" on KFT/A-KFT.
+    certificateLine: z.string().optional(),
+    // Extra rows after Languages in the course page's fact list ("Group: up
+    // to 12 people", "Before you come: ..."), per locale.
+    extraFacts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    // The hands-on workshop layout (KFT and A-KFT): adds the "two ways to take
+    // this workshop" cards, "How it runs" and "Why teams book it for
+    // themselves" blocks, with the shared copy from src/data/workshopCopy.ts.
+    workshop: z.boolean().default(false),
+    // Optional course-specific headings for the "who it's for", "what you'll
+    // learn" and "how it runs" blocks (per locale); the shared UI strings
+    // are used when absent.
+    headings: z.object({ who: z.string(), learn: z.string(), how: z.string() }).optional(),
+    // "How it runs" paragraphs, shown when set.
+    howItRuns: z.array(z.string()).default([]),
     whoIsThisFor: z.array(z.string()),
     whatYoullLearn: z.array(z.string()),
     summary: z.string(),

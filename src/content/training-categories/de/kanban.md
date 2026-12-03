@@ -1,13 +1,15 @@
 ---
-# name/tagline/description are reviewed, approved German copy (Phase B/C/F).
+# Approved German copy from the handover of 3 Dec 2026.
 name: "Kanban"
-tagline: "Arbeit visualisieren und Flow über Teams hinweg steuern"
-description: "Die Kanban-Methode ist ein praktischer, evolutionärer Ansatz zur Steuerung und Verbesserung des Arbeitsflusses. Statt eines vorschreibenden Frameworks setzt sie beim bestehenden Status quo an und ermöglicht Verbesserung von dort aus, Arbeit sichtbar machen, laufende Arbeit begrenzen und kontinuierlich verbessern, wie Wert durch die Organisation fließt. Die von der Kanban University zertifizierten Trainings decken das gesamte Spektrum ab, von grundlegendem Systemdesign bis zu unternehmensweitem Flow-Management."
-certificationBody: Kanban University
+tagline: "Praxisnahe Kanban-Workshops für Teams, in Berlin, online oder vor Ort im Unternehmen"
+description: "Praxisnahe Workshops, keine Folienschlacht. Zuerst wird spielerisch erlebt, wie Arbeit wirklich fließt; dann entsteht ein echtes Kanban-System für das eigene Team, das direkt mitgenommen wird. Kanban for Teams bringt ein Board richtig zum Laufen. Advanced Kanban for Teams entwickelt ein laufendes System weiter, mit Prognosen, Flow-Daten und dem Umgang mit Arbeit, die sich ständig vordrängelt. Beide Workshops gibt es als offene Termine, an zwei Tagen in Berlin oder an vier halben Tagen online, und exklusiv für die eigenen Teams, vor Ort oder online."
 order: 2
 metaTitle: "Kanban-Training in Berlin und online"
-metaDescription: "Kanban-University-zertifizierte Trainings: KMP1, KMP2, Flow Manager und Enterprise Scale Kanban. In Präsenz in Berlin oder live online. Termine und Preise."
-heading: "Kanban-Training in Berlin und online"
-berlinHeading: "Kanban-Training in Berlin"
-berlinBody: "Kanban-Trainings in Berlin finden an zwei ganzen Tagen statt, in der Regel von 9:00 bis 17:00 Uhr, auf Englisch und mit viel Raum für Fragen zum eigenen Kanban-System. Derzeit stehen keine offenen Termine fest. Der nächste Termin wird hier veröffentlicht, und als Inhouse-Training für die eigenen Teams ist Kanban-Training jederzeit auf Anfrage möglich."
+metaDescription: "Praxisnahe Kanban-Workshops auf Englisch, in Berlin oder live online: verstehen, wie Arbeit fließt, und das eigene Kanban-System bauen. Offen oder inhouse."
+heading: "Kanban-Workshops für Teams, in Berlin und online"
+berlinHeading: "Kanban-Workshops in Berlin"
+berlinBody: "Beide Workshops laufen in Berlin an zwei ganzen Tagen, in der Regel von 9:00 bis 17:00 Uhr, auf Englisch und für höchstens 12 Personen. Wer beide bucht, spart mit dem Kanban-Paket 20 %."
+teamHeading: "Für das eigene Team"
+teamBody: "Das Team baut sein echtes System mit seiner echten Arbeit, und alle, die damit arbeiten werden, sind dabei, vor Ort im Unternehmen oder online. Ein Team oder mehrere gleichzeitig, bis zu 12 Personen, Preis auf Anfrage."
+teamButton: "Kontakt aufnehmen"
 ---

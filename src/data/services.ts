@@ -23,7 +23,7 @@ const servicesEn = [
     icon: "training",
     name: "Training",
     blurb: "Kanban, Flight Levels and Scrum courses, in-person in Berlin, live online, or self-paced.",
-    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "In-house delivery"],
+    items: ["Kanban KFT · A-KFT", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "In-house delivery"],
   },
   {
     icon: "coaching",
@@ -56,7 +56,7 @@ const servicesDe = [
     icon: "training",
     name: "Training",
     blurb: "Kanban-, Flight Levels- und Scrum-Kurse, vor Ort in Berlin, live online oder im Selbststudium.",
-    items: ["Kanban KMP1 · KMP2", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "Inhouse-Training"],
+    items: ["Kanban KFT · A-KFT", "Flight Levels FL2D · FL3D · FLSA", "ICP-ACC", "Inhouse-Training"],
   },
   {
     icon: "coaching",

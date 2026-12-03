@@ -217,10 +217,8 @@ export function relatedTraining(article: Article): RelatedTraining {
 
   // --- Kanban family -----------------------------------------------------
   if (inCat.has("kanban") || k.kanban >= 4 || k.titleKanban) {
-    add("kmp1", 3 + Math.floor(min(k.kanban, 12) / 2) + 3 * k.titleKanban);
-    if (k.kanban >= 10 || k.wip >= 3 || k.flow >= 3) add("kmp2", 3 + min(k.wip + k.flow, 6));
-    if (k.enterprise >= 2 || (k.scaling >= 2 && k.kanban >= 3)) add("esk", 4);
-    if (k.flow >= 4 && k.kanban >= 2) add("flow-manager", 3);
+    add("kft", 3 + Math.floor(min(k.kanban, 12) / 2) + 3 * k.titleKanban);
+    if (k.kanban >= 10 || k.wip >= 3 || k.flow >= 3) add("a-kft", 3 + min(k.wip + k.flow, 6));
   }
 
   // --- Flight Levels family ---------------------------------------------
@@ -278,10 +276,10 @@ export function relatedTraining(article: Article): RelatedTraining {
   const orgChange = pc === "Change Management" || k.transf >= 2 || k.change >= 2 || k.org >= 8;
   if (k.strategy >= 4) push("strategy", "fl3d", "flin");
   if (k.teamdyn >= 6) push("team-dynamics", "icp-atf");
-  if (cats.includes("Lean")) push("kanban", "kmp1");
+  if (cats.includes("Lean")) push("kanban", "kft");
   const byPrimary: Record<string, [TrainingSignal, ...string[]]> = {
     Coaching: ["coaching", "icp-acc"],
-    Kanban: ["kanban", "kmp1"],
+    Kanban: ["kanban", "kft"],
     "Flight Levels": ["flight-levels", "flin"],
     Scrum: ["scrum", "csm"],
     "Product Development": ["product-owner", "cspo"],
@@ -296,7 +294,7 @@ export function relatedTraining(article: Article): RelatedTraining {
     push("ai-adoption", "ai-for-product-owners");
   }
   if (k.teamdyn >= 3) push("team-dynamics", "icp-atf");
-  if (k.lean >= 3) push("kanban", "kmp1");
+  if (k.lean >= 3) push("kanban", "kft");
   if (k.poterms >= 4 || k.discover >= 3) push("product-owner", "cspo");
   if (orgChange) push("transformation", "icp-cat", "cal-1");
   if (cats.includes("Leadership") || k.leader >= 3) push("leadership", "cal-1");

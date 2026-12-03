@@ -44,7 +44,7 @@ testimonials:
   - quote: "KMP1 hat meine Sicht auf die Visualisierung von Arbeit komplett verändert. Bestmöglich umgesetzt. Tools, die ich sofort einsetzen konnte."
     role: "Agile Coach"
     location: Amsterdam
-    course: KMP1
+    course: Kanban-Training
     format: "Vor Ort"
   - quote: "Der ICP-ACC hat mir ein echtes Coaching-Framework gegeben, nicht nur Theorie. Durchgehend außergewöhnliche Facilitation."
     role: "Scrum Master"

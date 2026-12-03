@@ -24,6 +24,9 @@ import { registrationHref } from "@/lib/registrationLink";
 import { translateOffer } from "@/data/offerCopy";
 import { translateNotes } from "@/data/notesCopy";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
+import { getCollection } from "astro:content";
+import { getWorkshopCopy } from "@/data/workshopCopy";
+import { localeOfId } from "@/lib/i18n";
 
 interface Props {
   session: CollectionEntry<"training-schedules">;
@@ -61,6 +64,62 @@ const nextSession = isClosed ? await nextAvailableSession(session) : undefined;
 
 const categorySlug = baseSlug(category.id);
 const courseSlug = toPathSegment(course.data.urlSlug ?? baseSlug(course.id));
+
+// Kanban workshops (`workshop: true`): the offers line above the form, and the
+// Kanban package, which adds the other workshop's date to this booking at 20 %
+// off both. One offer per booking: with the package on, 3-for-2 is off.
+const isWorkshop = course.data.workshop;
+const workshop = getWorkshopCopy(locale);
+const PACKAGE_DISCOUNT = 0.2;
+function endIsoOf(s: CollectionEntry<"training-schedules">, c: CollectionEntry<"training-courses">) {
+  return s.data.date
+    ? new Date(s.data.date.getTime() + (s.data.format === "in-person" ? c.data.durationDays : 1) * 86_400_000).toISOString()
+    : "";
+}
+const formatLabel = (format: "in-person" | "live-online" | "self-paced") =>
+  format === "in-person" ? t("badge.inPerson") : format === "live-online" ? t("badge.liveOnline") : t("badge.selfPaced");
+let packagePartner: CollectionEntry<"training-courses"> | undefined;
+const packageOptions: {
+  id: string;
+  label: string;
+  price: number;
+  dateText: string;
+  location: string;
+  iso: string;
+  endIso: string;
+}[] = [];
+if (isWorkshop && !isClosed) {
+  const allCourses = await getCollection("training-courses", (c) => localeOfId(c.id) === locale);
+  packagePartner = allCourses.find(
+    (c) => c.data.workshop && c.data.category.id === course.data.category.id && baseSlug(c.id) !== baseSlug(course.id)
+  );
+  if (packagePartner) {
+    const partnerId = baseSlug(packagePartner.id);
+    const sessions = (await getCollection("training-schedules"))
+      .filter(
+        (sess) =>
+          baseSlug(sess.data.course.id) === partnerId &&
+          !sess.data.isExternal &&
+          sess.data.status === "available" &&
+          sess.data.date &&
+          !isRegistrationClosed(sess)
+      )
+      .sort((a, b) => a.data.date!.valueOf() - b.data.date!.valueOf());
+    for (const sess of sessions) {
+      const dateText = formatSessionDate(sess, packagePartner, "long", locale);
+      packageOptions.push({
+        id: sess.id,
+        label: `${formatLabel(sess.data.format)}: ${dateText}`,
+        price: parseFloat(sess.data.price.replace(/[^0-9.]/g, "")) || 0,
+        dateText,
+        location: sess.data.location,
+        iso: sess.data.date!.toISOString(),
+        endIso: endIsoOf(sess, packagePartner),
+      });
+    }
+  }
+}
+const ownDateText = formatSessionDate(session, course, "long", locale);
 
 const logo = category.data.certificationBody ? certificationLogos[category.data.certificationBody] : undefined;
 const badge = courseBadges[baseSlug(course.id)];
@@ -224,7 +283,7 @@ const scriptCopy = {
       >
         <div class="flex items-center justify-between text-[length:var(--text-body)] text-neutral-600">
           <span>{t("schedule.price")}</span>
-          <span>{session.data.price}</span>
+          <span id="order-unit-price">{session.data.price}</span>
         </div>
         <div class="mt-1 flex items-center justify-between text-[length:var(--text-body)] text-neutral-600">
           <span>{t("register.seats")}</span>
@@ -245,7 +304,7 @@ const scriptCopy = {
         >
           <p class="mb-1 font-semibold uppercase tracking-[0.04em]">{t("register.yourSavings")}</p>
           <div id="offer-line" class="flex items-center justify-between" hidden>
-            <span>{t("register.offerThreeForTwo")}</span>
+            <span id="offer-line-label">{t("register.offerThreeForTwo")}</span>
             <span id="order-offer-amount"></span>
           </div>
           <div id="discount-code-line" class="mt-1 flex items-center justify-between" hidden>
@@ -437,6 +496,14 @@ const scriptCopy = {
         </label>
       </p>
 
+      {
+        isWorkshop && (
+          <p class="rounded-[var(--radius-card)] border border-lime/60 bg-lime/10 p-4 text-[length:var(--text-small)] text-ink">
+            {workshop.offersLine}
+          </p>
+        )
+      }
+
       <div>
         <p class="eyebrow">{t("register.bookingDetails")}</p>
         <div class="mt-3 flex items-center gap-2">
@@ -579,6 +646,39 @@ const scriptCopy = {
         </div>
       </div>
 
+      {
+        isWorkshop && packagePartner && (
+          <div class="rounded-[var(--radius-card)] border border-neutral-300 bg-mist-light p-5" id="package-box">
+            <h3 class="text-[length:var(--text-small)] font-bold">{workshop.package.heading}</h3>
+            <p class="mt-1 text-[length:var(--text-caption)] text-neutral-600">{workshop.package.intro}</p>
+            {packageOptions.length > 0 ? (
+              <>
+                <label class="mt-3 flex cursor-pointer items-center gap-2 text-[length:var(--text-small)] font-medium">
+                  <input type="checkbox" id="package-toggle" class="h-4 w-4" />
+                  {workshop.package.tick}: {packagePartner.data.name}
+                </label>
+                <div id="package-picker" class="mt-3" hidden>
+                  <label for="package-session" class="block text-[length:var(--text-small)] font-medium">
+                    {workshop.package.chooseDate}
+                  </label>
+                  <select
+                    id="package-session"
+                    class="mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 bg-surface px-3 py-2 text-[length:var(--text-small)]"
+                  >
+                    {packageOptions.map((o) => (
+                      <option value={o.id}>{o.label}</option>
+                    ))}
+                  </select>
+                  <p class="mt-2 text-[length:var(--text-caption)] text-neutral-500">{workshop.package.onePerBooking}</p>
+                </div>
+              </>
+            ) : (
+              <p class="mt-3 text-[length:var(--text-small)] text-neutral-600">{workshop.package.noDates}</p>
+            )}
+          </div>
+        )
+      }
+
       <div>
         <div class="rounded-[var(--radius-card)] border border-neutral-300 bg-mist-light p-5">
           <div class="flex items-center gap-2">
@@ -635,7 +735,28 @@ const scriptCopy = {
   </div>
 </Section>
 
-<script define:vars={{ copy: scriptCopy, locale }}>
+<script
+  define:vars={{
+    copy: scriptCopy,
+    locale,
+    packageData: {
+      enabled: Boolean(isWorkshop && packagePartner && packageOptions.length > 0),
+      discount: PACKAGE_DISCOUNT,
+      savingsLabel: workshop.package.savingsLabel,
+      own: {
+        code: course.data.code,
+        name: course.data.name,
+        dateText: ownDateText,
+        location: session.data.location,
+        iso: session.data.date?.toISOString() ?? "",
+        endIso: endIsoOf(session, course),
+      },
+      partner: packagePartner ? { code: packagePartner.data.code, name: packagePartner.data.name } : null,
+      options: packageOptions,
+      packageName: workshop.package.summaryName,
+    },
+  }}
+>
   const seatsSelect = document.getElementById("seats");
   const attendeeBlocks = Array.from(
     document.querySelectorAll("[data-attendee-block]")
@@ -656,6 +777,10 @@ const scriptCopy = {
   const discountCodeInput = document.getElementById("discount-code");
   const applyDiscountButton = document.getElementById("apply-discount-code");
   const discountFeedbackEl = document.getElementById("discount-code-feedback");
+  const unitPriceEl = document.getElementById("order-unit-price");
+  const offerLabelEl = document.getElementById("offer-line-label");
+  const offerLabelDefault = offerLabelEl.textContent;
+  const unitPriceDefault = unitPriceEl.textContent;
   const unitPrice = parseFloat(orderTotalBlock.dataset.unitPrice ?? "0");
   const hasBulkOffer = orderTotalBlock.dataset.bulkOffer === "true";
   // German typographic convention puts a space before "%" ("25 %"); English
@@ -688,15 +813,71 @@ const scriptCopy = {
   // seat offer first, then a discount code on top of what's left —
   // each shown as its own line so the cascade from the gross subtotal
   // down to the final total is never a single opaque jump.
+  // Kanban package (Kanban workshops only): the booker adds the other
+  // workshop's date to this booking and both cost 20 % less per person, in
+  // either format. One offer per booking, so the 3-for-2 seat offer is off
+  // while the package is on. Everything that tells the booking what it covers
+  // (course, dates, location, start/end for the calendar link) is rewritten
+  // on the hidden fields, so the invoice and emails need no special case.
+  const pkg = packageData;
+  const pkgToggle = document.getElementById("package-toggle");
+  const pkgPicker = document.getElementById("package-picker");
+  const pkgSelect = document.getElementById("package-session");
+  const hiddenCourse = document.querySelector('#registration-form input[name="course"]');
+  const hiddenDate = document.querySelector('#registration-form input[name="session-date"]');
+  const hiddenDateIso = document.querySelector('#registration-form input[name="session-date-iso"]');
+  const hiddenEndIso = document.querySelector('#registration-form input[name="session-end-date-iso"]');
+  const hiddenLocation = document.querySelector('#registration-form input[name="location"]');
+  const ownHidden = hiddenCourse
+    ? {
+        course: hiddenCourse.value,
+        date: hiddenDate.value,
+        iso: hiddenDateIso.value,
+        endIso: hiddenEndIso.value,
+        location: hiddenLocation.value,
+      }
+    : null;
+  function activePackageOption() {
+    if (!pkg.enabled || !pkgToggle || !pkgToggle.checked) return null;
+    return pkg.options.find((o) => o.id === pkgSelect.value) ?? null;
+  }
+  function syncPackageFields() {
+    const option = activePackageOption();
+    if (!ownHidden) return;
+    if (!option) {
+      hiddenCourse.value = ownHidden.course;
+      hiddenDate.value = ownHidden.date;
+      hiddenDateIso.value = ownHidden.iso;
+      hiddenEndIso.value = ownHidden.endIso;
+      hiddenLocation.value = ownHidden.location;
+      return;
+    }
+    hiddenCourse.value = `${pkg.packageName}: ${pkg.own.name} + ${pkg.partner.name}`;
+    hiddenDate.value = `${pkg.own.code}: ${pkg.own.dateText}; ${pkg.partner.code}: ${option.dateText}`;
+    hiddenLocation.value =
+      pkg.own.location === option.location ? pkg.own.location : `${pkg.own.location}; ${option.location}`;
+    // The calendar link and the payment due date follow whichever course starts first.
+    const ownFirst = !pkg.own.iso || !option.iso || pkg.own.iso <= option.iso;
+    hiddenDateIso.value = ownFirst ? pkg.own.iso : option.iso;
+    hiddenEndIso.value = ownFirst ? pkg.own.endIso : option.endIso;
+  }
+
   function updateTotal(seats) {
     orderSeatsEl.textContent = String(seats);
 
-    const grossSubtotal = seats * unitPrice;
+    const option = activePackageOption();
+    const perSeat = unitPrice + (option ? option.price : 0);
+    unitPriceEl.textContent = option ? formatPrice(perSeat) : unitPriceDefault;
+    syncPackageFields();
+
+    const grossSubtotal = seats * perSeat;
     orderSubtotalEl.textContent = formatPrice(grossSubtotal);
 
-    // Every 3rd seat is free under the "3 seats for the price of 2" offer.
-    const freeSeats = hasBulkOffer ? Math.floor(seats / 3) : 0;
-    const offerAmount = freeSeats * unitPrice;
+    // Every 3rd seat is free under the "3 seats for the price of 2" offer;
+    // with the Kanban package on, 20 % comes off instead (never both).
+    const freeSeats = hasBulkOffer && !option ? Math.floor(seats / 3) : 0;
+    const offerAmount = option ? grossSubtotal * pkg.discount : freeSeats * unitPrice;
+    offerLabelEl.textContent = option ? pkg.savingsLabel : offerLabelDefault;
     if (offerAmount > 0) {
       offerAmountEl.textContent = `-${formatPrice(offerAmount)}`;
       offerLineEl.hidden = false;
@@ -827,6 +1008,15 @@ const scriptCopy = {
   }
 
   seatsSelect.addEventListener("change", updateAttendeeBlocks);
+  if (pkgToggle) {
+    pkgToggle.addEventListener("change", () => {
+      pkgPicker.hidden = !pkgToggle.checked;
+      updateTotal(parseInt(seatsSelect.value, 10));
+    });
+    pkgSelect.addEventListener("change", () => updateTotal(parseInt(seatsSelect.value, 10)));
+  }
+  // A browser can restore a ticked box on back/forward without a change event.
+  if (pkgToggle && pkgPicker) pkgPicker.hidden = !pkgToggle.checked;
   updateAttendeeBlocks();
 
   // Mirror the booking-contact fields into attendee 1 until attendee 1

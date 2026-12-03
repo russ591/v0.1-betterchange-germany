@@ -104,13 +104,107 @@
 # its old registration URL to the course page in both locales.
 [[redirects]]
   from = "/training/register/flowmgr-ber-06-10-2026"
-  to = "/training/kanban/flow-manager/"
+  to = "/training/kanban/"
   status = 301
 
 [[redirects]]
   from = "/de/training/register/flowmgr-ber-06-10-2026"
-  to = "/de/training/kanban/flow-manager/"
+  to = "/de/training/kanban/"
   status = 301
+
+# --- Kanban for Teams replaces the Kanban University courses (3 Dec 2026) -
+# KMP1 became Kanban for Teams (KFT) and KMP2 Advanced Kanban for Teams
+# (A-KFT); Flow Manager and ESK are gone and go to the Kanban hub. The four
+# cancelled KMP session files stay as records, so their registration pages
+# exist and the redirect has to be forced to win over them.
+[[redirects]]
+  from = "/training/kanban/kanban-system-design-(kmp1)"
+  to = "/training/kanban/kanban-for-teams-(kft)/"
+  status = 301
+
+[[redirects]]
+  from = "/de/training/kanban/kmp1"
+  to = "/de/training/kanban/kft/"
+  status = 301
+
+[[redirects]]
+  from = "/training/kanban/kanban-system-improvement-(kmp2)"
+  to = "/training/kanban/advanced-kanban-for-teams-(a-kft)/"
+  status = 301
+
+[[redirects]]
+  from = "/de/training/kanban/kmp2"
+  to = "/de/training/kanban/a-kft/"
+  status = 301
+
+[[redirects]]
+  from = "/training/kanban/flow-manager"
+  to = "/training/kanban/"
+  status = 301
+
+[[redirects]]
+  from = "/de/training/kanban/flow-manager"
+  to = "/de/training/kanban/"
+  status = 301
+
+[[redirects]]
+  from = "/training/kanban/enterprise-scale-kanban-(esk)"
+  to = "/training/kanban/"
+  status = 301
+
+[[redirects]]
+  from = "/de/training/kanban/esk"
+  to = "/de/training/kanban/"
+  status = 301
+
+# The old registration pages of the cancelled KMP dates go to the replacement course.
+[[redirects]]
+  from = "/training/register/kmp1-ber-03-12-2026"
+  to = "/training/kanban/kanban-for-teams-(kft)/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/training/register/kmp1-ber-03-12-2026"
+  to = "/de/training/kanban/kft/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/register/kmp1-ber-15-04-2027"
+  to = "/training/kanban/kanban-for-teams-(kft)/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/training/register/kmp1-ber-15-04-2027"
+  to = "/de/training/kanban/kft/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/register/kmp2-ber-07-12-2026"
+  to = "/training/kanban/advanced-kanban-for-teams-(a-kft)/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/training/register/kmp2-ber-07-12-2026"
+  to = "/de/training/kanban/a-kft/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/training/register/kmp2-ber-19-04-2027"
+  to = "/training/kanban/advanced-kanban-for-teams-(a-kft)/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/de/training/register/kmp2-ber-19-04-2027"
+  to = "/de/training/kanban/a-kft/"
+  status = 301
+  force = true
 
 # The Berlin FLSA session moved from 15-16 Dec 2026 to 1-2 Dec 2026.
 [[redirects]]

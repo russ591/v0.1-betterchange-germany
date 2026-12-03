@@ -51,6 +51,7 @@ general:
       und der vollständigen Erstattung bereits gezahlter Beträge. Für kurzfristig
       umgebuchte Plätze gelten stattdessen die Umbuchungsregeln.
   - id: language
+    excludeCategories: [kanban]
     question: "In welcher Sprache findet der Kurs statt?"
     answer: >-
       Die Kurse finden auf Englisch statt, sofern beim jeweiligen Termin nichts
@@ -65,6 +66,7 @@ general:
       eingeplant. Die Details zum Veranstaltungsort kommen rechtzeitig vor
       Kursbeginn per E-Mail.
   - id: online
+    excludeCategories: [kanban]
     formats: [live-online]
     question: "Wie laufen die Live-Online-Kurse ab?"
     answer: >-
@@ -75,12 +77,17 @@ general:
       Mikrofon sowie eine stabile Internetverbindung; ein zweiter Bildschirm
       erleichtert die Arbeit in Miro spürbar.
   - id: certificate
-    excludeCategories: [scaling]
+    excludeCategories: [scaling, kanban]
     question: "Gibt es ein Zertifikat, und ist es im Preis enthalten?"
     answer: >-
       Ja. Der Zertifizierungsnachweis der jeweiligen Zertifizierungsstelle (Flight
-      Levels Academy, Kanban University, Scrum Alliance oder ICAgile) und alle
-      Kursunterlagen sind im Preis enthalten.
+      Levels Academy, Scrum Alliance oder ICAgile) und alle Kursunterlagen sind
+      im Preis enthalten.
+  - id: certificate-kanban
+    onlyCategories: [kanban]
+    question: "Gibt es ein Zertifikat?"
+    answer: >-
+      Ja: ein Teilnahmezertifikat von Better Change mit Kurs, Datum und Inhalten.
   - id: private
     question: "Ist der Kurs auch als Inhouse-Training möglich?"
     answer: >-
@@ -94,8 +101,16 @@ general:
       Ja. Bei allen Flight-Levels-Kursen gilt 3 für 2: Wer drei Plätze für
       denselben Kurs bucht, vor Ort oder online, zahlt nur zwei. Das gilt auch für
       FLIN als Einzelbuchung.
+  - id: discount-kanban
+    onlyCategories: [kanban]
+    question: "Gibt es einen Rabatt bei mehreren Plätzen?"
+    answer: >-
+      Ja, eines von zwei Angeboten: Drei Plätze im selben Kurs kosten so viel wie
+      zwei, oder wer beide Kanban-Kurse besucht, spart mit dem Kanban-Paket 20 %.
+      Pro Buchung gilt ein Angebot. Für größere Gruppen ist ein Inhouse-Workshop
+      oft die bessere Wahl.
   - id: discount-other
-    excludeCategories: [flight-levels]
+    excludeCategories: [flight-levels, kanban]
     question: "Gibt es Rabatt bei mehreren Buchungen?"
     answer: >-
       Derzeit nicht. Für größere Gruppen ist ein exklusives Inhouse-Training oft
@@ -137,21 +152,42 @@ families:
           zeitlich unbegrenztem Zugang. Der Zugangslink kommt per E-Mail, sobald die
           Zahlung eingegangen ist (bei FL2D, FL3D und FLSA zusammen mit dem
           FLIN-Zugangslink).
-  - id: kanban-university
-    # Shown on no course page since 3 Dec 2026 (Russ's Kanban University
-    # licence ended); the questions are kept for the later Kanban rename.
-    courses: []
+  - id: kanban
+    courses: [kft, a-kft]
     questions:
-      - id: certification
-        question: "Welche Zertifizierung gibt es?"
+      - id: group-size
+        question: "Wie viele Personen können teilnehmen?"
         answer: >-
-          Nach Abschluss von KMP1 gibt es ein Zertifikat der Kanban University. Mit
-          dem zusätzlichen Abschluss von KMP2 folgt die vollständige Zertifizierung
-          als Kanban Management Professional (KMP).
-      - id: kmp1-first
-        question: "Ist KMP1 Voraussetzung für KMP2?"
+          Bis zu 12, offen oder exklusiv. Exklusiv kann das ein ganzes Team sein
+          oder einige Personen aus mehreren Teams.
+      - id: where
+        question: "Wo findet der Workshop statt?"
         answer: >-
-          Ja, KMP1 muss vor KMP2 abgeschlossen sein.
+          Offene Workshops laufen in Berlin oder online, exklusive im eigenen Büro,
+          in einem selbst gebuchten Raum oder online. Vor Ort bringen wir alles
+          mit.
+      - id: online-version
+        question: "Wie funktioniert die Online-Version?"
+        answer: >-
+          Vier halbe Tage, live per Video und auf einem gemeinsamen virtuellen
+          Whiteboard, mit derselben praktischen Mischung aus Simulationen, Spielen
+          und Bauen wie im Raum, in kleiner Gruppe.
+      - id: which-language
+        question: "In welcher Sprache?"
+        answer: >-
+          Auf Englisch, mit Deutsch als Rückfallebene, wenn es hilft.
+      - id: prepare-private
+        question: "Wie wird ein exklusiver Workshop vorbereitet?"
+        answer: >-
+          Ein kurzes Gespräch über die Teams, eine echte Herausforderung von jeder
+          teilnehmenden Person und, wenn möglich, ein Export der letzten drei bis
+          sechs Monate aus dem Ticketsystem, damit der zweite Teil mit echten
+          Zahlen arbeitet.
+      - id: adapt
+        question: "Lässt sich der Workshop anpassen?"
+        answer: >-
+          Ja. Der Ablauf bleibt, die Beispiele und die gebauten Systeme sind die
+          eigenen.
   - id: scrum-alliance
     courses: [csm, cspo, a-csm, a-cspo, csp-sm, cal-1, cal-2]
     questions:
