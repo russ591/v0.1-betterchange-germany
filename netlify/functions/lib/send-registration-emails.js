@@ -38,6 +38,7 @@ import {
   buildWithdrawalOwnerText,
   isSingleEmail,
 } from "./withdrawal-email.js";
+import { lookupBookingSafely } from "./lexware-lookup.js";
 import { buildGoogleCalendarUrl } from "./calendarLink.js";
 
 const FROM_ADDRESS = "Better Change Germany <russ@betterchange-consulting.de>";
@@ -151,11 +152,16 @@ export async function sendWaitlistNotification(data) {
 // order: first the consumer's confirmation of receipt (bilingual, with the
 // date and time of receipt in Berlin time), then our internal notification,
 // which says whether that confirmation actually went out, so a failure is
-// never silent. `receivedAt` is when Netlify received the submission (its
+// never silent, and carries a read-only Lexware lookup of the booking plus a
+// pre-filled reply to the customer (the lookup only starts after the
+// confirmation is sent, and cannot stop the notification). `receivedAt` is when Netlify received the submission (its
 // `created_at`), not when this function happens to run. `transporter` can be
 // injected for tests. No invoice, no Lexware call: whether the withdrawal is
 // valid and what follows from it is handled by hand.
-export async function sendWithdrawalEmails(data, { receivedAt = new Date(), transporter = getTransporter() } = {}) {
+export async function sendWithdrawalEmails(
+  data,
+  { receivedAt = new Date(), transporter = getTransporter(), lookup = lookupBookingSafely } = {}
+) {
   const results = { confirmation: "not attempted", ownerNotification: "not attempted" };
 
   if (!transporter) {
@@ -186,7 +192,18 @@ export async function sendWithdrawalEmails(data, { receivedAt = new Date(), tran
     }
   }
 
-  const ownerOpts = { receivedAt, confirmation: results.confirmation };
+  // Only now, with the consumer's receipt already sent (or skipped), look the
+  // booking up in Lexware (read-only; it never throws and gives up after 5 s).
+  // Whatever happens, the notification below still goes out.
+  let lookupResult = null;
+  try {
+    lookupResult = await lookup({ booking: data.booking, email: data.email });
+  } catch (error) {
+    console.error("submission-created: withdrawal Lexware lookup threw:", error?.message ?? error);
+    lookupResult = { state: "error", message: "Lexware lookup failed. Please check the invoice in Lexware by hand." };
+  }
+
+  const ownerOpts = { receivedAt, confirmation: results.confirmation, lookup: lookupResult };
   try {
     await transporter.sendMail({
       from: FROM_ADDRESS,

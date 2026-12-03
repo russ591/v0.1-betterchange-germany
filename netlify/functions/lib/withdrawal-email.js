@@ -8,11 +8,15 @@
 //      time of receipt in Berlin time. It confirms RECEIPT ONLY. It never says
 //      the withdrawal is valid, accepted or in time; that is decided by hand.
 //   2. An internal notification to us (English, like the other internal
-//      emails), which also says whether the consumer's confirmation went out.
+//      emails), which also says whether the consumer's confirmation went out,
+//      what a read-only Lexware lookup found for the booking (lexware-lookup.js)
+//      and a pre-filled reply to the customer, German and English
+//      (withdrawal-reply.js).
 //
 // Everything here is pure (no sending), so scripts/test-withdrawal-emails.mjs
 // and scripts/preview-registration-email.mjs can render it without Gmail.
 import { escapeHtml, signatureBlockHtml, signatureBlockText } from "./registration-email.js";
+import { buildReplyTemplates, formatMoney } from "./withdrawal-reply.js";
 
 const MAX_FIELD = 400;
 
@@ -192,11 +196,86 @@ export function buildWithdrawalOwnerSubject(data) {
   return `WITHDRAWAL received: ${name || "unknown"}${booking ? ` — ${booking}` : ""}`;
 }
 
+const invoiceDate = (iso) =>
+  iso ? new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" }).format(new Date(`${iso}T00:00:00Z`)) : "no date";
+
+// The "Lexware" block: one line per matching invoice, or one line saying why
+// there is none. Plain data first, so the HTML and text versions agree.
+export function lexwareBlock(lookup, data = {}) {
+  if (!lookup) return { message: "Lexware lookup not attempted.", scope: null, items: [], notes: [] };
+  if (lookup.state === "error") return { message: lookup.message, scope: null, items: [], notes: [] };
+  if (lookup.state === "none") {
+    return { message: `No matching invoice found in Lexware for ${lookup.query}`, scope: null, items: [], notes: [] };
+  }
+  const items = lookup.invoices.map((invoice) => {
+    const money = (value) => (value === null ? "?" : formatMoney(value, invoice.currency, "en"));
+    return {
+      text: `${invoice.number || "draft, no number yet"} · ${invoiceDate(invoice.date)} · ${money(invoice.total)} · ${invoice.status} · open ${money(invoice.open)}`,
+      link: invoice.link,
+    };
+  });
+  const scope = lookup.via === "number" ? `Found by invoice number ${lookup.query}` : `Found by email address ${lookup.query}, newest first`;
+  const notes = [];
+  if (lookup.via === "email" && lookup.total > lookup.invoices.length) notes.push(`Showing the newest ${lookup.invoices.length} of ${lookup.total} invoices for this contact.`);
+  if (lookup.testMode) notes.push("Test mode: draft invoices are included.");
+  return { message: null, scope, items, notes };
+}
+
+function lexwareHtml(block) {
+  const muted = "margin:0 0 6px;font-size:13px;line-height:1.6;color:#737373;";
+  const body = block.message
+    ? `<p style="margin:0;font-size:15px;line-height:1.6;color:#525252;">${escapeHtml(block.message)}</p>`
+    : `<p style="${muted}">${escapeHtml(block.scope)}</p>
+                ${block.items
+                  .map(
+                    (item) =>
+                      `<p style="margin:0 0 6px;font-size:15px;line-height:1.6;color:#0a0a0a;">${escapeHtml(item.text)} · <a href="${escapeHtml(item.link)}" style="color:#0a0a0a;font-weight:600;">Open in Lexware</a></p>`
+                  )
+                  .join("\n                ")}
+                ${block.notes.map((note) => `<p style="${muted}">${escapeHtml(note)}</p>`).join("")}`;
+  return `<p style="margin:24px 0 8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#737373;">Lexware</p>
+                ${body}`;
+}
+
+function lexwareText(block) {
+  if (block.message) return ["LEXWARE", block.message];
+  return ["LEXWARE", block.scope, ...block.items.map((item) => `- ${item.text} | ${item.link}`), ...block.notes];
+}
+
+function replyHtml(templates) {
+  const p = "margin:0 0 12px;font-size:15px;line-height:1.6;color:#0a0a0a;";
+  const one = (reply) =>
+    `<p style="${p}font-weight:600;">${escapeHtml(reply.subject)}</p>
+                ${reply.paragraphs.map((text) => `<p style="${p}">${escapeHtml(text)}</p>`).join("\n                ")}
+                <p style="${p}">${reply.signoff.map(escapeHtml).join("<br>")}</p>`;
+  const hints = [
+    templates.hasBlanks ? "Parts still in [square brackets] need filling in by hand." : null,
+    templates.bothPaymentLines ? "No single clear invoice: delete the payment line that does not apply." : null,
+  ].filter(Boolean);
+  return `<p style="margin:28px 0 8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#737373;">Antwort an den Kunden / Reply to the customer</p>
+                ${hints.map((hint) => `<p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#737373;">${escapeHtml(hint)}</p>`).join("")}
+                <p style="margin:16px 0 8px;font-size:13px;font-weight:600;color:#737373;">Deutsch</p>
+                ${one(templates.de)}
+                <p style="margin:24px 0 8px;font-size:13px;font-weight:600;color:#737373;">English</p>
+                ${one(templates.en)}`;
+}
+
+function replyText(templates) {
+  const hints = [
+    templates.hasBlanks ? "Parts still in [square brackets] need filling in by hand." : null,
+    templates.bothPaymentLines ? "No single clear invoice: delete the payment line that does not apply." : null,
+  ].filter(Boolean);
+  const one = (reply) => [reply.subject, "", ...reply.paragraphs.flatMap((text) => [text, ""]), ...reply.signoff];
+  return ["ANTWORT AN DEN KUNDEN / REPLY TO THE CUSTOMER", ...hints, "", "--- Deutsch ---", ...one(templates.de), "", "--- English ---", ...one(templates.en)];
+}
+
 // `confirmation` is what the sender reported for the consumer's email:
 // "sent", "failed", "skipped: ..." (see send-registration-emails.js).
-export function buildWithdrawalOwnerHtml(data, { receivedAt = new Date(), confirmation = "not attempted" } = {}) {
+// `lookup` is the read-only Lexware lookup result (lexware-lookup.js), or null.
+export function buildWithdrawalOwnerHtml(data, { receivedAt = new Date(), confirmation = "not attempted", lookup = null } = {}) {
   const { name, booking, email } = fields(data);
   const ok = confirmation === "sent";
+  const templates = buildReplyTemplates(data, { receivedAt, lookup });
   return `<!doctype html>
 <html>
   <body style="margin:0;padding:0;background:#f9f8f4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
@@ -226,6 +305,8 @@ export function buildWithdrawalOwnerHtml(data, { receivedAt = new Date(), confir
                   }
                 </p>
                 <p style="margin:0;font-size:15px;line-height:1.6;color:#525252;">Whether the withdrawal is valid and in time (14 days, § 6 of the AGB) is for you to decide; nothing has been cancelled or refunded automatically.</p>
+                ${lexwareHtml(lexwareBlock(lookup, data))}
+                ${replyHtml(templates)}
               </td>
             </tr>
           </table>
@@ -236,8 +317,9 @@ export function buildWithdrawalOwnerHtml(data, { receivedAt = new Date(), confir
 </html>`;
 }
 
-export function buildWithdrawalOwnerText(data, { receivedAt = new Date(), confirmation = "not attempted" } = {}) {
+export function buildWithdrawalOwnerText(data, { receivedAt = new Date(), confirmation = "not attempted", lookup = null } = {}) {
   const { name, booking, email } = fields(data);
+  const templates = buildReplyTemplates(data, { receivedAt, lookup });
   return [
     "New withdrawal (Widerruf)",
     "",
@@ -251,5 +333,9 @@ export function buildWithdrawalOwnerText(data, { receivedAt = new Date(), confir
       : `THE CONFIRMATION OF RECEIPT WAS NOT SENT to the consumer (${confirmation}). Please send it by hand: it must state the content of the declaration and the date and time of receipt above.`,
     "",
     "Whether the withdrawal is valid and in time (14 days, § 6 of the AGB) is for you to decide; nothing has been cancelled or refunded automatically.",
+    "",
+    ...lexwareText(lexwareBlock(lookup, data)),
+    "",
+    ...replyText(templates),
   ].join("\n");
 }

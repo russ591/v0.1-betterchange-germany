@@ -38,8 +38,10 @@ export const en = {
   "footer.trainingHeading": "Training",
   "footer.companyHeading": "Company",
   "footer.rights": "All rights reserved.",
-  // § 356a BGB withdrawal button: on every page, beside Impressum/AGB.
-  "footer.withdraw": "Withdraw from contract",
+  // § 356a BGB withdrawal button: on every page, beside Impressum/AGB. English-
+  // layout pages include the German-only legal pages at the root (/agb/,
+  // /widerruf/, /impressum/, /datenschutz/), so the German label rides along.
+  "footer.withdraw": "Withdraw from contract (Vertrag widerrufen)",
 
   "schedule.course": "Course",
   "schedule.date": "Date",
