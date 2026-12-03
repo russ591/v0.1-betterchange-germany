@@ -21,14 +21,20 @@ general:
   - id: cancellation
     question: "Was gilt, wenn die Teilnahme doch nicht möglich ist?"
     answer: >-
-      Bis 14 Tage vor Kursbeginn ist die Stornierung kostenlos. Zwischen 8 und 14
-      Tagen vorher fallen 50 % der Kursgebühr an, innerhalb von 7 Tagen vor
-      Kursbeginn die volle Gebühr. Stornierungen erfolgen per E-Mail.
+      Eine Stornierung mehr als 14 Tage vor Kursbeginn ist kostenlos. Zwischen 14
+      und 8 Tagen vorher fallen 50 % der Kursgebühr an, ab 7 Tagen vor Kursbeginn
+      die volle Gebühr. Stornierungen erfolgen per E-Mail.
   - id: rebooking
     question: "Ist eine Umbuchung möglich?"
     answer: >-
       Ja. Eine Umbuchung auf einen anderen Termin desselben Kurses ist kostenlos,
-      sofern Plätze frei sind.
+      sofern Plätze frei sind. Bei einer Umbuchung 14 Tage oder weniger vor dem
+      ursprünglichen Termin behält die Buchung die Stornobedingungen, die zum
+      Zeitpunkt der Umbuchung galten. Ein in der letzten Woche umgebuchter Platz
+      lässt sich also später nicht mehr gegen Erstattung stornieren, und findet
+      der neue Termin nicht statt, gibt es stattdessen einen Platz an einem
+      späteren Termin. Findet der Kurs innerhalb von 12 Monaten nicht wieder
+      statt, steht ein anderer Kurs im gleichen Wert zur Wahl.
   - id: substitute
     question: "Kann ein:e Kolleg:in den Platz übernehmen?"
     answer: >-
@@ -39,10 +45,11 @@ general:
   - id: course-cancelled
     question: "Kann ein Kurs abgesagt werden?"
     answer: >-
-      Das kommt gelegentlich vor. Ob ein Kurs stattfindet, wird 14 Tage vor
-      Beginn entschieden, und im Fall einer Absage gibt es dann sofort Bescheid. Bei
+      Das kommt gelegentlich vor. Ob ein Kurs stattfindet, wird 14 Tage vor Beginn
+      entschieden, und im Fall einer Absage gibt es dann sofort Bescheid. Bei
       einer Absage besteht die Wahl zwischen einem Platz an einem späteren Termin
-      und der vollständigen Erstattung bereits gezahlter Beträge.
+      und der vollständigen Erstattung bereits gezahlter Beträge. Für kurzfristig
+      umgebuchte Plätze gelten stattdessen die Umbuchungsregeln.
   - id: language
     question: "In welcher Sprache findet der Kurs statt?"
     answer: >-

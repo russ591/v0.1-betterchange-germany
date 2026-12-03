@@ -38,6 +38,8 @@ export const en = {
   "footer.trainingHeading": "Training",
   "footer.companyHeading": "Company",
   "footer.rights": "All rights reserved.",
+  // § 356a BGB withdrawal button: on every page, beside Impressum/AGB.
+  "footer.withdraw": "Withdraw from contract",
 
   "schedule.course": "Course",
   "schedule.date": "Date",
@@ -281,7 +283,12 @@ export const en = {
     "I agree to my data being used to process this registration, in line with the [privacy policy](privacy).",
   "register.waitlistConsentLabel":
     "I agree to my data being used to let me know if a place becomes available, in line with the [privacy policy](privacy).",
-  "register.confirmRegistration": "Confirm registration",
+  // § 312j BGB: the button that completes a paid booking must say it commits
+  // the booker to pay. Do not rename it back to "Confirm registration"; the
+  // line above it is a plain notice, not a tick box.
+  "register.confirmRegistration": "Book with obligation to pay",
+  "register.agbNotice":
+    "The [terms and conditions (AGB, in German)](agb) apply, including the right of withdrawal for consumers.",
   // Sold-out/waitlist messaging, the meta description's verb phrase, the
   // price-breakdown offer line, and the discount-code JS feedback strings
   // -- added in a later round of the same register-pages draft.
@@ -360,6 +367,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "footer.trainingHeading": "Training",
   "footer.companyHeading": "Unternehmen",
   "footer.rights": "Alle Rechte vorbehalten.",
+  "footer.withdraw": "Vertrag widerrufen",
 
   "schedule.course": "Kurs",
   "schedule.date": "Datum",
@@ -586,7 +594,9 @@ const deOverrides: Partial<Record<UIKey, string>> = {
     "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Bearbeitung dieser Anmeldung verwendet werden.",
   "register.waitlistConsentLabel":
     "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Benachrichtigung über einen frei werdenden Platz verwendet werden.",
-  "register.confirmRegistration": "Anmeldung bestätigen",
+  "register.confirmRegistration": "Zahlungspflichtig buchen",
+  "register.agbNotice":
+    "Es gelten die [AGB](agb) einschließlich der Widerrufsbelehrung für Verbraucher.",
 
   // Sold-out/waitlist messaging, the meta description's verb phrase, the
   // price-breakdown offer line, and the discount-code JS feedback strings

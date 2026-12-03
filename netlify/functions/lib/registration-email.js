@@ -3,7 +3,9 @@
 // scripts/preview-registration-email.mjs (local preview / screenshot, no
 // email service required).
 
-function escapeHtml(value) {
+import { WIDERRUF_NOTICE } from "./widerruf-notice.generated.js";
+
+export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => (
     { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
   ));
@@ -53,6 +55,10 @@ const BOOKER_COPY = {
     questions: "Questions in the meantime? Just reply to this email.",
     signoff: "Talk soon,",
     role: "Certified Trainer and Coach",
+    withdrawLabel: "Withdraw from contract",
+    // The notice itself is the AGB's own German text (see WIDERRUF_NOTICE);
+    // the English email only adds this one line saying what it is.
+    noticeIntro: "For consumers: your right of withdrawal (in German)",
   },
   de: {
     subject: (course) => `Anmeldung bestätigt: ${course || "Ihr Kurs"}`,
@@ -80,6 +86,8 @@ const BOOKER_COPY = {
     questions: "Haben Sie in der Zwischenzeit Fragen? Antworten Sie einfach auf diese E-Mail.",
     signoff: "Herzliche Grüße",
     role: "Zertifizierter Trainer und Coach",
+    withdrawLabel: "Vertrag widerrufen",
+    noticeIntro: null,
   },
 };
 
@@ -103,6 +111,91 @@ function nextStepLogistics(data, c) {
 function formatAmount(value, locale) {
   const text = String(value ?? "");
   return locale === "de" ? text.replace(/,/g, ".") : text;
+}
+
+// The withdrawal page (§ 356a BGB). The AGB's withdrawal notice names this
+// exact URL, and scripts/test-withdrawal-emails.mjs checks the two agree.
+export const WITHDRAWAL_URL = "https://betterchange-consulting.de/widerruf/";
+
+// The signature block shared by every email that goes out in Russ's name.
+export function signatureBlockHtml(role) {
+  return `<table role="presentation" cellpadding="0" cellspacing="0" style="border-top:1px solid #e4e4e4;padding-top:20px;">
+                  <tr>
+                    <td style="vertical-align:top;font-size:14px;line-height:1.6;color:#525252;">
+                      <p style="margin:0;font-weight:700;color:#0a0a0a;">Russell Hill</p>
+                      <p style="margin:0;">${role}</p>
+                      <p style="margin:0 0 8px;color:#a3a3a3;">(FL Guide, AKT, CAL, CEC, CTC)</p>
+                      <p style="margin:0;"><a href="mailto:russ@betterchange-consulting.de" style="color:#0a0a0a;text-decoration:none;">russ@betterchange-consulting.de</a></p>
+                      <p style="margin:0 0 10px;">+49 151 1564 9226</p>
+                      <p style="margin:0;font-weight:700;color:#0a0a0a;">Better Change Germany</p>
+                    </td>
+                  </tr>
+                </table>`;
+}
+
+export function signatureBlockText(role) {
+  return [
+    "Russell Hill",
+    role,
+    "(FL Guide, AKT, CAL, CEC, CTC)",
+    "russ@betterchange-consulting.de",
+    "+49 151 1564 9226",
+  ];
+}
+
+function noticeInlineHtml(segments) {
+  return segments
+    .map((seg) =>
+      seg.href
+        ? `<a href="${escapeHtml(seg.href)}" style="color:#0a0a0a;text-decoration:underline;">${escapeHtml(seg.text)}</a>`
+        : escapeHtml(seg.text)
+    )
+    .join("");
+}
+
+// Links whose text is not the address itself keep it in brackets, so the plain
+// text email loses nothing the HTML one shows.
+function noticeInlineText(segments) {
+  return segments.map((seg) => (seg.href && seg.text !== seg.href && !seg.href.startsWith("mailto:") ? `${seg.text} (${seg.href})` : seg.text)).join("");
+}
+
+// § 6 of the AGB, word for word, appended to the booker confirmation in both
+// languages (consumers must receive the withdrawal notice and the model
+// withdrawal form on a durable medium). The text comes from WIDERRUF_NOTICE,
+// generated from agb.md, so the email and the AGB page cannot drift apart.
+function withdrawalNoticeHtml(c) {
+  const small = "font-size:13px;line-height:1.6;color:#525252;";
+  const blocks = WIDERRUF_NOTICE.blocks
+    .map((block) => {
+      if (block.type === "h3") return `<p style="margin:16px 0 4px;${small}font-weight:700;color:#0a0a0a;">${escapeHtml(block.text)}</p>`;
+      if (block.type === "ul")
+        return `<ul style="margin:0 0 8px;padding-left:20px;${small}">${block.items.map((item) => `<li>${noticeInlineHtml(item)}</li>`).join("")}</ul>`;
+      return `<p style="margin:0 0 8px;${small}">${noticeInlineHtml(block.inline)}</p>`;
+    })
+    .join("\n                  ");
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:28px;border-top:1px solid #e4e4e4;">
+                  <tr>
+                    <td style="padding-top:20px;">
+                  ${c.noticeIntro ? `<p style="margin:0 0 8px;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:#737373;">${c.noticeIntro}</p>` : ""}
+                  <p style="margin:0 0 8px;font-size:15px;font-weight:700;color:#0a0a0a;">${escapeHtml(WIDERRUF_NOTICE.heading)}</p>
+                  <p style="margin:0 0 12px;font-size:14px;"><a href="${WITHDRAWAL_URL}" style="color:#0a0a0a;font-weight:600;text-decoration:underline;">${c.withdrawLabel}</a></p>
+                  ${blocks}
+                    </td>
+                  </tr>
+                </table>`;
+}
+
+function withdrawalNoticeText(c) {
+  const lines = [];
+  if (c.noticeIntro) lines.push(c.noticeIntro, "");
+  lines.push(WIDERRUF_NOTICE.heading, `${c.withdrawLabel}: ${WITHDRAWAL_URL}`);
+  for (const block of WIDERRUF_NOTICE.blocks) {
+    lines.push("");
+    if (block.type === "h3") lines.push(block.text);
+    else if (block.type === "ul") lines.push(...block.items.map((item) => `- ${noticeInlineText(item)}`));
+    else lines.push(noticeInlineText(block.inline));
+  }
+  return lines;
 }
 
 export function buildRegistrationEmailSubject(data, locale = "en") {
@@ -190,18 +283,9 @@ export function buildRegistrationEmailHtml(data, { invoiceAttached = false, disc
                   ${c.signoff}
                 </p>
 
-                <table role="presentation" cellpadding="0" cellspacing="0" style="border-top:1px solid #e4e4e4;padding-top:20px;">
-                  <tr>
-                    <td style="vertical-align:top;font-size:14px;line-height:1.6;color:#525252;">
-                      <p style="margin:0;font-weight:700;color:#0a0a0a;">Russell Hill</p>
-                      <p style="margin:0;">${c.role}</p>
-                      <p style="margin:0 0 8px;color:#a3a3a3;">(FL Guide, AKT, CAL, CEC, CTC)</p>
-                      <p style="margin:0;"><a href="mailto:russ@betterchange-consulting.de" style="color:#0a0a0a;text-decoration:none;">russ@betterchange-consulting.de</a></p>
-                      <p style="margin:0 0 10px;">+49 151 1564 9226</p>
-                      <p style="margin:0;font-weight:700;color:#0a0a0a;">Better Change Germany</p>
-                    </td>
-                  </tr>
-                </table>
+                ${signatureBlockHtml(c.role)}
+
+                ${withdrawalNoticeHtml(c)}
               </td>
             </tr>
           </table>
@@ -405,11 +489,11 @@ export function buildRegistrationEmailText(data, { invoiceAttached = false, disc
     "",
     c.signoff,
     "",
-    "Russell Hill",
-    c.role,
-    "(FL Guide, AKT, CAL, CEC, CTC)",
-    "russ@betterchange-consulting.de",
-    "+49 151 1564 9226",
+    ...signatureBlockText(c.role),
+    "",
+    "----------------------------------------",
+    "",
+    ...withdrawalNoticeText(c),
   ].filter((l) => l !== null);
 
   return lines.join("\n");

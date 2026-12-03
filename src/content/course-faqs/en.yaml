@@ -4,8 +4,9 @@ heading: Frequently asked questions
 # betterchange-consulting.de (internal registration, including self-paced).
 # `formats` limits a question to courses offering that format;
 # `onlyCategories` / `excludeCategories` match the course's category id;
-# `onlyCourses` matches course ids. Text is the approved wording from
-# docs/course-faqs-final.md; keep it verbatim.
+# `onlyCourses` matches course ids. Text is Russ's approved wording; keep it
+# verbatim. The answers for cancellation, rebooking and course-cancelled were
+# replaced on 3 Dec 2026 to match the new AGB (section 5), on purpose.
 general:
   - id: vat
     question: "Does the price include VAT?"
@@ -23,14 +24,19 @@ general:
   - id: cancellation
     question: "What if I can't attend after all?"
     answer: >-
-      Cancellation is free up to 14 days before the course starts. Between 8 and 14
-      days before, 50% of the course fee applies; within 7 days of the start, the
-      full fee is due. Cancellations need to be sent by email.
+      Cancelling more than 14 days before the course starts is free. From 14 to 8
+      days before, 50% of the course fee applies, and 7 days or less before the
+      start, the full fee is due. Cancellations need to be sent by email.
   - id: rebooking
     question: "Can I move to a different date instead?"
     answer: >-
       Yes. You can switch to another date of the same course free of charge, as
-      long as there's a seat.
+      long as there's a seat. If you switch 14 days or less before the original
+      start, your booking keeps the cancellation terms that applied when you
+      switched. So a place moved in the last week can't be cancelled for a refund
+      later, and if the new date doesn't go ahead, you'll get a place on a later
+      one instead. If the course doesn't run again within 12 months, you can
+      choose another course of the same value.
   - id: substitute
     question: "Can I send a colleague in my place?"
     answer: >-
@@ -43,8 +49,9 @@ general:
     answer: >-
       It does happen sometimes. Whether a course goes ahead is decided 14 days
       before it starts, and you'll hear from us then if it can't. If a course is
-      cancelled, you can choose between a place on a later date or a full refund of
-      anything you've paid.
+      cancelled, you can choose between a place on a later date or a full refund
+      of anything you've paid. For a place moved at short notice, the rebooking
+      terms apply instead.
   - id: language
     question: "What language is the course in?"
     answer: >-

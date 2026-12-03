@@ -27,3 +27,4 @@ Dated one-line entries for changes on .de that the rebuild should know about.
 
 - 2026-12-03: this file created.
 - 2026-12-03: every consent tick on .de links to the privacy policy through `ConsentCheckbox.astro` (label text `[privacy policy](privacy)`, link opens in a new tab, the build fails without it); the rebuilt .com's forms need the same, pointing at the .com privacy policy.
+- 2026-12-03: .de has a withdrawal page `/widerruf/` (§ 356a BGB) linked from every footer as "Vertrag widerrufen" / "Withdraw from contract", a booking button labelled "Zahlungspflichtig buchen" / "Book with obligation to pay" with an AGB line above it (§ 312j BGB), and the AGB's § 6 withdrawal notice appended to the booking confirmation email. If the rebuilt .com sells to consumers it needs the same three, with its own terms.

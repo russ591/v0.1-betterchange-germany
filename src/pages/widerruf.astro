@@ -1,0 +1,164 @@
+---
+// The withdrawal page (§ 356a BGB, "Widerrufsbutton"): the footer link
+// "Vertrag widerrufen" on every page leads here, and a consumer can withdraw
+// from a booking without logging in. One page for both languages, German
+// first, like the other legal pages (/agb/, /datenschutz/, /impressum/).
+//
+// The form is a Netlify form named "withdrawal", submitted with fetch so the
+// result shows on this page. `submission-created.js` emails the sender a
+// confirmation of receipt straight away (name, booking, that the contract is
+// withdrawn, date and time of receipt in Berlin time) and tells us. The
+// confirmation states receipt only, never that the withdrawal is valid.
+//
+// No reason field, no consent tick (nothing here needs consent: the data is
+// used only to process the withdrawal, which the line under the form says),
+// no captcha; a honeypot catches bots.
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/Section.astro";
+import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import LegalNotice from "@/components/LegalNotice.astro";
+import { withSlash } from "@/i18n/utils";
+
+const agbHref = `${withSlash("/agb")}#-6-widerrufsrecht-für-verbraucher`;
+
+const inputClass = "mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 px-4 py-2.5";
+const labelClass = "block text-[length:var(--text-small)] font-medium";
+const enClass = "block font-normal text-neutral-600";
+---
+
+<BaseLayout
+  title="Vertrag widerrufen"
+  description="Verbraucher können eine Buchung innerhalb der Widerrufsfrist hier widerrufen. Withdraw from a booking."
+>
+  <Breadcrumbs items={[{ label: "Vertrag widerrufen" }]} />
+
+  <Section eyebrow="Widerruf / Withdrawal" class="bg-mist-light">
+    <h1 class="text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">Vertrag widerrufen</h1>
+    <p class="mt-2 text-[length:var(--text-body)] text-neutral-600">Withdraw from contract</p>
+  </Section>
+
+  <Section>
+    <div class="max-w-2xl space-y-8">
+      <div class="space-y-3 text-[length:var(--text-body)] text-neutral-700">
+        <p lang="de">
+          Verbraucher können eine Buchung innerhalb der Widerrufsfrist hier widerrufen. Einzelheiten stehen in der
+          Widerrufsbelehrung in <a href={agbHref} class="font-semibold text-ink underline underline-offset-2">§ 6 der AGB</a>.
+        </p>
+        <p lang="en" class="text-neutral-600">
+          Consumers can withdraw from a booking here within the withdrawal period. The details are in the withdrawal notice in
+          <a href={agbHref} class="font-semibold text-ink underline underline-offset-2">§ 6 of the AGB</a> (in German).
+        </p>
+      </div>
+
+      <form
+        name="withdrawal"
+        method="POST"
+        data-netlify="true"
+        data-netlify-honeypot="bot-field"
+        id="withdrawal-form"
+        class="space-y-5"
+      >
+        <input type="hidden" name="form-name" value="withdrawal" />
+        <p class="hidden">
+          <label>Dieses Feld bitte leer lassen / Leave this empty: <input name="bot-field" /></label>
+        </p>
+
+        <div>
+          <label for="withdrawal-name" class={labelClass}>
+            Name
+          </label>
+          <input id="withdrawal-name" name="name" type="text" required autocomplete="name" class={inputClass} />
+        </div>
+
+        <div>
+          <label for="withdrawal-booking" class={labelClass}>
+            Gebuchter Kurs und Datum oder Rechnungsnummer
+            <span class={enClass}>Which booking: course and date, or invoice number</span>
+          </label>
+          <input id="withdrawal-booking" name="booking" type="text" required class={inputClass} />
+        </div>
+
+        <div>
+          <label for="withdrawal-email" class={labelClass}>
+            E-Mail-Adresse für die Bestätigung
+            <span class={enClass}>Email address for the confirmation</span>
+          </label>
+          <input id="withdrawal-email" name="email" type="email" required autocomplete="email" class={inputClass} />
+        </div>
+
+        <p id="withdrawal-error" class="text-[length:var(--text-small)] text-de-red" hidden>
+          Der Widerruf konnte nicht gesendet werden. Bitte Verbindung prüfen und erneut versuchen.
+          <span class="block">Your withdrawal could not be sent. Check your connection and try again.</span>
+        </p>
+
+        <button
+          type="submit"
+          id="withdrawal-submit"
+          class="w-full cursor-pointer rounded-[var(--radius-control)] bg-ink px-6 py-3 font-semibold text-surface transition-colors hover:bg-neutral-800 disabled:cursor-wait disabled:opacity-70 sm:w-auto"
+        >
+          Widerruf bestätigen
+          <span class="block text-[length:var(--text-small)] font-normal text-neutral-300">Confirm withdrawal</span>
+        </button>
+
+        <div class="space-y-1">
+          <LegalNotice text="Die Angaben werden nur zur Bearbeitung des Widerrufs verwendet. [Datenschutzerklärung](privacy)" />
+          <LegalNotice text="These details are only used to process the withdrawal. [Privacy policy (in German)](privacy)" />
+        </div>
+      </form>
+
+      <div
+        id="withdrawal-success"
+        class="rounded-[var(--radius-card)] bg-lime/15 p-4 text-[length:var(--text-small)] text-ink"
+        role="status"
+        hidden
+      >
+        <p class="font-semibold">Der Widerruf ist eingegangen.</p>
+        <p class="mt-1">
+          Eine Bestätigung des Eingangs geht an die angegebene E-Mail-Adresse. Der Eingang wird nur bestätigt; über die Wirksamkeit des
+          Widerrufs wird damit nichts entschieden.
+        </p>
+        <p class="mt-3 font-semibold">Your withdrawal has been received.</p>
+        <p class="mt-1">
+          A confirmation of receipt is being sent to the email address you gave. It confirms receipt only and does not decide whether the
+          withdrawal is valid.
+        </p>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("withdrawal-form") as HTMLFormElement | null;
+  const submitButton = document.getElementById("withdrawal-submit") as HTMLButtonElement | null;
+  const errorEl = document.getElementById("withdrawal-error");
+  const successEl = document.getElementById("withdrawal-success");
+
+  if (form && submitButton && errorEl && successEl) {
+    const idleLabel = submitButton.innerHTML;
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorEl.hidden = true;
+      submitButton.disabled = true;
+      submitButton.innerHTML = 'Wird gesendet…<span class="block text-[length:var(--text-small)] font-normal text-neutral-300">Sending…</span>';
+
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        if (!res.ok) throw new Error(`Request failed (${res.status})`);
+
+        form.hidden = true;
+        successEl.hidden = false;
+        successEl.scrollIntoView({ block: "nearest" });
+      } catch {
+        errorEl.hidden = false;
+        submitButton.disabled = false;
+        submitButton.innerHTML = idleLabel;
+      }
+    });
+  }
+</script>
