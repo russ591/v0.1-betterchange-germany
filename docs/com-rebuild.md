@@ -26,3 +26,4 @@ None yet.
 Dated one-line entries for changes on .de that the rebuild should know about.
 
 - 2026-12-03: this file created.
+- 2026-12-03: every consent tick on .de links to the privacy policy through `ConsentCheckbox.astro` (label text `[privacy policy](privacy)`, link opens in a new tab, the build fails without it); the rebuilt .com's forms need the same, pointing at the .com privacy policy.
