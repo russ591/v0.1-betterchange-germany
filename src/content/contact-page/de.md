@@ -21,6 +21,6 @@ honeypotLabel: "Dieses Feld bitte leer lassen:"
 nameLabel: "Name"
 emailLabel: "E-Mail"
 messageLabel: "Anliegen"
-consentLabel: "Ich bin damit einverstanden, dass meine Daten gemäß der Datenschutzerklärung zur Beantwortung dieser Anfrage verwendet werden."
+consentLabel: "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Beantwortung dieser Anfrage verwendet werden."
 submitLabel: "Nachricht senden"
 ---
