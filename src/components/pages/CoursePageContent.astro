@@ -12,7 +12,7 @@ import CTABanner from "@/components/CTABanner.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { certificationLogos } from "@/data/certifications";
 import { courseBadges } from "@/data/courseBadges";
-import { getFormatDetails, formatIcons, type TrainingFormat } from "@/data/formatDetails";
+import { getFormatDetails, formatIcons, includedItems, type TrainingFormat } from "@/data/formatDetails";
 import CourseFaq from "@/components/CourseFaq.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
 import { translateOffer } from "@/data/offerCopy";
@@ -81,7 +81,7 @@ const nextTrainerLed = upcomingWithTrainers.find(({ session }) => session.data.f
 const selfPacedEntry = upcomingWithTrainers.find(({ session }) => session.data.format === "self-paced");
 // Every format's shared "Included" list plus this course's own extras
 // (course.data.includedExtra, e.g. "FLIN included" on FL2D/FL3D/FLSA).
-const withExtras = (format: TrainingFormat) => [...formatDetails[format].included, ...course.data.includedExtra];
+const withExtras = (format: TrainingFormat) => includedItems(formatDetails[format], course);
 // The two-card layout folds in-person and live-online into one trainer-led
 // card; its Included list follows the next scheduled trainer-led format.
 const trainerLedFormat: TrainingFormat =

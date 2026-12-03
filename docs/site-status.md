@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-03, after PR #92 (Kanban dates withdrawn). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #93 (no certificate on the Kanban course pages). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -12,7 +12,7 @@ Last updated: 2026-12-03, after PR #92 (Kanban dates withdrawn). "Live" means me
 - **Network switcher:** .com, Italy and the Netherlands link live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #87 (3 Dec); legal fixes, #89 (3 Dec); Kanban dates withdrawn, #92 (3 Dec).
+- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #87 (3 Dec); legal fixes, #89 (3 Dec); Kanban dates withdrawn, #92 (3 Dec); no certificate promised on the Kanban course pages, #93 (3 Dec).
 
 ## In progress
 
@@ -32,7 +32,7 @@ Last updated: 2026-12-03, after PR #92 (Kanban dates withdrawn). "Live" means me
 
 ## Decisions
 
-- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; Kanban courses are English only; from 3 Dec Russ holds no Kanban University licence, so no KMP date is advertised and no copy names him for Kanban or claims a Kanban University credential (renaming the courses and removing the branding is a later job); consent ticks link to `/datenschutz/` in a new tab; the booking button says it commits to pay and the withdrawal link stays in every footer (3 Dec); prices stay net ("zzgl. MwSt.").
+- **Content:** bank transfer only (Oct); FLIN link comes with the "course goes ahead" email, or on payment for self-paced (5 Oct); registration closes the evening before a start, past sessions are kept, `status: cancelled` delists; .com is the source of truth for partner sessions; German copy avoids direct address and keeps English course and article names; Kanban courses are English only; from 3 Dec Russ holds no Kanban University licence, so no KMP date is advertised and no copy names him for Kanban or claims a Kanban University credential and since 3 Dec the four Kanban course pages list no certificate and show no Kanban University FAQ (`noCertificate`); renaming the courses and removing the rest of the branding is a later job; consent ticks link to `/datenschutz/` in a new tab; the booking button says it commits to pay and the withdrawal link stays in every footer (3 Dec); prices stay net ("zzgl. MwSt.").
 - **Navigation:** schedule links go to `/training/#schedule`; the switcher shows a map pin and country name, never a flag or "DE"; on .com it links only to the .de site until the Italian and Dutch teams agree; `lg` is 960px.
 - **SEO:** `metaTitle` at most 45 characters, `metaDescription` at most 155 as a whole sentence, German articles and courses have their own German title; the Kanban and Flight Levels hubs target "training in Berlin" with no venue named until one is on record; every internal link, canonical, hreflang, sitemap URL and redirect target ends in a slash.
 

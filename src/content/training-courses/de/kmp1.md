@@ -20,6 +20,7 @@ certification: KMP1
 formats:
   - in-person
   - live-online
+noCertificate: true
 priceFrom: €1,295
 languages:
   - Englisch
