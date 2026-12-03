@@ -37,7 +37,9 @@ const applies = (q: Question) =>
   (!q.formats || q.formats.some((f) => formats.includes(f))) &&
   (!q.onlyCategories || q.onlyCategories.includes(categoryId)) &&
   (!q.excludeCategories || !q.excludeCategories.includes(categoryId)) &&
-  (!q.onlyCourses || q.onlyCourses.includes(courseId));
+  (!q.onlyCourses || q.onlyCourses.includes(courseId)) &&
+  // A course without a certificate never shows the general certificate question.
+  !(course.data.noCertificate && q.id === "certificate");
 
 const general = hasInternalDates ? faq.general.filter(applies) : [];
 const family = faq.families.find((f) => f.courses.includes(courseId));
