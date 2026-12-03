@@ -139,7 +139,9 @@ families:
           your access link as soon as payment has been received (for FL2D, FL3D
           and FLSA together with your FLIN access link).
   - id: kanban-university
-    courses: [kmp1, kmp2, flow-manager]
+    # Shown on no course page since 3 Dec 2026 (Russ's Kanban University
+    # licence ended); the questions are kept for the later Kanban rename.
+    courses: []
     questions:
       - id: certification
         question: "What certification do I get?"

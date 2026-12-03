@@ -17,13 +17,18 @@ export const formatIcons: Record<TrainingFormat, string> = {
     '<svg viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="1.8" class="h-5 w-5"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
 };
 
-interface FormatCopy {
+export interface FormatCopy {
   label: string;
   description: string;
   // Only makes sense when a course offers more than one format -- rendered
   // as a continuation of `description`, omitted entirely on a single-format
   // course page where there's nothing to choose between.
   chooseIf: string;
+  // The certification line, kept apart from `included` so a course that
+  // carries no certificate (`noCertificate` in its training-courses entry,
+  // the Kanban courses since Russ's Kanban University licence ended on
+  // 3 Dec 2026) can leave it out. Use includedItems() to build the list.
+  certificate: string;
   included: string[];
 }
 
@@ -36,19 +41,22 @@ const formatDetailsEn: Record<TrainingFormat, FormatCopy> = {
     label: "In-Person",
     description: "A full cohort, in one room, hands-on and trainer-led.",
     chooseIf: "Choose this if you want live feedback and the energy of a structured group session.",
-    included: ["Certification credential", "All course materials", "Small-group, trainer-led"],
+    certificate: "Certification credential",
+    included: ["All course materials", "Small-group, trainer-led"],
   },
   "live-online": {
     label: "Live Online",
     description: "The same course, delivered live over video calls and a shared virtual whiteboard.",
     chooseIf: "Choose this if you want that same live, trainer-led format without travelling.",
-    included: ["Certification credential", "Full digital materials", "Live trainer support"],
+    certificate: "Certification credential",
+    included: ["Full digital materials", "Live trainer support"],
   },
   "self-paced": {
     label: "Self-Paced, On Demand",
     description: "Work through the full curriculum on your own schedule, with trainer support on hand.",
     chooseIf: "Choose this if your schedule doesn't allow consecutive days away, or you'd rather take your time.",
-    included: ["Certification credential", "Trainer check-ins", "Indefinite access"],
+    certificate: "Certification credential",
+    included: ["Trainer check-ins", "Indefinite access"],
   },
 };
 
@@ -63,23 +71,33 @@ const formatDetailsDe: Record<TrainingFormat, FormatCopy> = {
     label: "Vor Ort",
     description: "Eine vollständige Gruppe, in einem Raum, praxisnah und trainergeführt.",
     chooseIf: "Ideal für alle, die direktes Feedback und die Energie einer strukturierten Gruppensitzung schätzen.",
-    included: ["Zertifizierungsnachweis", "Alle Kursunterlagen", "Kleingruppe, trainergeführt"],
+    certificate: "Zertifizierungsnachweis",
+    included: ["Alle Kursunterlagen", "Kleingruppe, trainergeführt"],
   },
   "live-online": {
     label: "Live Online",
     description: "Derselbe Kurs, live per Videocall und gemeinsamem virtuellem Whiteboard.",
     chooseIf: "Ideal für alle, die dasselbe Live-Format ohne Anreise bevorzugen.",
-    included: ["Zertifizierungsnachweis", "Vollständige digitale Unterlagen", "Live-Unterstützung durch den Trainer"],
+    certificate: "Zertifizierungsnachweis",
+    included: ["Vollständige digitale Unterlagen", "Live-Unterstützung durch den Trainer"],
   },
   "self-paced": {
     label: "Selbstlernkurs (On Demand)",
     description:
       "Den gesamten Kursinhalt im eigenen Tempo bearbeiten, mit Unterstützung durch den Trainer bzw. die Trainerin.",
     chooseIf: "Ideal, wenn zusammenhängende Tage nicht möglich sind oder mehr Zeit gewünscht ist.",
-    included: ["Zertifizierungsnachweis", "Regelmäßige Check-ins mit dem Trainer", "Zeitlich unbegrenzter Zugang"],
+    certificate: "Zertifizierungsnachweis",
+    included: ["Regelmäßige Check-ins mit dem Trainer", "Zeitlich unbegrenzter Zugang"],
   },
 };
 
 export function getFormatDetails(locale: Locale): Record<TrainingFormat, FormatCopy> {
   return locale === "de" ? formatDetailsDe : formatDetailsEn;
+}
+
+// The "Included" list for one format of one course: the certification line
+// (unless the course sets `noCertificate`), the shared items, then the
+// course's own `includedExtra` items.
+export function includedItems(copy: FormatCopy, course: { data: { noCertificate?: boolean; includedExtra: string[] } }): string[] {
+  return [...(course.data.noCertificate ? [] : [copy.certificate]), ...copy.included, ...course.data.includedExtra];
 }

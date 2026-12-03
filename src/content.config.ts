@@ -55,6 +55,12 @@ const trainingCourse = defineCollection({
     // shared list from src/data/formatDetails.ts (e.g. the FLIN line on the
     // three advanced Flight Levels courses). Per locale, like all copy here.
     includedExtra: z.array(z.string()).default([]),
+    // true for a course that no longer leads to a certificate: its format
+    // cards leave out the "Certification credential" line and its page hides
+    // the general certificate FAQ. Set on the four Kanban courses (KMP1,
+    // KMP2, Flow Manager, ESK) since Russ's Kanban University licence ended
+    // on 3 Dec 2026. Per locale, so set it on the English and German entry.
+    noCertificate: z.boolean().default(false),
     whoIsThisFor: z.array(z.string()),
     whatYoullLearn: z.array(z.string()),
     summary: z.string(),
