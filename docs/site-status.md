@@ -2,7 +2,7 @@
 
 **This is the `content-project` branch: everything marked Live below up to PR #83 is held on this branch and is NOT on production.** Production (`main`) is held at commit `8d3c3dd` (PR #72, 1 Dec 2026) until the one big merge; see `docs/content-project.md`.
 
-Last updated: 2026-12-02, after PR #83 (Article 1). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #83 (Article 1) and, from `main`, PR #86 (docs/com-rebuild.md). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -21,6 +21,7 @@ Last updated: 2026-12-02, after PR #83 (Article 1). "Live" means merged to `main
 - **Open PRs:** none.
 - **To check on Netlify:** `node scripts/check-live-redirects.mjs <url>` once on production (passed on a preview); one test each of the contact, request (workshops, Exploration) and booking forms, which cannot be tested from here; Rich Results Test on a Kanban, a Flight Levels and the workshops page.
 - **Waiting on Russ:** three AGB figures that differ from the FAQ wording (PR #54); saved pages, theme and plugin list for the .com switcher.
+- **.com rebuild:** `docs/com-rebuild.md` lists what the future .com rebuild must carry over (started 3 Dec); not scheduled.
 - **Not started:** consent tick and privacy link on the waitlist form; 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles; a Google Calendar booking link (needs the Datenschutz updated first).
 - **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist. No "Flight Levels design" page exists (The Exploration names it unlinked, by decision).
 

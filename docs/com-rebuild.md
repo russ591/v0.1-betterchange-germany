@@ -1,0 +1,28 @@
+# Rebuilding betterchange-consulting.com
+
+The running list of everything the future rebuild of betterchange-consulting.com must take into account. The rebuild will be done in Claude Code with this repository as the model, so this file is where that work starts.
+
+betterchange-consulting.com is WordPress on SiteGround. It is the Better Change network's site and also the Danish site. It will be rebuilt the way betterchange-consulting.de was: a coded site in a repository, deployed on Netlify. The current .com and the daily .com-to-.de sync keep running until the new site has a replacement for each of them.
+
+How this file is kept: whenever a change on .de affects .com or the network links, the same PR adds a dated one-line entry below (the rule is in `CLAUDE.md`, next to the `docs/site-status.md` rule).
+
+## Must carry over
+
+Decided 3 Dec 2026:
+
+- **Old German URLs.** Redirect every old .com `/de/` URL to .de with a permanent 301. Today a WPCode snippet on .com does this with a temporary 302, and German is switched off in TranslatePress.
+- **The .com-to-.de sync.** The WPCode PHP snippet that pushes the snapshot (`docs/com-snapshot-snippet.php`) disappears with WordPress. On the day the new .com goes live, the `com-snapshot` Netlify Function, the daily sync routine and `docs/sync-runbook.md` need a replacement, or must be switched off.
+- **Countries switcher and German-speaker banner.** Today these are a WordPress menu and WPCode snippets. On the new site, drive them from a shared list like `src/data/networkSites.ts` here.
+- **"Better Change worldwide" footer block.** Built from the same list, so countries can be added later without touching the layout.
+- **Germany paragraph on the This is us / Fellows page:** "Better Change in Germany. For training in Germany, including courses in German and in-person workshops in Berlin, visit betterchange-consulting.de, run by Fellow Russell Hill."
+- **Sweden.** If .se goes live before the rebuild, Sweden goes into the new .com's Countries list.
+
+## Open decisions
+
+None yet.
+
+## Log
+
+Dated one-line entries for changes on .de that the rebuild should know about.
+
+- 2026-12-03: this file created.
