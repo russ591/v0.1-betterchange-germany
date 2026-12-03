@@ -11,7 +11,9 @@ import CourseCard from "@/components/CourseCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { certificationLogos } from "@/data/certifications";
-import { courseBadges } from "@/data/courseBadges";
+import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
+import CourseBadge from "@/components/CourseBadge.astro";
+import WorkshopIllustration from "@/components/WorkshopIllustration.astro";
 import { getFormatDetails, formatIcons, includedItems, type TrainingFormat } from "@/data/formatDetails";
 import CourseFaq from "@/components/CourseFaq.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
@@ -68,6 +70,7 @@ const courseSlug = toPathSegment(course.data.urlSlug ?? baseSlug(course.id));
 
 const logo = category.data.certificationBody ? certificationLogos[category.data.certificationBody] : undefined;
 const badge = courseBadges[baseSlug(course.id)];
+const ownBadge = ownCourseBadges[baseSlug(course.id)];
 const formatDetails = getFormatDetails(locale);
 
 // Courses that offer self-paced alongside at least one trainer-led format
@@ -137,9 +140,16 @@ const headings = course.data.headings;
   {
     isWorkshop && (
       <div class="mb-10">
-        <p class="eyebrow">{category.data.name} &middot; {course.data.code}</p>
-        <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">{course.data.name}</h1>
-        <p class="mt-3 text-[length:var(--text-small)] text-neutral-500">{workshop.deliveryLabel}</p>
+        <div class="flex items-start gap-5">
+          {ownBadge && (
+            <CourseBadge code={ownBadge.code} level={ownBadge.level} size={96} label={`${course.data.name} badge`} class="hidden sm:block" />
+          )}
+          <div class="min-w-0">
+            <p class="eyebrow">{category.data.name} &middot; {course.data.code}</p>
+            <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">{course.data.name}</h1>
+            <p class="mt-3 text-[length:var(--text-small)] text-neutral-500">{workshop.deliveryLabel}</p>
+          </div>
+        </div>
         <h2 class="mt-8 text-[length:var(--text-h4)]">{workshop.waysHeading}</h2>
         <div class="mt-4 grid gap-5 sm:grid-cols-2">
           <div class="flex h-full flex-col gap-3 rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card">
@@ -256,13 +266,16 @@ const headings = course.data.headings;
           </div>
         )
       }
+      {isWorkshop && ownBadge && <div class="mt-7"><WorkshopIllustration kind={ownBadge.level === 1 ? "board" : "forecast"} locale={locale} /></div>}
     </div>
 
     <div class="min-w-0 md:sticky md:top-24" id="ways-to-join">
       <div class="overflow-hidden rounded-[var(--radius-card)] border border-neutral-200 bg-surface shadow-card">
         <div class="flex items-center gap-3.5 border-b border-neutral-200 bg-mist-light px-5 py-4">
           {
-            badge ? (
+            ownBadge ? (
+              <CourseBadge code={ownBadge.code} level={ownBadge.level} size={44} small />
+            ) : badge ? (
               <span class="flex h-11 w-11 shrink-0 items-center justify-center">
                 <Image src={badge} alt="" width={64} height={64} class="h-full w-full object-contain" />
               </span>

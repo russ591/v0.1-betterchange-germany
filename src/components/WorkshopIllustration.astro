@@ -1,0 +1,74 @@
+---
+// The picture on a Kanban workshop's course page: a small board with a WIP
+// limit for KFT, a delivery forecast scatterplot for A-KFT. Drawn in the site's
+// own colours, no stock photo. Strings are here (not in workshopCopy.ts)
+// because they are labels inside a drawing, not approved page copy.
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  kind: "board" | "forecast";
+  locale: Locale;
+}
+const { kind, locale } = Astro.props;
+const de = locale === "de";
+
+const board = {
+  columns: [
+    { name: de ? "Bereit" : "Ready", meta: "", cards: de ? ["Checkout", "Rechnungsexport", "Suche"] : ["Checkout fix", "Invoice export", "Search tweaks"], tone: "plain" },
+    { name: de ? "In Arbeit" : "Doing", meta: "WIP 2/3", cards: de ? ["Login", "PDF-Bericht"] : ["Login rework", "Report PDF"], tone: "lime" },
+    { name: de ? "Fertig" : "Done", meta: "7", cards: de ? ["Profilseite", "E-Mail-Fußzeile"] : ["Profile page", "Email footer"], tone: "done" },
+  ],
+  caption: de ? "Illustration: ein Board mit einem WIP-Limit von 3." : "Illustration: a board with a work-in-progress limit of 3.",
+};
+
+// Cycle times for 20 finished items: [x position, y position], drawn as dots.
+const points: [number, number][] = [
+  [18, 70], [30, 40], [41, 92], [52, 55], [63, 30], [74, 100], [85, 62], [96, 46], [108, 120], [119, 52],
+  [130, 84], [141, 38], [152, 140], [163, 66], [174, 58], [185, 96], [196, 44], [207, 76], [218, 110], [229, 60],
+];
+const forecast = {
+  p85: de ? "85 % in 11 Tagen fertig" : "85 % done within 11 days",
+  p50: de ? "50 % in 5 Tagen" : "50 % within 5 days",
+  axis: de ? "Fertige Aufgaben im Zeitverlauf" : "finished items over time",
+  alt: de ? "Streudiagramm der Durchlaufzeiten mit Perzentil-Linien" : "Scatterplot of cycle times with percentile lines",
+  caption: de ? "Illustration: Lieferprognose als Spanne, aus Flussdaten." : "Illustration: a delivery forecast as a range, from flow data.",
+};
+const toneClass: Record<string, string> = {
+  plain: "bg-surface",
+  lime: "bg-lime",
+  done: "bg-lime/45",
+};
+---
+
+<figure class="max-w-xl rounded-[var(--radius-card)] border border-neutral-200 bg-mist-light p-4">
+  {
+    kind === "board" ? (
+      <div class="grid grid-cols-3 gap-2.5" role="img" aria-label={board.caption}>
+        {board.columns.map((col) => (
+          <div class="grid min-w-0 content-start gap-2 rounded-xl border border-neutral-200 bg-surface p-2.5">
+            <p class="text-[length:var(--text-caption)] font-bold uppercase tracking-wide text-neutral-500">
+              {col.name}
+              {col.meta && <span class="float-right text-ink">{col.meta}</span>}
+            </p>
+            {col.cards.map((c) => (
+              <p class={`rounded-lg border border-ink px-2.5 py-2 text-xs font-semibold text-ink ${toneClass[col.tone]}`}>{c}</p>
+            ))}
+          </div>
+        ))}
+      </div>
+    ) : (
+      <svg viewBox="0 0 300 180" class="block h-auto w-full" role="img" aria-label={forecast.alt}>
+        <rect x="30" y="52" width="260" height="98" fill="#9aff5b" opacity="0.2"></rect>
+        <line x1="30" y1="150" x2="290" y2="150" stroke="#e4e4e4"></line>
+        <line x1="30" y1="20" x2="30" y2="150" stroke="#e4e4e4"></line>
+        <line x1="30" y1="52" x2="290" y2="52" stroke="#5fb82a" stroke-width="2" stroke-dasharray="5 4"></line>
+        <line x1="30" y1="86" x2="290" y2="86" stroke="#0a0a0a" stroke-dasharray="2 4"></line>
+        {points.map(([x, y]) => <circle cx={x * 1.2} cy={150 - y * 0.9} r="3.6" fill="#0a0a0a" opacity="0.75"></circle>)}
+        <text x="34" y="46" font-size="10" font-weight="700" fill="#0a0a0a" stroke="#f9f8f4" stroke-width="3" paint-order="stroke">{forecast.p85}</text>
+        <text x="34" y="80" font-size="10" fill="#525252" stroke="#f9f8f4" stroke-width="3" paint-order="stroke">{forecast.p50}</text>
+        <text x="160" y="172" text-anchor="middle" font-size="9" fill="#525252">{forecast.axis}</text>
+      </svg>
+    )
+  }
+  <figcaption class="mt-2 text-[length:var(--text-caption)] text-neutral-500">{kind === "board" ? board.caption : forecast.caption}</figcaption>
+</figure>
