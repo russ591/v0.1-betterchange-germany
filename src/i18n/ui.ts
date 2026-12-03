@@ -124,6 +124,7 @@ export const en = {
   "cta.viewAllInsights": "View all insights",
   "cta.learnMore": "Learn more",
   "cta.closingHeading": "Not sure where to start?",
+  "cta.inHouseWorkshops": "Or start with an in-house flow workshop",
   "cta.closingBody": "Talk to us. We'll help you find the right training or coaching approach for your situation.",
   "cta.categoryClosingHeading": "Let's talk about how we can help",
   "cta.moreCoursesInPrefix": "More courses in",
@@ -438,7 +439,9 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "cta.readAllReviews": "Alle Bewertungen lesen",
   "cta.viewAllInsights": "Alle Insights ansehen",
   "cta.learnMore": "Mehr erfahren",
+  "training.readMoreAboutApproach": "Mehr über unseren Trainingsansatz",
   "cta.closingHeading": notSureWhereToStartDe,
+  "cta.inHouseWorkshops": "Oder mit einem Inhouse-Workshop starten",
   "cta.closingBody":
     "Ein kurzes Gespräch hilft oft weiter. Wir unterstützen gerne dabei, den passenden Trainings- oder Coaching-Ansatz für die jeweilige Situation zu finden.",
   "cta.categoryClosingHeading": "Wie wir unterstützen können",

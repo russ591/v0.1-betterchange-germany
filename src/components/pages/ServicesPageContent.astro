@@ -1,14 +1,16 @@
 ---
 // Shared body for /services (English) and /de/services (German) -- see
 // CategoryPageContent.astro for the same split pattern.
-import type { CollectionEntry } from "astro:content";
+import { getEntry, type CollectionEntry } from "astro:content";
 import Section from "@/components/Section.astro";
 import ServiceCard from "@/components/ServiceCard.astro";
 import Button from "@/components/Button.astro";
 import InsightsArticleCard from "@/components/InsightsArticleCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
-import { getServices, serviceIcons } from "@/data/services";
+import LinkedText from "@/components/LinkedText.astro";
+import { getServices, serviceHref, serviceIcons } from "@/data/services";
+import { pageLinks } from "@/data/pageLinks";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
 interface Props {
@@ -22,24 +24,23 @@ const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 const services = getServices(locale);
 
+// The standalone in-house workshops page and The Exploration have their own
+// cards, side by side above the grid of the four services (so "Four ways we
+// work with you" stays true): their names and text come from those pages' own
+// content, and the "In-house delivery" item on the Training card links to the
+// workshops page too. `links` is the shared page-link registry, which the step
+// bodies' `[text](key)` links use as well.
+const workshops = (await getEntry("workshops-page", locale))!.data;
+const exploration = (await getEntry("exploration-page", locale))!.data;
+const links = pageLinks(locale);
+
 // Each card is a whole-card link (see ServiceCard.astro) to that service's
-// own /services/<slug> detail page -- the hub at /training is still one
-// click away via the hero's separate "See all training" button below,
-// unaffected by this. Keyed by the same stable `icon` id as getServices()
-// rather than `name`, which carries a "[DE] " placeholder on the German
-// variant.
-//
-// Deliberately NOT prefix-aware: the services collection is English-only
-// for now (no /de/services/* pages exist yet), so even on /de/services
-// every card here points at the English page -- same graceful-fallback
-// pattern as the German Insights hub linking out to English-only articles
-// -- rather than the usual `${prefix}` treatment, which would 404 here.
-const serviceLinks: Record<string, { href: string; label: string }> = {
-  training: { href: "/services/training/", label: t("cta.learnMore") },
-  coaching: { href: "/services/coaching/", label: t("cta.learnMore") },
-  consulting: { href: "/services/consulting/", label: t("cta.learnMore") },
-  facilitation: { href: "/services/facilitation/", label: t("cta.learnMore") },
-};
+// own detail page, in the page's own language -- the hub at /training is still
+// one click away via the hero's separate "See all training" button below.
+// Keyed by the same stable `icon` id as getServices() rather than `name`.
+const serviceLinks = Object.fromEntries(
+  services.map((s) => [s.icon, { href: serviceHref(s.icon, locale), label: t("cta.learnMore") }])
+);
 ---
 
 <Breadcrumbs items={[{ label: t("nav.services") }]} />
@@ -55,6 +56,17 @@ const serviceLinks: Record<string, { href: string; label: string }> = {
   </div>
 </Section>
 
+<Section class="!pb-0">
+  <div class="grid gap-6 sm:grid-cols-2">
+    <ServiceCard name={workshops.navLabel} blurb={workshops.lead} href={links.workshops}>
+      <Fragment slot="icon" set:html={serviceIcons.workshops} />
+    </ServiceCard>
+    <ServiceCard name={exploration.navLabel} blurb={exploration.cardBlurb} href={links.exploration}>
+      <Fragment slot="icon" set:html={serviceIcons.exploration} />
+    </ServiceCard>
+  </div>
+</Section>
+
 <Section eyebrow={copy.servicesEyebrow} heading={copy.servicesHeading}>
   <div class="grid gap-6 sm:grid-cols-2">
     {
@@ -62,7 +74,7 @@ const serviceLinks: Record<string, { href: string; label: string }> = {
         <ServiceCard
           name={service.name}
           blurb={service.blurb}
-          items={service.items}
+          items={service.items.map((item) => (typeof item === "string" ? item : { label: item.label, href: links[item.page] }))}
           href={serviceLinks[service.icon].href}
           learnLabel={serviceLinks[service.icon].label}
         >
@@ -85,7 +97,9 @@ const serviceLinks: Record<string, { href: string; label: string }> = {
             {i + 1}
           </span>
           <h3 class="mt-4 text-[length:var(--text-h4)]">{step.heading}</h3>
-          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{step.body}</p>
+          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">
+            <LinkedText text={step.body} links={links} />
+          </p>
         </div>
       ))
     }

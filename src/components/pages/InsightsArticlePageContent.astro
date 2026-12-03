@@ -18,6 +18,7 @@ import InsightsArticleCard from "@/components/InsightsArticleCard.astro";
 import CourseCard from "@/components/CourseCard.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { baseSlug } from "@/lib/i18n";
+import { resolvePageLinks } from "@/data/pageLinks";
 import { isUpcomingOrSelfPaced } from "@/lib/dates";
 import type { TrainingSignal } from "@/lib/relatedTraining";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
@@ -107,12 +108,12 @@ const railMore = "mt-3 inline-block text-[length:var(--text-caption)] font-semib
         article.data.imageUrl && (
           <img
             src={article.data.imageUrl}
-            alt={article.data.title}
+            alt={article.data.imageAlt ?? article.data.title}
             class="mb-10 aspect-[16/9] w-full max-w-2xl rounded-[var(--radius-card)] object-cover"
           />
         )
       }
-      <div class="article-body max-w-2xl text-[length:var(--text-body)] text-neutral-700" set:html={article.data.bodyHtml} />
+      <div class="article-body max-w-2xl text-[length:var(--text-body)] text-neutral-700" set:html={resolvePageLinks(article.data.bodyHtml, locale)} />
     </div>
 
     {

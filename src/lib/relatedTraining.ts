@@ -126,6 +126,10 @@ export function relatedCourseIds(article: Article): string[] {
 }
 
 export function relatedTraining(article: Article): RelatedTraining {
+  // An article can name its own courses (frontmatter `relatedCourses`), which
+  // replaces the computed picks for that article only.
+  const explicit = article.data.relatedCourses;
+  if (explicit?.length) return { ids: explicit, signal: signalFor(explicit[0], { sm: 0, titleSm: 0, retro: 0, titleRetro: 0 }) };
   if (NEVER_MATCH.has(article.id)) return { ids: [], signal: "generic" };
   const d = article.data;
   const title = d.title;
@@ -312,7 +316,12 @@ export function relatedTraining(article: Article): RelatedTraining {
 // assuming so, same defensive shape as localizedCourse in i18n.ts.
 export function relatedCourses(article: Article, courses: Course[], locale: "en" | "de" = "en"): Course[] {
   const byId = new Map(courses.map((c) => [c.id, c]));
-  return relatedCourseIds(article)
+  const ids = relatedCourseIds(article);
+  // A typo in an article's own `relatedCourses` should fail the build, not
+  // quietly show fewer courses.
+  const unknown = (article.data.relatedCourses ?? []).filter((id) => !byId.has(id));
+  if (unknown.length) throw new Error(`relatedCourses in "${article.id}" names unknown course id(s): ${unknown.join(", ")}`);
+  return ids
     .map((id) => (locale === "de" ? (byId.get(`de/${id}`) ?? byId.get(id)) : byId.get(id)))
     .filter((c): c is Course => Boolean(c));
 }

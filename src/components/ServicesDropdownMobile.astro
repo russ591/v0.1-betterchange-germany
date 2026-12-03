@@ -10,7 +10,8 @@
 // the <summary> row only opens/closes the accordion on mobile, so it
 // can't also double as the "go to /services" navigation the desktop
 // hover-trigger link gives for free.
-import { getServices } from "@/data/services";
+import { getEntry } from "astro:content";
+import { getServices, serviceHref } from "@/data/services";
 import { servicesNavIcons } from "@/data/servicesNavIcons";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
@@ -25,15 +26,12 @@ const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 const services = getServices(locale);
+// First item: the standalone in-house workshops page, named by its own content.
+const workshops = (await getEntry("workshops-page", locale))!.data;
+const exploration = (await getEntry("exploration-page", locale))!.data;
 
-// Same English-only fallback as ServicesDropdownDesktop.astro -- see that
-// component's comment for why these 4 aren't `${prefix}`-prefixed.
-const hrefs: Record<string, string> = {
-  training: "/services/training/",
-  coaching: "/services/coaching/",
-  consulting: "/services/consulting/",
-  facilitation: "/services/facilitation/",
-};
+// Each service's detail page, in the page's own language.
+const hrefs: Record<string, string> = Object.fromEntries(services.map((s) => [s.icon, serviceHref(s.icon, locale)]));
 ---
 
 <details class="group/services border-b border-neutral-100">
@@ -67,6 +65,28 @@ const hrefs: Record<string, string> = {
       class="border-b border-neutral-200 py-2.5 text-[length:var(--text-small)] font-semibold text-ink"
     >
       {t("megaMenu.servicesHome")}
+    </a>
+    <a
+      href={withSlash(`${prefix}/in-house-workshops`)}
+      class="flex items-center gap-2.5 py-2.5 text-[length:var(--text-small)] text-neutral-700"
+    >
+      <span
+        aria-hidden="true"
+        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-surface [&_svg]:h-3.5 [&_svg]:w-3.5"
+        set:html={servicesNavIcons.workshops}
+      />
+      {workshops.navLabel}
+    </a>
+    <a
+      href={withSlash(`${prefix}/exploration`)}
+      class="flex items-center gap-2.5 py-2.5 text-[length:var(--text-small)] text-neutral-700"
+    >
+      <span
+        aria-hidden="true"
+        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-surface [&_svg]:h-3.5 [&_svg]:w-3.5"
+        set:html={servicesNavIcons.exploration}
+      />
+      {exploration.navLabel}
     </a>
     {
       services.map((service) => (

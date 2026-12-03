@@ -1,0 +1,161 @@
+---
+// "Book a 30-minute conversation" as a little request form that opens right
+// under its button, so nobody has to leave the page (used twice on the
+// in-house workshops page). The subject is fixed and shown like the subject
+// line of an email; the visitor adds an email address, optional remarks and
+// the same consent tick as the contact form.
+//
+// It posts by fetch to the EXISTING Netlify contact form (`contact` /
+// `contact-de`, see ContactPageContent.astro), so the submission lands where
+// contact enquiries already do and no new form name needs a dashboard
+// notification set up. The <form> here deliberately has no `name` and no
+// `data-netlify`: Netlify keeps one definition per form name, and a second
+// `contact` definition would overwrite the real one. Without JavaScript the
+// button is replaced by a plain link to the contact page.
+import type { CollectionEntry } from "astro:content";
+import Button from "@/components/Button.astro";
+import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
+
+interface Props {
+  /** Unique per instance on a page: ids of the panel and the fields. */
+  id: string;
+  label: string;
+  conversation: CollectionEntry<"workshops-page">["data"]["conversation"];
+  consentLabel: string;
+  honeypotLabel: string;
+  /** The existing Netlify form this posts to: "contact" or "contact-de". */
+  formName: string;
+  /** No-JavaScript fallback. */
+  contactHref: string;
+  locale: string;
+  /** What lands in the inbox as the subject (always English). */
+  inboxSubject?: string;
+  /** Tags the enquiry with the page it came from; defaults to the page path. */
+  source?: string;
+}
+
+const { id, label, conversation, consentLabel, honeypotLabel, formName, contactHref, locale, inboxSubject = "30-minute conversation: in-house workshops", source } = Astro.props;
+const panelId = `${id}-panel`;
+const inputClass = "mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 bg-surface px-4 py-2.5";
+---
+
+<div
+  data-conversation
+  data-form-name={formName}
+  data-inbox-subject={inboxSubject}
+  data-source={source}
+  data-locale={locale}
+  data-sending={conversation.sendingLabel}
+  data-submit={conversation.submitLabel}
+  data-error={conversation.errorMessage}
+>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+    <Button href={contactHref} variant="primary" data-conversation-fallback>{label}</Button>
+    <Button variant="primary" hidden aria-expanded="false" aria-controls={panelId} data-conversation-toggle>{label}</Button>
+  </div>
+
+  <div
+    id={panelId}
+    hidden
+    data-conversation-panel
+    class="mt-6 max-w-xl rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-8"
+  >
+    <form id={`${id}-form`} class="space-y-5" novalidate={false}>
+      <p class="flex items-baseline gap-3 border-b border-neutral-200 pb-3 text-[length:var(--text-small)]">
+        <span class="w-16 shrink-0 text-neutral-500">{conversation.subjectLabel}</span>
+        <span class="font-semibold text-ink">{conversation.subject}</span>
+      </p>
+      <p class="hidden">
+        <label>{honeypotLabel} <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+      </p>
+      <div>
+        <label for={`${id}-email`} class="block text-[length:var(--text-small)] font-medium">{conversation.emailLabel}</label>
+        <input id={`${id}-email`} name="email" type="email" required autocomplete="email" class={inputClass} />
+      </div>
+      <div>
+        <label for={`${id}-remarks`} class="block text-[length:var(--text-small)] font-medium">{conversation.messageLabel}</label>
+        <textarea id={`${id}-remarks`} name="remarks" rows="4" class={inputClass}></textarea>
+      </div>
+      <ConsentCheckbox label={consentLabel} name="consent" />
+      <p data-conversation-error role="alert" hidden class="text-[length:var(--text-small)] font-medium text-red-700"></p>
+      <button
+        type="submit"
+        class="w-full cursor-pointer rounded-[var(--radius-control)] bg-ink px-6 py-3 font-semibold text-surface transition-colors hover:bg-neutral-800 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
+      >
+        {conversation.submitLabel}
+      </button>
+      <p class="text-[length:var(--text-caption)] leading-relaxed text-neutral-600">{conversation.note}</p>
+    </form>
+    <p
+      data-conversation-success
+      role="status"
+      tabindex="-1"
+      hidden
+      class="text-[length:var(--text-body)] font-semibold text-ink focus:outline-none"
+    >
+      {conversation.successMessage}
+    </p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-conversation]").forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>("[data-conversation-toggle]");
+    const fallback = root.querySelector<HTMLElement>("[data-conversation-fallback]");
+    const panel = root.querySelector<HTMLElement>("[data-conversation-panel]");
+    const form = root.querySelector<HTMLFormElement>("form");
+    const errorEl = root.querySelector<HTMLElement>("[data-conversation-error]");
+    const successEl = root.querySelector<HTMLElement>("[data-conversation-success]");
+    const submitButton = form?.querySelector<HTMLButtonElement>("button[type=submit]");
+    const emailInput = form?.querySelector<HTMLInputElement>("input[type=email]");
+    if (!toggle || !fallback || !panel || !form || !errorEl || !successEl || !submitButton || !emailInput) return;
+
+    // JavaScript is running: swap the plain link for the real toggle button.
+    fallback.hidden = true;
+    toggle.hidden = false;
+
+    toggle.addEventListener("click", () => {
+      const wasOpen = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!wasOpen));
+      panel.hidden = wasOpen;
+      if (!wasOpen && !form.hidden) emailInput.focus();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorEl.hidden = true;
+      submitButton.disabled = true;
+      submitButton.textContent = root.dataset.sending ?? "";
+
+      const data = new FormData(form);
+      const remarks = String(data.get("remarks") ?? "").trim();
+      const subject = root.dataset.inboxSubject ?? "";
+      const body = new URLSearchParams({
+        "form-name": root.dataset.formName ?? "contact",
+        subject,
+        source: root.dataset.source ?? window.location.pathname,
+        locale: root.dataset.locale ?? "en",
+        email: String(data.get("email") ?? ""),
+        message: remarks ? `${subject}\n\n${remarks}` : subject,
+        "bot-field": String(data.get("bot-field") ?? ""),
+      });
+
+      try {
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString(),
+        });
+        if (!res.ok) throw new Error(`Request failed (${res.status})`);
+        form.hidden = true;
+        successEl.hidden = false;
+        successEl.focus();
+      } catch {
+        errorEl.textContent = root.dataset.error ?? "";
+        errorEl.hidden = false;
+        submitButton.disabled = false;
+        submitButton.textContent = root.dataset.submit ?? "";
+      }
+    });
+  });
+</script>
