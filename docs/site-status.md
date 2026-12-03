@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-03, after PR #91 (withdrawal follow-ups: Lexware lookup, reply template, footer label), following #93 (no certificate on the Kanban course pages), #92 and #89 (legal fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #95 (fix for the Lexware lookup in the withdrawal notification), following #91 (withdrawal follow-ups), #93, #92 and #89 (legal fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -12,12 +12,12 @@ Last updated: 2026-12-03, after PR #91 (withdrawal follow-ups: Lexware lookup, r
 - **Network switcher:** .com, Italy and the Netherlands link live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #87 (3 Dec); legal fixes, #89, and withdrawal follow-ups, #91 (3 Dec); Kanban dates withdrawn, #92 (3 Dec); no certificate promised on the Kanban course pages, #93 (3 Dec).
+- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #87 (3 Dec); legal fixes, #89, and withdrawal follow-ups, #91, and the Lexware lookup fix, #95 (3 Dec); Kanban dates withdrawn, #92 (3 Dec); no certificate promised on the Kanban course pages, #93 (3 Dec).
 
 ## In progress
 
 - **Open PRs:** none.
-- **To check on Netlify (no access from here):** one withdrawal test on the preview (the Lexware lookup's API calls were written without access to Lexware's docs, and `LEXWARE_APP_BASE_URL` in `lexware-lookup.js` needs the address Russ sees in his browser); `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban and a Flight Levels page.
+- **To check on Netlify (no access from here):** a withdrawal test against the real Lexware account (once with the test invoice number plus the booking email, once with the email only) after #95; the lookup's requests are now checked against Lexware's docs, and `LEXWARE_APP_BASE_URL` in `lexware-lookup.js` is the documented app.lexware.de, still to be confirmed against the address Russ sees; `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban and a Flight Levels page.
 - **Waiting on Russ:** lawyer review of the new AGB; whether and how prices are shown with or without MwSt. (separate decision); saved pages, theme and plugin list for the .com site switcher.
 - **.com rebuild:** `docs/com-rebuild.md` lists what the future .com rebuild must carry over (started 3 Dec); not scheduled.
 - **Not started:** 158 English descriptions that still end in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles.
