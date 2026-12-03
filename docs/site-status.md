@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-01, after PR #72 (this page). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #86 (docs/com-rebuild.md). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
