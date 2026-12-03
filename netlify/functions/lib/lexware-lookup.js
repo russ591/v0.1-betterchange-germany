@@ -10,19 +10,24 @@
 // email has been sent, so it can never delay or block that; a failure here is
 // reported as one line in the notification and nothing more.
 //
-// API shape used (from Lexware's public API docs, which could not be re-read
-// from the session that wrote this; the first real run on a deploy preview is
-// the check, and a rejected call surfaces as a one-line message in the
-// notification, see summarizeErrorBody in lexware-client.js):
-//   GET /voucherlist?voucherType=invoice&voucherStatus=...&voucherNumber=...
-//   GET /voucherlist?voucherType=invoice&voucherStatus=...&contactId=...
+// API shape used, checked against developers.lexware.io/docs on 3 Dec 2026:
+//   GET /voucherlist?voucherType=invoice&voucherStatus=any&voucherNumber=...
+//   GET /voucherlist?voucherType=invoice&voucherStatus=any&contactId=...
+//        &sort=voucherDate,DESC&page=0&size=50
 //        -> { content: [{ id, voucherStatus, voucherNumber, voucherDate,
-//             totalAmount (gross), openAmount, currency, ... }], totalElements }
-//   GET /invoices/{id} -> { lineItems: [{ name }], introduction, ... }
+//             totalAmount, openAmount (null for a draft), currency }], totalElements }
+//   GET /invoices/{id} -> { lineItems: [{ name }], introduction,
+//             totalPrice: { totalGrossAmount } }
+//   GET /contacts?email=... (via findContactByEmail in lexware-client.js)
+// voucherStatus MUST be "any" (or one status): the docs say "overdue" can not be
+// filtered in combination with other statuses, so listing statuses was rejected
+// by Lexware on every lookup. Drafts are therefore dropped in code (below), not
+// in the query. A test checks every voucherlist query against these rules.
 import { findContactByEmail, lexwareRequest, isTestMode } from "./lexware-client.js";
 
-// The address Russ sees in his browser when he is in Lexware Office. The ONE
-// place it lives: the invoice links in the notification are built from it.
+// The address Russ sees in his browser when he is in Lexware Office
+// (app.lexware.de is what Lexware's API docs call {appbaseurl}). The ONE place
+// it lives: the invoice links in the notification are built from it.
 export const LEXWARE_APP_BASE_URL = "https://app.lexware.de";
 
 export function invoiceLink(id) {
@@ -31,6 +36,10 @@ export function invoiceLink(id) {
 
 // How many of a contact's newest invoices are listed.
 export const MAX_LISTED = 5;
+// How many the voucherlist is asked for (Lexware allows up to 250). Larger than
+// MAX_LISTED because drafts are dropped in code afterwards and must not push
+// real invoices off the first page.
+export const PAGE_SIZE = 50;
 // The whole lookup (contact, voucherlist, one invoice read) gets this long.
 // The consumer's email has already gone out; this only keeps the notification
 // from waiting on a slow Lexware.
@@ -79,12 +88,14 @@ export function toInvoice(entry) {
   };
 }
 
-function voucherlistPath(filter, testMode) {
-  // Drafts only count in test mode, so a preview test finds the test
-  // booking's draft invoice and a live lookup never offers one.
-  const statuses = ["open", "overdue", "paid", "paidoff", "voided", ...(testMode ? ["draft"] : [])].join(",");
-  return `/voucherlist?voucherType=invoice&voucherStatus=${statuses}&${filter}&sort=voucherDate,DESC&page=0&size=${MAX_LISTED}`;
+function voucherlistPath(filter) {
+  // "any": see the note at the top. Newest first, one page.
+  return `/voucherlist?voucherType=invoice&voucherStatus=any&${filter}&sort=voucherDate,DESC&page=0&size=${PAGE_SIZE}`;
 }
+
+// Drafts only count in test mode, so a preview test finds the test booking's
+// draft invoice and a live lookup never offers one.
+const visible = (entries, testMode) => (testMode ? entries : entries.filter((entry) => String(entry.voucherStatus).toLowerCase() !== "draft"));
 
 const byNewest = (a, b) => String(b.date ?? "").localeCompare(String(a.date ?? ""));
 
@@ -105,7 +116,15 @@ export function courseFromInvoice(invoice) {
     const last = years[years.length - 1];
     date = dateLine.slice(0, last.index + last[0].length).trim() || null;
   }
-  return { course, date };
+  const gross = toNumber(invoice?.totalPrice?.totalGrossAmount);
+  return { course, date, totalGross: gross };
+}
+
+/** What Lexware answered, for the notification: "HTTP 406 Not Acceptable on GET /voucherlist: <message>". */
+export function describeLexwareError(error) {
+  const l = error?.lexware;
+  const text = l ? `HTTP ${l.status}${l.statusText ? ` ${l.statusText}` : ""} on ${l.method} ${l.path}: ${l.detail}` : String(error?.message ?? error);
+  return text.slice(0, 400);
 }
 
 /**
@@ -131,9 +150,9 @@ export async function lookupBookingInInvoices({ booking, email }, deps = {}) {
   if (number) {
     via = "number";
     query = number;
-    const page = await get(voucherlistPath(`voucherNumber=${encodeURIComponent(number)}`, testMode));
+    const page = await get(voucherlistPath(`voucherNumber=${encodeURIComponent(number)}`));
     // Keep only exact number matches, whatever the search does with partial ones.
-    entries = (page.content ?? []).filter((entry) => String(entry.voucherNumber ?? "").toUpperCase() === number);
+    entries = visible(page.content ?? [], testMode).filter((entry) => String(entry.voucherNumber ?? "").toUpperCase() === number);
     total = entries.length;
   } else {
     via = "email";
@@ -142,9 +161,12 @@ export async function lookupBookingInInvoices({ booking, email }, deps = {}) {
     let contactId = await findContact(query);
     if (!contactId && query !== query.toLowerCase()) contactId = await findContact(query.toLowerCase());
     if (contactId) {
-      const page = await get(voucherlistPath(`contactId=${encodeURIComponent(contactId)}`, testMode));
-      entries = page.content ?? [];
-      total = toNumber(page.totalElements) ?? entries.length;
+      const page = await get(voucherlistPath(`contactId=${encodeURIComponent(contactId)}`));
+      const content = page.content ?? [];
+      entries = visible(content, testMode);
+      // Lexware's count includes the drafts dropped above when they all fit on this page.
+      const reported = toNumber(page.totalElements);
+      total = reported === null || reported <= content.length ? entries.length : reported;
     }
   }
 
@@ -153,15 +175,22 @@ export async function lookupBookingInInvoices({ booking, email }, deps = {}) {
   const invoices = entries.map(toInvoice).sort(byNewest).slice(0, MAX_LISTED);
 
   let detail = null;
+  let detailError = null;
   if (invoices.length === 1) {
     try {
       detail = courseFromInvoice(await get(`/invoices/${encodeURIComponent(invoices[0].id)}`));
-    } catch {
+      // The invoice's own gross total is the safer base for "paid so far" than the list's "may include taxes".
+      if (detail.totalGross !== null) {
+        invoices[0].total = detail.totalGross;
+        if (invoices[0].open !== null) invoices[0].paid = round2(detail.totalGross - invoices[0].open);
+      }
+    } catch (error) {
       detail = null; // the template then falls back to what the customer typed
+      detailError = describeLexwareError(error);
     }
   }
 
-  return { state: "found", via, invoices, total: Math.max(total, invoices.length), testMode, detail };
+  return { state: "found", via, invoices, total: Math.max(total, invoices.length), testMode, detail, detailError };
 }
 
 function withTimeout(promise, ms) {
@@ -184,7 +213,8 @@ export async function lookupBookingSafely(input, deps = {}) {
   try {
     return await withTimeout(lookupBookingInInvoices(input, deps), deps.timeoutMs ?? LOOKUP_TIMEOUT_MS);
   } catch (error) {
-    console.error("submission-created: Lexware lookup for a withdrawal failed:", error?.message ?? error);
-    return { state: "error", message: `Lexware lookup failed (${String(error?.message ?? error).slice(0, 160)}). Please check the invoice in Lexware by hand.` };
+    const why = describeLexwareError(error);
+    console.error("submission-created: Lexware lookup for a withdrawal failed:", why);
+    return { state: "error", message: `Lexware lookup failed: ${why}. Please check the invoice in Lexware by hand.` };
   }
 }
