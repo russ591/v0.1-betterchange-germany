@@ -4,17 +4,21 @@
 
 ## What is on the branch (PRs #73 to #83, 1 to 2 Dec 2026)
 
-- In-house flow workshops page (EN and DE), its inline 30-minute conversation form, privacy links on every consent checkbox, no email address on that page (#73 to #75)
+- In-house flow workshops page (EN and DE), its inline 30-minute conversation form (which uses the consent tick that is already live through `main`, see below), no email address on that page (#73 to #75)
 - Services overview copy rewrite (#76)
 - The Exploration page (EN and DE), Services menu and card, the `pageLinks.ts` link registry (#77)
 - German versions of the four service pages and German-language links to them (#78)
 - Title and hyphen fixes (#79, #80)
 - Insights "Article 1" by Russ, "Things used to get done round here" / "Früher wurde hier noch was fertig", with hero photo and three diagrams in both languages (#83)
 
+## Already live through main
+
+- **Consent ticks (#87, 3 Dec 2026).** A legal fix, so under the rules below it went to `main` on its own: the privacy-policy link on the contact and registration ticks, and a tick on the waitlist form. `ConsentCheckbox.astro`, the contact and registration labels and the waitlist tick are identical on both branches, and `main` was merged into this branch afterwards (that merge keeps the workshops request form using the component). PR #85, the same waitlist change aimed at this branch, was closed unmerged.
+
 ## Rules while the project is held
 
 - **Do not merge content work to `main`.** New content work branches from `content-project`, and its PR targets `content-project`.
-- Unrelated urgent fixes to production go to `main` as usual; then merge `main` into `content-project` so the two do not drift.
+- Unrelated urgent fixes to production, and legal fixes, go to `main` as usual (the consent ticks above are the example); then merge `main` into `content-project` so the two do not drift.
 - The daily .com sync keeps merging into `main`. Merge `main` into `content-project` now and then (and before the final merge).
 - To look at the whole project: the draft PR from `content-project` to `main` has a Netlify deploy preview that updates on every push to the branch. Never mark it ready or merge it without Russ saying so.
 
