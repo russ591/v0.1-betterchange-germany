@@ -1,8 +1,8 @@
 # Site status: betterchange-consulting.de
 
-**This is the `content-project` branch: everything marked Live below up to PR #83 is held on this branch and is NOT on production.** Production (`main`) is held at commit `8d3c3dd` (PR #72, 1 Dec 2026) until the one big merge; see `docs/content-project.md`.
+**This is the `content-project` branch: everything marked Live below up to PR #85 is held on this branch and is NOT on production.** Production (`main`) is held at commit `8d3c3dd` (PR #72, 1 Dec 2026) until the one big merge; see `docs/content-project.md`.
 
-Last updated: 2026-12-02, after PR #83 (Article 1). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #85 (waitlist consent tick). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -10,18 +10,18 @@ Last updated: 2026-12-02, after PR #83 (Article 1). "Live" means merged to `main
 - **In-house flow workshops** and **The Exploration** (`/in-house-workshops/`, `/exploration/`, both with `/de/`): first and second in the Services menu, two cards on the Services page, linked from the Services steps; their booking buttons open an inline request form that posts to the contact form (the Exploration's is tagged "The Exploration").
 - **Insights:** 182 English articles, 135 translated; `/de/insights` lists all and falls back to the English page. Russ's flagship article (dated 14 Dec 2026, three diagrams) has a German title and URL and leads the homepage. Articles can now carry an `imageAlt` and a hand-picked `relatedCourses` list.
 - **Training:** 13 dated sessions booked here (Berlin), 19 on partner sites, 4 self-paced; none in German; Flight Levels has 3-for-2.
-- **Registration:** per-locale Netlify Forms, bilingual confirmation email, Lexware invoice, bank transfer only. The consent tick on every form (contact, workshops request, registration) links to the privacy policy.
+- **Registration:** per-locale Netlify Forms, bilingual confirmation email, Lexware invoice, bank transfer only. The consent tick on every form (contact, workshops request, registration, waitlist) links to the privacy policy.
 - **Network switcher:** .com, Italy and the Netherlands live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** workshops page #73 to #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78, title fixes #79 and #80, Article 1 #83 (2 Dec).
+- **Latest:** workshops page #73 to #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78, title fixes #79 and #80, Article 1 #83 (2 Dec); waitlist consent tick #85 (3 Dec).
 
 ## In progress
 
 - **Open PRs:** none.
 - **To check on Netlify:** `node scripts/check-live-redirects.mjs <url>` once on production (passed on a preview); one test each of the contact, request (workshops, Exploration) and booking forms, which cannot be tested from here; Rich Results Test on a Kanban, a Flight Levels and the workshops page.
 - **Waiting on Russ:** three AGB figures that differ from the FAQ wording (PR #54); saved pages, theme and plugin list for the .com switcher.
-- **Not started:** consent tick and privacy link on the waitlist form; 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles; a Google Calendar booking link (needs the Datenschutz updated first).
+- **Not started:** 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles; a Google Calendar booking link (needs the Datenschutz updated first).
 - **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist. No "Flight Levels design" page exists (The Exploration names it unlinked, by decision).
 
 ## Analytics and tracking
