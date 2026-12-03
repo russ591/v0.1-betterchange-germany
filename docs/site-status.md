@@ -19,7 +19,7 @@ Last updated: 2026-12-03, after PR #83 (Article 1) and, from `main`, PR #86 (doc
 
 ## In progress
 
-- **Open PRs:** Kanban University branding removed (to `content-project`); course rename waiting on Russ's decisions.
+- **Open PRs:** #97, Kanban University branding removed (to `content-project`); course rename waiting on Russ's decisions.
 - **To check on Netlify (no access from here):** a withdrawal test against the real Lexware account (once with the test invoice number plus the booking email, once with the email only) after #95; the lookup's requests are now checked against Lexware's docs, and `LEXWARE_APP_BASE_URL` in `lexware-lookup.js` is the documented app.lexware.de, still to be confirmed against the address Russ sees; `node scripts/check-live-redirects.mjs <url>` once on production (passed on a preview); one test each of the contact, request (workshops, Exploration) and booking forms, which cannot be tested from here; Rich Results Test on a Kanban, a Flight Levels and the workshops page.
 - **Waiting on Russ:** lawyer review of the new AGB; whether and how prices are shown with or without MwSt. (separate decision); saved pages, theme and plugin list for the .com site switcher.
 - **.com rebuild:** `docs/com-rebuild.md` lists what the future .com rebuild must carry over (started 3 Dec); not scheduled.
