@@ -3,9 +3,6 @@ import fl2d from "@/assets/badges/fl2d.png";
 import fl3d from "@/assets/badges/fl3d.png";
 import flsa from "@/assets/badges/flsa.png";
 import flin from "@/assets/badges/flin.png";
-import kmp from "@/assets/badges/kmp.webp";
-import esk from "@/assets/badges/esk.png";
-import flowManager from "@/assets/badges/flow-manager.png";
 import csm from "@/assets/badges/csm.png";
 import cspo from "@/assets/badges/cspo.png";
 import aCsm from "@/assets/badges/a-csm.png";
@@ -30,10 +27,6 @@ export const courseBadges: Record<string, ImageMetadata> = {
   fl3d,
   flsa,
   flin,
-  kmp1: kmp,
-  kmp2: kmp,
-  esk,
-  "flow-manager": flowManager,
   csm,
   cspo,
   "a-csm": aCsm,

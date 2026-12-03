@@ -79,7 +79,7 @@ general:
     question: "Gibt es ein Zertifikat, und ist es im Preis enthalten?"
     answer: >-
       Ja. Der Zertifizierungsnachweis der jeweiligen Zertifizierungsstelle (Flight
-      Levels Academy, Kanban University, Scrum Alliance oder ICAgile) und alle
+      Levels Academy, Scrum Alliance oder ICAgile) und alle
       Kursunterlagen sind im Preis enthalten.
   - id: private
     question: "Ist der Kurs auch als Inhouse-Training möglich?"

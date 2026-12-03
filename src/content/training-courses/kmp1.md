@@ -6,7 +6,6 @@ category: kanban
 level: Practitioner
 durationText: "2 days ·\_4 x ½ days"
 durationDays: 2
-certification: KMP1
 formats:
   - in-person
   - live-online
@@ -30,8 +29,8 @@ whatYoullLearn:
   - The Kanban cadences, which meetings to run, at what frequency, and what to address in each
   - How to introduce a Kanban system to a sceptical team without triggering resistance
   - What to do when the board is in place but flow still isn't improving
-summary: Learn to design a Kanban board that genuinely reflects how work moves through your team, visualising states, queues, hand-offs and bottlenecks, and understanding why constraining work in progress actually improves flow rather than restricting it. You'll cover the Kanban cadences (which meetings to run, how often, and what to address in each), how to introduce explicit policies that reduce confusion, and how to bring a sceptical team on board without triggering resistance. KMP1 is Kanban University's foundational certification, built for anyone moving from an ad hoc task board to a properly designed flow-based system.
+summary: Learn to design a Kanban board that genuinely reflects how work moves through your team, visualising states, queues, hand-offs and bottlenecks, and understanding why constraining work in progress actually improves flow rather than restricting it. You'll cover the Kanban cadences (which meetings to run, how often, and what to address in each), how to introduce explicit policies that reduce confusion, and how to bring a sceptical team on board without triggering resistance. KMP1 is the foundational course, built for anyone moving from an ad hoc task board to a properly designed flow-based system.
 sortOrder: 2
 metaTitle: "KMP1 Kanban Training in Berlin and Online"
-metaDescription: "Kanban System Design (KMP1), certified by Kanban University. Two days in Berlin or four half days online. Design a Kanban system that fits your team."
+metaDescription: "Kanban System Design (KMP1): two days in Berlin or four half days online. Design a Kanban system that fits your team."
 ---

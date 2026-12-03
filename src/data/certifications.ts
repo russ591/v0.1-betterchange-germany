@@ -14,12 +14,6 @@ export const certificationLogos: Record<string, { src: string; alt: string; widt
     width: 648,
     height: 311,
   },
-  "Kanban University": {
-    src: "/certifications/kanban-university.png",
-    alt: "Kanban University",
-    width: 350,
-    height: 325,
-  },
   "Scrum Alliance": { src: "/certifications/scrum-alliance.png", alt: "Scrum Alliance", width: 1536, height: 541 },
   "Scaled Agile": { src: "/certifications/scaled-agile.svg", alt: "Scaled Agile (SAFe)", width: 446, height: 142 },
 };

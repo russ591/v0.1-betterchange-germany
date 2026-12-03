@@ -16,7 +16,6 @@ category: de/kanban
 level: Practitioner
 durationText: "2 Tage ·\_4 x ½ Tage"
 durationDays: 2
-certification: FM
 formats:
   - in-person
   - live-online
@@ -30,7 +29,6 @@ whoIsThisFor:
   - 'Scrum Master und Coaches, die die Manager-Perspektive in Kanban-Organisationen verstehen müssen'
   - 'Operations-Leitungen, die Team-Metriken mit organisatorischen Ergebnissen verbinden wollen'
   - 'Alle, die für Geschwindigkeit und Verlässlichkeit eines Produkt- oder Service-Delivery-Stroms verantwortlich sind'
-  - 'Alle, die ihr Verständnis von Flow-Management mit einer Kanban-University-Zertifizierung formalisieren möchten'
 whatYoullLearn:
   - 'Die spezifischen Verantwortlichkeiten eines Flow Managers innerhalb einer Kanban-basierten Organisation'
   - 'Wie Flow-Probleme über ein System hinweg erkannt werden, nicht nur innerhalb eines einzelnen Teams'
@@ -40,8 +38,8 @@ whatYoullLearn:
   - 'Wie eine Kultur kontinuierlicher Flow-Verbesserung aufgebaut wird, ohne Top-down-Veränderung aufzuzwingen'
   - 'Wie systemische Blockaden erkannt und gelöst werden, die einzelne Teams nicht selbst beheben können'
   - 'Wie Flow-Performance so an die Führung berichtet wird, dass es nützliche Entscheidungen ermöglicht'
-summary: 'Die spezifischen Verantwortlichkeiten eines Flow Managers innerhalb einer Kanban-basierten Organisation kennenlernen, Flow-Probleme über ein gesamtes System hinweg erkennen und darauf reagieren, nicht nur innerhalb eines einzelnen Teams. Visualisierung und Metriken werden genutzt, um produktive Gespräche mit Teams und Führung zu führen, Nachfrage, Kapazität und Priorisierung über mehrere gleichzeitige Teams hinweg zu managen, und systemische Blockaden zu lösen, die kein einzelnes Team allein beheben kann. Für Manager:innen und Teamleitungen mit direkter Verantwortung für teamübergreifende Delivery-Performance, dieser praxisnahe Kurs führt zur Kanban-University-Zertifizierung.'
+summary: 'Die spezifischen Verantwortlichkeiten eines Flow Managers innerhalb einer Kanban-basierten Organisation kennenlernen, Flow-Probleme über ein gesamtes System hinweg erkennen und darauf reagieren, nicht nur innerhalb eines einzelnen Teams. Visualisierung und Metriken werden genutzt, um produktive Gespräche mit Teams und Führung zu führen, Nachfrage, Kapazität und Priorisierung über mehrere gleichzeitige Teams hinweg zu managen, und systemische Blockaden zu lösen, die kein einzelnes Team allein beheben kann. Für Manager:innen und Teamleitungen mit direkter Verantwortung für teamübergreifende Delivery-Performance, ein praxisnaher Kurs.'
 sortOrder: 1
 metaTitle: "Flow Manager Training, Präsenz und online"
-metaDescription: "Flow Manager (FM), zertifiziert von der Kanban University. Zwei Tage in Präsenz oder vier halbe Tage online. Flow über Teams und Wertströme hinweg steuern."
+metaDescription: "Flow Manager (FM): zwei Tage in Präsenz oder vier halbe Tage online. Flow über Teams und Wertströme hinweg steuern."
 ---

@@ -78,7 +78,7 @@ general:
     question: "Do I get a certificate? Is it included in the price?"
     answer: >-
       Yes. The certification credential from the certifying body (Flight Levels
-      Academy, Kanban University, Scrum Alliance or ICAgile) and all course
+      Academy, Scrum Alliance or ICAgile) and all course
       materials are included in the price.
   - id: private
     question: "Can you run this course just for our team?"

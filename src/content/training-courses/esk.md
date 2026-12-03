@@ -6,7 +6,6 @@ category: kanban
 level: Practitioner
 durationText: "2 days ·\_4 x ½ days"
 durationDays: 2
-certification: ESK
 formats:
   - in-person
   - live-online
@@ -20,7 +19,7 @@ whoIsThisFor:
   - Programme managers and portfolio leads wanting a flow-based alternative to heavyweight scaling frameworks
   - Coaches supporting organisations through Kanban adoption at scale
   - Anyone responsible for managing the flow of strategic investment decisions and initiatives
-  - KMP2 holders ready to apply Kanban principles at enterprise level
+  - People who have completed KMP2 and are ready to apply Kanban principles at enterprise level
 whatYoullLearn:
   - How to design a Kanban system that spans multiple teams, departments, and value streams
   - Portfolio Kanban, managing the flow of strategic work from idea through to delivery
@@ -30,8 +29,8 @@ whatYoullLearn:
   - How to build a sustainable evolutionary improvement programme across a large organisation
   - How to run portfolio-level reviews that produce genuine decisions rather than status theatre
   - How to connect enterprise Kanban thinking to Flight Levels systems design
-summary: Design a Kanban system that spans multiple teams, departments and value streams, managing the flow of strategic work from idea through to delivery without imposing heavy process on individual teams along the way. You'll learn Portfolio Kanban, how Flight Levels thinking connects strategy, coordination and operational delivery, and how to run portfolio-level reviews that produce genuine decisions rather than status theatre. Built for leaders and KMP2 holders ready to apply Kanban principles at portfolio and enterprise level, ESK is Kanban University's certification for flow-based scaling.
+summary: Design a Kanban system that spans multiple teams, departments and value streams, managing the flow of strategic work from idea through to delivery without imposing heavy process on individual teams along the way. You'll learn Portfolio Kanban, how Flight Levels thinking connects strategy, coordination and operational delivery, and how to run portfolio-level reviews that produce genuine decisions rather than status theatre. Built for leaders and experienced Kanban practitioners ready to apply Kanban principles at portfolio and enterprise level, ESK is the course for flow-based scaling.
 sortOrder: 4
 metaTitle: "Enterprise Scale Kanban (ESK) Training"
-metaDescription: "Enterprise Scale Kanban (ESK), certified by Kanban University. Two days in person or four half days online. Run Kanban across teams and value streams."
+metaDescription: "Enterprise Scale Kanban (ESK): two days in person or four half days online. Run Kanban across teams and value streams."
 ---

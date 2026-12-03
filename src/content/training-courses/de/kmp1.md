@@ -16,7 +16,6 @@ category: de/kanban
 level: Practitioner
 durationText: "2 Tage ·\_4 x ½ Tage"
 durationDays: 2
-certification: KMP1
 formats:
   - in-person
   - live-online
@@ -40,8 +39,8 @@ whatYoullLearn:
   - 'Die Kanban-Rhythmen, welche Meetings, in welcher Frequenz, mit welchem Fokus'
   - 'Wie ein Kanban-System einem skeptischen Team vorgestellt wird, ohne Widerstand auszulösen'
   - 'Was zu tun ist, wenn das Board steht, sich der Flow aber trotzdem nicht verbessert'
-summary: 'Ein Kanban-Board gestalten, das wirklich widerspiegelt, wie Arbeit durch das Team fließt, Zustände, Warteschlangen, Übergaben und Engpässe visualisieren und verstehen, warum die Begrenzung laufender Arbeit den Flow tatsächlich verbessert, statt ihn einzuschränken. Behandelt werden die Kanban-Rhythmen (welche Meetings, wie oft, mit welchem Fokus), wie explizite Regeln eingeführt werden, die Verwirrung reduzieren, und wie ein skeptisches Team gewonnen wird, ohne Widerstand auszulösen. KMP1 ist die grundlegende Zertifizierung der Kanban University, für alle, die von einem Ad-hoc-Taskboard zu einem richtig gestalteten, flussbasierten System wechseln.'
+summary: 'Ein Kanban-Board gestalten, das wirklich widerspiegelt, wie Arbeit durch das Team fließt, Zustände, Warteschlangen, Übergaben und Engpässe visualisieren und verstehen, warum die Begrenzung laufender Arbeit den Flow tatsächlich verbessert, statt ihn einzuschränken. Behandelt werden die Kanban-Rhythmen (welche Meetings, wie oft, mit welchem Fokus), wie explizite Regeln eingeführt werden, die Verwirrung reduzieren, und wie ein skeptisches Team gewonnen wird, ohne Widerstand auszulösen. KMP1 ist der grundlegende Kurs, für alle, die von einem Ad-hoc-Taskboard zu einem richtig gestalteten, flussbasierten System wechseln.'
 sortOrder: 2
 metaTitle: "KMP1 Kanban-Training in Berlin und online"
-metaDescription: "Kanban System Design (KMP1), zertifiziert von der Kanban University. Zwei Tage in Berlin oder vier halbe Tage online. Ein Kanban-System gestalten."
+metaDescription: "Kanban System Design (KMP1): zwei Tage in Berlin oder vier halbe Tage online. Ein Kanban-System gestalten, das zum Team passt."
 ---

@@ -16,7 +16,6 @@ category: de/kanban
 level: Practitioner
 durationText: "2 Tage ·\_4 x ½ Tage"
 durationDays: 2
-certification: ESK
 formats:
   - in-person
   - live-online
@@ -30,7 +29,7 @@ whoIsThisFor:
   - 'Programmmanager:innen und Portfolio-Leitungen, die eine flussbasierte Alternative zu schweren Skalierungs-Frameworks suchen'
   - 'Coaches, die Organisationen bei der Kanban-Einführung im großen Maßstab unterstützen'
   - 'Alle, die für den Fluss strategischer Investitionsentscheidungen und Initiativen verantwortlich sind'
-  - 'KMP2-Absolvent:innen, die bereit sind, Kanban-Prinzipien auf Unternehmensebene anzuwenden'
+  - 'Alle, die KMP2 abgeschlossen haben und bereit sind, Kanban-Prinzipien auf Unternehmensebene anzuwenden'
 whatYoullLearn:
   - 'Wie ein Kanban-System gestaltet wird, das mehrere Teams, Abteilungen und Wertströme umfasst'
   - 'Portfolio Kanban, den Fluss strategischer Arbeit von der Idee bis zur Umsetzung managen'
@@ -40,8 +39,8 @@ whatYoullLearn:
   - 'Wie ein nachhaltiges, evolutionäres Verbesserungsprogramm über eine große Organisation hinweg aufgebaut wird'
   - 'Wie Portfolio-Reviews durchgeführt werden, die echte Entscheidungen statt Status-Theater hervorbringen'
   - 'Wie unternehmensweites Kanban-Denken mit Flight-Levels-Systemdesign verbunden wird'
-summary: 'Ein Kanban-System gestalten, das mehrere Teams, Abteilungen und Wertströme umfasst, und den Fluss strategischer Arbeit von der Idee bis zur Umsetzung managen, ohne einzelnen Teams unterwegs schweren Prozess aufzuzwingen. Vermittelt wird Portfolio Kanban, wie Flight-Levels-Denken Strategie, Koordination und operative Umsetzung verbindet, und wie Portfolio-Reviews durchgeführt werden, die echte Entscheidungen statt Status-Theater hervorbringen. Für Führungskräfte und KMP2-Absolvent:innen, die bereit sind, Kanban-Prinzipien auf Portfolio- und Unternehmensebene anzuwenden, die Zertifizierung der Kanban University für flussbasierte Skalierung.'
+summary: 'Ein Kanban-System gestalten, das mehrere Teams, Abteilungen und Wertströme umfasst, und den Fluss strategischer Arbeit von der Idee bis zur Umsetzung managen, ohne einzelnen Teams unterwegs schweren Prozess aufzuzwingen. Vermittelt wird Portfolio Kanban, wie Flight-Levels-Denken Strategie, Koordination und operative Umsetzung verbindet, und wie Portfolio-Reviews durchgeführt werden, die echte Entscheidungen statt Status-Theater hervorbringen. Für Führungskräfte und erfahrene Kanban-Praktiker:innen, die bereit sind, Kanban-Prinzipien auf Portfolio- und Unternehmensebene anzuwenden, der Kurs für flussbasiertes Skalieren.'
 sortOrder: 4
 metaTitle: "Enterprise Scale Kanban (ESK) Training"
-metaDescription: "Enterprise Scale Kanban (ESK), zertifiziert von der Kanban University. Zwei Tage in Präsenz oder vier halbe Tage online. Kanban teamübergreifend skalieren."
+metaDescription: "Enterprise Scale Kanban (ESK): zwei Tage in Präsenz oder vier halbe Tage online. Kanban teamübergreifend skalieren."
 ---
