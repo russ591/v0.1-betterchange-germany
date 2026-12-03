@@ -30,7 +30,7 @@ const LEXWARE_BASE_URL = "https://api.lexware.io/v1";
 // field ended in "**" — see discount.js's parseDiscountField), and always
 // wins over the env var: it's how a real production run-through gets tested
 // without leaving a real invoice behind even when LEXWARE_TEST_MODE="false".
-function isTestMode(forceTestMode) {
+export function isTestMode(forceTestMode) {
   return Boolean(forceTestMode) || process.env.LEXWARE_TEST_MODE !== "false";
 }
 
@@ -48,7 +48,7 @@ async function throttle() {
   lastRequestAt = Date.now();
 }
 
-async function lexwareRequest(path, options = {}, retriesLeft = 2) {
+export async function lexwareRequest(path, options = {}, retriesLeft = 2) {
   const apiKey = process.env.LEXWARE_API_KEY;
   if (!apiKey) throw new Error("LEXWARE_API_KEY is not set");
 
@@ -186,7 +186,7 @@ function buildBillingAddress(data) {
   };
 }
 
-async function findContactByEmail(email) {
+export async function findContactByEmail(email) {
   const res = await lexwareRequest(`/contacts?email=${encodeURIComponent(email)}`);
   const json = await res.json();
   const contacts = Array.isArray(json) ? json : (json.content ?? []);

@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-03, after PR #89 (legal fixes: new AGB, withdrawal button, booking button). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #91 (withdrawal follow-ups: Lexware lookup, reply template, footer label), following #89 (legal fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -8,16 +8,16 @@ Last updated: 2026-12-03, after PR #89 (legal fixes: new AGB, withdrawal button,
 - **Insights:** 181 English articles, 134 translated; `/de/insights` lists all and falls back to the English page.
 - **Training:** 13 dated sessions booked here (Berlin), 19 on partner sites, 4 self-paced; 3 marked closed; no German-language session scheduled; Flight Levels has 3-for-2.
 - **Registration:** per-locale Netlify Forms, bilingual confirmation email, Lexware invoice, bank transfer only. The consent tick on every form (contact, registration, waitlist) links to the privacy policy.
-- **Legal (3 Dec):** new AGB (lawyer review pending) and course FAQ agree on cancellation, rebooking and the payment term. The booking button reads "Zahlungspflichtig buchen" / "Book with obligation to pay" with an AGB line above it. A withdrawal page, `/widerruf/`, is linked from every footer ("Vertrag widerrufen" / "Withdraw from contract"); it emails the consumer a receipt (Berlin time) and notifies Russ. AGB § 6 (withdrawal notice and model form) is appended to the booking confirmation email in both languages, generated from the AGB so the two cannot drift.
+- **Legal (3 Dec):** new AGB (lawyer review pending) and course FAQ agree on cancellation, rebooking and the payment term. The booking button reads "Zahlungspflichtig buchen" / "Book with obligation to pay" with an AGB line above it. A withdrawal page, `/widerruf/`, is linked from every footer ("Vertrag widerrufen"; "Withdraw from contract (Vertrag widerrufen)" on English-layout pages, which include the German legal pages); it emails the consumer a receipt (Berlin time), then notifies Russ with a read-only Lexware lookup of the booking and a pre-filled German and English reply to the customer. AGB § 6 (withdrawal notice and model form) is appended to the booking confirmation email in both languages, generated from the AGB so the two cannot drift.
 - **Network switcher:** .com, Italy and the Netherlands link live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #87 (3 Dec); legal fixes, #89 (3 Dec).
+- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #87 (3 Dec); legal fixes, #89, and withdrawal follow-ups, #91 (3 Dec).
 
 ## In progress
 
 - **Open PRs:** none.
-- **To check on Netlify (no access from here):** `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban and a Flight Levels page.
+- **To check on Netlify (no access from here):** one withdrawal test on the preview (the Lexware lookup's API calls were written without access to Lexware's docs, and `LEXWARE_APP_BASE_URL` in `lexware-lookup.js` needs the address Russ sees in his browser); `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban and a Flight Levels page.
 - **Waiting on Russ:** lawyer review of the new AGB; whether and how prices are shown with or without MwSt. (separate decision); saved pages, theme and plugin list for the .com site switcher.
 - **.com rebuild:** `docs/com-rebuild.md` lists what the future .com rebuild must carry over (started 3 Dec); not scheduled.
 - **Not started:** 158 English descriptions that still end in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles.
