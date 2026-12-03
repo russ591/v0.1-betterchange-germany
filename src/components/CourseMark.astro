@@ -1,0 +1,40 @@
+---
+// The small badge beside a course name in lists, menus and summaries: Better
+// Change's own identity badge for our own courses (`ownCourseBadges`), the
+// institution's badge image for certified ones, nothing for a course with
+// neither (the caller can fall back to a category logo). Keeps every list's
+// left edge in line, whichever kind of course a row is.
+import { Image } from "astro:assets";
+import CourseBadge from "@/components/CourseBadge.astro";
+import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
+
+interface Props {
+  // The course's base slug (the English id: "kft", "fl2d").
+  courseId: string;
+  // Tailwind size of the box the badge sits in, e.g. "h-8 w-8".
+  box: string;
+  // Pixel size of our own badge inside that box (match the box).
+  px: number;
+  // Intrinsic width asked of the institution's image.
+  imgWidth?: number;
+  // Class for the institution's image (menus cap its height).
+  imgClass?: string;
+}
+const { courseId, box, px, imgWidth = 48, imgClass = "h-full w-full object-contain" } = Astro.props;
+const own = ownCourseBadges[courseId];
+const png = courseBadges[courseId];
+---
+
+{
+  own ? (
+    <span class={`flex ${box} shrink-0 items-center justify-center`}>
+      <CourseBadge code={own.code} level={own.level} size={px} small />
+    </span>
+  ) : (
+    png && (
+      <span class={`flex ${box} shrink-0 items-center justify-center`}>
+        <Image src={png} alt="" width={imgWidth} height={imgWidth} class={imgClass} />
+      </span>
+    )
+  )
+}

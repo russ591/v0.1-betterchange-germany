@@ -8,7 +8,8 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { categoryIcons } from "@/data/categoryIcons";
 import { certificationLogos } from "@/data/certifications";
-import { courseBadges } from "@/data/courseBadges";
+import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
+import CourseBadge from "@/components/CourseBadge.astro";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
@@ -146,7 +147,11 @@ const logoByCategory = Object.fromEntries(
                 href={withSlash(`${prefix}/training/${baseSlug(category.id)}/${toPathSegment(course.data.urlSlug ?? baseSlug(course.id))}`)}
                 class="flex items-center gap-2 py-1.5 text-[length:var(--text-caption)] text-neutral-600"
               >
-                {courseBadges[baseSlug(course.id)] ? (
+                {ownCourseBadges[baseSlug(course.id)] ? (
+                  <span class="flex h-4 w-6 shrink-0 items-center justify-center">
+                    <CourseBadge code={ownCourseBadges[baseSlug(course.id)]!.code} level={ownCourseBadges[baseSlug(course.id)]!.level} size={18} small />
+                  </span>
+                ) : courseBadges[baseSlug(course.id)] ? (
                   <span class="flex h-4 w-6 shrink-0 items-center justify-center">
                     <Image src={courseBadges[baseSlug(course.id)]} alt="" width={24} height={16} class="max-h-3.5 max-w-full object-contain" />
                   </span>

@@ -15,7 +15,8 @@ import LegalNotice from "@/components/LegalNotice.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
 import { formatSessionDate, isCancelled, isRegistrationClosed } from "@/lib/dates";
 import { certificationLogos } from "@/data/certifications";
-import { courseBadges } from "@/data/courseBadges";
+import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
+import CourseMark from "@/components/CourseMark.astro";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
 import { getTrainersForSessions } from "@/lib/trainers";
@@ -123,6 +124,7 @@ const ownDateText = formatSessionDate(session, course, "long", locale);
 
 const logo = category.data.certificationBody ? certificationLogos[category.data.certificationBody] : undefined;
 const badge = courseBadges[baseSlug(course.id)];
+const ownBadge = ownCourseBadges[baseSlug(course.id)];
 
 const countries = [
   "Germany",
@@ -227,10 +229,8 @@ const scriptCopy = {
       <p class="eyebrow">{t("register.orderSummary")}</p>
       <div class="mt-2 flex items-center gap-3">
         {
-          badge ? (
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center">
-              <Image src={badge} alt="" width={48} height={48} class="h-full w-full object-contain" />
-            </span>
+          badge || ownBadge ? (
+            <CourseMark courseId={baseSlug(course.id)} box="h-8 w-8" px={32} />
           ) : (
             logo && (
               <span class="flex h-8 w-8 shrink-0 items-center justify-center">

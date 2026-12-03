@@ -123,8 +123,9 @@ if (onlineSession) {
       : `${workshop.publicCard.liveOnline}, ${workshop.publicCard.starting} ${start}`
   );
 }
-// Talk to us goes to the contact page, which notes the course (?course=<id>).
-const contactHref = withSlash(`${prefix}/contact?course=${baseSlug(course.id)}`);
+// Talk to us opens the "For your team" enquiry panel on the Kanban hub with
+// this workshop already chosen (?course=<id>).
+const contactHref = withSlash(`${prefix}/training/${baseSlug(category.id)}?course=${baseSlug(course.id)}#for-your-team`);
 const headings = course.data.headings;
 ---
 
