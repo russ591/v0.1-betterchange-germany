@@ -1,0 +1,53 @@
+---
+// The consent tick next to every form on the site (contact form, the
+// in-house workshops request form, course registration and the waitlist). The label is content,
+// and the privacy policy link inside it is written in the label as
+// `[privacy policy](privacy)`, the same `[text](key)` shape the About callout
+// uses, so each language can word its own link text. `privacy` resolves to the
+// one privacy page (/datenschutz/, German only, so both languages link to it).
+// The link opens in a new tab so nobody loses what they have typed; a link
+// inside a <label> does not tick or untick the box when it is clicked.
+//
+// A label without that link fails the build: every consent text mentions the
+// privacy policy, so it must always be reachable from it.
+import { withSlash } from "@/i18n/utils";
+
+interface Props {
+  label: string;
+  /** Only forms that submit the tick need a name (the workshops request form). */
+  name?: string;
+}
+
+const { label, name } = Astro.props;
+
+const LINKS: Record<string, string> = { privacy: withSlash("/datenschutz") };
+
+const parts: { text: string; href?: string }[] = [];
+let cursor = 0;
+for (const match of label.matchAll(/\[([^\]]+)\]\(([a-z]+)\)/g)) {
+  const href = LINKS[match[2]];
+  if (!href) throw new Error(`ConsentCheckbox: unknown link key "${match[2]}" in "${label}"`);
+  if (match.index! > cursor) parts.push({ text: label.slice(cursor, match.index) });
+  parts.push({ text: match[1], href });
+  cursor = match.index! + match[0].length;
+}
+if (cursor < label.length) parts.push({ text: label.slice(cursor) });
+if (!parts.some((part) => part.href)) {
+  throw new Error(`ConsentCheckbox: the consent label must link to the privacy policy, as [text](privacy): "${label}"`);
+}
+---
+
+<label class="flex items-start gap-2 text-[length:var(--text-caption)] text-neutral-600">
+  <input type="checkbox" name={name} required class="mt-1" />
+  <span>
+    {
+      parts.map((part) =>
+        part.href ? (
+          <a href={part.href} target="_blank" rel="noopener" class="font-semibold text-ink underline underline-offset-2">{part.text}</a>
+        ) : (
+          part.text
+        )
+      )
+    }
+  </span>
+</label>

@@ -10,6 +10,7 @@ import Section from "@/components/Section.astro";
 import Badge from "@/components/Badge.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
+import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
 import { formatSessionDate, isCancelled, isRegistrationClosed } from "@/lib/dates";
 import { certificationLogos } from "@/data/certifications";
@@ -379,6 +380,7 @@ const scriptCopy = {
             class="mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 px-4 py-2.5"
           ></textarea>
         </div>
+        <ConsentCheckbox label={t("register.waitlistConsentLabel")} />
         <p id="waitlist-error" class="text-[length:var(--text-small)] text-de-red" hidden></p>
         <button
           type="submit"
@@ -616,10 +618,7 @@ const scriptCopy = {
           class="mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 px-4 py-2.5"
         ></textarea>
       </div>
-      <label class="flex items-start gap-2 text-[length:var(--text-caption)] text-neutral-600">
-        <input type="checkbox" required class="mt-1" />
-        {t("register.consentLabel")}
-      </label>
+      <ConsentCheckbox label={t("register.consentLabel")} />
       <button
         type="submit"
         class="w-full cursor-pointer rounded-[var(--radius-control)] bg-ink px-6 py-3 font-semibold text-surface transition-colors hover:bg-neutral-800 sm:w-auto"
