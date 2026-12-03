@@ -8,7 +8,7 @@ import Section from "@/components/Section.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
-import { getFormatDetails } from "@/data/formatDetails";
+import { getFormatDetails, includedItems } from "@/data/formatDetails";
 import { germanizePrice } from "@/lib/prices";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
@@ -83,7 +83,7 @@ const details = getFormatDetails(locale)["self-paced"];
 
 <Section eyebrow={t("selfPaced.whatsIncluded")} heading={t("course.included")} class="bg-mist-light">
   <div class="grid gap-6 sm:grid-cols-3">
-    {[...details.included, ...course.data.includedExtra].map((item) => (
+    {includedItems(details, course).map((item) => (
       <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card">
         <h3 class="text-[length:var(--text-h4)]">{item}</h3>
       </div>
