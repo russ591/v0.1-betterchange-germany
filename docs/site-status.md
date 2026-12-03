@@ -1,8 +1,8 @@
 # Site status: betterchange-consulting.de
 
-**This is the `content-project` branch: everything marked Live below up to PR #83 is held here and is NOT on production** (except the consent ticks, #87, the legal fixes, #89, the withdrawal follow-ups, #91, the Kanban date withdrawal, #92, and no certificate on the Kanban course pages, #93, live via `main`). Production (`main`) is held at `8d3c3dd` (1 Dec 2026) until the one big merge; see `docs/content-project.md`.
+**This is the `content-project` branch: everything marked Live below up to PR #83 is held here and is NOT on production** (except the consent ticks, #87, the legal fixes, #89, the withdrawal follow-ups, #91, the Lexware lookup fix, #95, the Kanban date withdrawal, #92, and no certificate on the Kanban course pages, #93, live via `main`). Production (`main`) is held at `8d3c3dd` (1 Dec 2026) until the one big merge; see `docs/content-project.md`.
 
-Last updated: 2026-12-03, after PR #83 (Article 1) and, from `main`, PR #86 (docs/com-rebuild.md), PR #87 (consent ticks), PR #89 (legal fixes), PR #91 (withdrawal follow-ups), PR #92 (Kanban dates withdrawn) and PR #93 (no certificate on the Kanban course pages). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #83 (Article 1) and, from `main`, PR #86 (docs/com-rebuild.md), PR #87 (consent ticks), PR #89 (legal fixes), PR #91 (withdrawal follow-ups), PR #95 (Lexware lookup fix), PR #92 (Kanban dates withdrawn) and PR #93 (no certificate on the Kanban course pages). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -15,12 +15,12 @@ Last updated: 2026-12-03, after PR #83 (Article 1) and, from `main`, PR #86 (doc
 - **Network switcher:** .com, Italy and the Netherlands live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** workshops page #73 to #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78, title fixes #79 and #80, Article 1 #83 (2 Dec); consent ticks #87 and legal fixes #89 and withdrawal follow-ups #91 (3 Dec, all live through `main`); Kanban dates withdrawn, #92 (3 Dec, live through `main`); no certificate on the Kanban course pages, #93 (3 Dec, live through `main`).
+- **Latest:** workshops page #73 to #75, Services copy #76, The Exploration #77 (1 Dec); German service pages #78, title fixes #79 and #80, Article 1 #83 (2 Dec); consent ticks #87, legal fixes #89, withdrawal follow-ups #91 and the Lexware lookup fix #95 (3 Dec, all live through `main`); Kanban dates withdrawn, #92 (3 Dec, live through `main`); no certificate on the Kanban course pages, #93 (3 Dec, live through `main`).
 
 ## In progress
 
 - **Open PRs:** none.
-- **To check on Netlify:** one withdrawal test on the preview (the Lexware lookup's API calls were written without access to Lexware's docs, and `LEXWARE_APP_BASE_URL` in `lexware-lookup.js` needs the address Russ sees in his browser); `node scripts/check-live-redirects.mjs <url>` once on production (passed on a preview); one test each of the contact, request (workshops, Exploration) and booking forms, which cannot be tested from here; Rich Results Test on a Kanban, a Flight Levels and the workshops page.
+- **To check on Netlify (no access from here):** a withdrawal test against the real Lexware account (once with the test invoice number plus the booking email, once with the email only) after #95; the lookup's requests are now checked against Lexware's docs, and `LEXWARE_APP_BASE_URL` in `lexware-lookup.js` is the documented app.lexware.de, still to be confirmed against the address Russ sees; `node scripts/check-live-redirects.mjs <url>` once on production (passed on a preview); one test each of the contact, request (workshops, Exploration) and booking forms, which cannot be tested from here; Rich Results Test on a Kanban, a Flight Levels and the workshops page.
 - **Waiting on Russ:** lawyer review of the new AGB; whether and how prices are shown with or without MwSt. (separate decision); saved pages, theme and plugin list for the .com site switcher.
 - **.com rebuild:** `docs/com-rebuild.md` lists what the future .com rebuild must carry over (started 3 Dec); not scheduled.
 - **Not started:** 158 English descriptions ending in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles; a Google Calendar booking link (needs the Datenschutz updated first).
