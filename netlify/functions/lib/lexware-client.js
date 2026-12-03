@@ -85,12 +85,34 @@ export async function lexwareRequest(path, options = {}, retriesLeft = 2) {
     // different fixes.
     const declaredLen = res.headers?.get?.("content-length") ?? "?";
     const encoding = res.headers?.get?.("content-encoding") ?? "none";
-    throw new Error(
+    const error = new Error(
       `Lex ${res.status} ${options.method ?? "GET"} ${shortPath} len=${rawBody.length}/${declaredLen} enc=${encoding} ct=${contentType}: ${summarizeErrorBody(rawBody)}`
     );
+    // The same facts as structured fields, so a caller (the withdrawal
+    // notification's Lexware lookup) can show Lexware's status and message
+    // without parsing the log line above. The message itself is unchanged.
+    error.lexware = {
+      status: res.status,
+      statusText: errorName(rawBody) || res.statusText || "",
+      method: options.method ?? "GET",
+      path: shortPath,
+      detail: summarizeErrorBody(rawBody),
+    };
+    throw error;
   }
 
   return res;
+}
+
+// Lexware's regular error body carries a short "error" name next to the
+// message ("Not Acceptable"); "" when the body is not that shape.
+function errorName(rawBody) {
+  try {
+    const parsed = JSON.parse(rawBody);
+    return typeof parsed.error === "string" ? parsed.error : "";
+  } catch {
+    return "";
+  }
 }
 
 // Netlify's log viewer hard-truncates a single long line with no way to

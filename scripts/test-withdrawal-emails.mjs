@@ -36,7 +36,10 @@ import {
   courseFromInvoice,
   lookupBookingInInvoices,
   lookupBookingSafely,
+  describeLexwareError,
+  PAGE_SIZE,
 } from "../netlify/functions/lib/lexware-lookup.js";
+import { lexwareRequest } from "../netlify/functions/lib/lexware-client.js";
 import { buildWithdrawalOwnerHtml, buildWithdrawalOwnerText, lexwareBlock } from "../netlify/functions/lib/withdrawal-email.js";
 import { buildReplyTemplates, formatBerlinDate, formatMoney, parseTypedBooking } from "../netlify/functions/lib/withdrawal-reply.js";
 
@@ -225,12 +228,51 @@ const entry = (over = {}) => ({
   ...over,
 });
 
+// What Lexware's docs (developers.lexware.io, "Voucherlist Endpoint") allow in a
+// voucherlist query. Returns the problems with `path`; [] means it would be accepted.
+// The rule that broke the first version: "overdue can not be filtered in
+// combination with other status filters", and Lexware then rejects the call.
+const KNOWN_STATUSES = new Set(["draft", "open", "paid", "paidoff", "voided", "transferred", "sepadebit", "overdue", "accepted", "rejected", "unchecked"]);
+const KNOWN_PARAMS = new Set(["voucherType", "voucherStatus", "archived", "contactId", "voucherDateFrom", "voucherDateTo", "createdDateFrom", "createdDateTo", "updatedDateFrom", "updatedDateTo", "voucherNumber", "size", "page", "sort"]);
+function voucherlistProblems(path) {
+  const problems = [];
+  const url = new URL(`https://api.lexware.io/v1${path}`);
+  if (url.pathname !== "/v1/voucherlist") return problems;
+  const names = [...url.searchParams.keys()];
+  for (const name of names) if (!KNOWN_PARAMS.has(name)) problems.push(`unknown parameter ${name}`);
+  if (new Set(names).size !== names.length) problems.push("a filter is present more than once");
+  const type = url.searchParams.get("voucherType");
+  if (!type) problems.push("voucherType is required");
+  const statusParam = url.searchParams.get("voucherStatus");
+  if (!statusParam) problems.push("voucherStatus is required");
+  else {
+    const statuses = statusParam.split(",");
+    if (statuses.includes("any") && statuses.length > 1) problems.push("any can not be combined with other statuses");
+    for (const status of statuses) if (status !== "any" && !KNOWN_STATUSES.has(status)) problems.push(`unknown status ${status}`);
+    if (statuses.includes("overdue") && statuses.length > 1) problems.push("overdue can not be filtered in combination with other status filters");
+  }
+  const size = url.searchParams.get("size");
+  if (size !== null && !(Number.isInteger(Number(size)) && Number(size) >= 1 && Number(size) <= 250)) problems.push(`size ${size} is outside 1 to 250`);
+  const page = url.searchParams.get("page");
+  if (page !== null && !(Number.isInteger(Number(page)) && Number(page) >= 0)) problems.push(`page ${page} is not a 0-based integer`);
+  const sort = url.searchParams.get("sort");
+  if (sort !== null && !/^(voucherDate|voucherNumber|createdDate|updatedDate)(,(ASC|DESC))?$/.test(sort)) problems.push(`sort ${sort} is not allowed`);
+  return problems;
+}
+
 // A stand-in for lexwareRequest: records every path (and any options, which a
-// read-only module never passes) and answers from a table.
+// read-only module never passes), refuses any voucherlist query Lexware's docs
+// would reject, and answers from a table.
 function fakeLexware(answers) {
   const calls = [];
   const request = async (path, options) => {
     calls.push({ path, options });
+    const problems = voucherlistProblems(path);
+    if (problems.length) {
+      throw Object.assign(new Error(`Lex 406 GET /voucherlist: ${problems.join(" | ")}`), {
+        lexware: { status: 406, statusText: "Not Acceptable", method: "GET", path: "/voucherlist", detail: problems.join(" | ") },
+      });
+    }
     const key = Object.keys(answers).find((prefix) => path.startsWith(prefix));
     if (!key) throw new Error(`unexpected request ${path}`);
     const answer = typeof answers[key] === "function" ? answers[key](path) : answers[key];
@@ -239,6 +281,32 @@ function fakeLexware(answers) {
   };
   return { calls, request };
 }
+
+const rejection = (status, statusText, method, path, detail) =>
+  Object.assign(new Error(`Lex ${status} ${method} ${path}: ${detail}`), { lexware: { status, statusText, method, path, detail } });
+
+test("the voucherlist validator rejects the query that broke the first version", () => {
+  const broken = "/voucherlist?voucherType=invoice&voucherStatus=open,overdue,paid,paidoff,voided&contactId=c&sort=voucherDate,DESC&page=0&size=5";
+  assert.ok(voucherlistProblems(broken).some((problem) => problem.includes("overdue")));
+  for (const bad of [
+    "/voucherlist?voucherType=invoice&voucherStatus=overdue,open",
+    "/voucherlist?voucherType=invoice&voucherStatus=any,open",
+    "/voucherlist?voucherType=invoice",
+    "/voucherlist?voucherStatus=any",
+    "/voucherlist?voucherType=invoice&voucherStatus=any&size=500",
+    "/voucherlist?voucherType=invoice&voucherStatus=any&sort=voucherdate,down",
+    "/voucherlist?voucherType=invoice&voucherStatus=any&contactId=a&contactId=b",
+  ]) {
+    assert.ok(voucherlistProblems(bad).length > 0, bad);
+  }
+  for (const good of [
+    "/voucherlist?voucherType=invoice&voucherStatus=any&voucherNumber=BC-1&sort=voucherDate,DESC&page=0&size=50",
+    "/voucherlist?voucherType=invoice&voucherStatus=overdue",
+    "/voucherlist?voucherType=invoice&voucherStatus=open,paid,voided",
+  ]) {
+    assert.deepEqual(voucherlistProblems(good), [], good);
+  }
+});
 
 test("invoice numbers are recognised anywhere in the booking field", () => {
   assert.equal(extractInvoiceNumber("Rechnung bc-2026-09-3521 bitte"), "BC-2026-09-3521");
@@ -265,9 +333,11 @@ test("Lexware: a booking field with an invoice number searches the voucherlist b
     { number: "BC-2026-09-3521", date: "2026-09-30", total: 2606.1, open: 0, paid: 2606.1, status: "paid" }
   );
   assert.equal(result.invoices[0].link, `${LEXWARE_APP_BASE_URL}/permalink/invoices/view/id-1`);
-  assert.deepEqual(result.detail, { course: "Flight Level 2 Design (FL2D)", date: "24-25 November 2026" });
+  assert.deepEqual(result.detail, { course: "Flight Level 2 Design (FL2D)", date: "24-25 November 2026", totalGross: null });
   assert.ok(lexware.calls[0].path.includes("voucherNumber=BC-2026-09-3521"));
   assert.ok(lexware.calls[0].path.includes("voucherType=invoice"));
+  assert.ok(lexware.calls[0].path.includes("voucherStatus=any"));
+  assert.ok(lexware.calls[0].path.includes(`size=${PAGE_SIZE}`));
 });
 
 test("Lexware: without a number it finds the contact by email and lists their invoices, newest first", async () => {
@@ -301,20 +371,80 @@ test("Lexware: without a number it finds the contact by email and lists their in
   assert.ok(block.notes.some((note) => note.includes("3 of 7")));
 });
 
-test("Lexware: drafts are excluded, except in test mode", async () => {
-  for (const [testMode, expectDraft] of [[false, false], [true, true]]) {
-    const lexware = fakeLexware({ "/voucherlist": { content: [entry({ voucherStatus: "draft", voucherNumber: "" })] } });
-    await lookupBookingInInvoices({ booking: "x", email: "a@b.de" }, { request: lexware.request, testMode, findContactByEmail: async () => "c" });
-    const statuses = new URL(`https://x${lexware.calls[0].path}`).searchParams.get("voucherStatus").split(",");
-    assert.equal(statuses.includes("draft"), expectDraft);
-    for (const status of ["open", "paid", "paidoff", "voided"]) assert.ok(statuses.includes(status));
+test("Lexware: every query asks for voucherStatus=any, drafts are dropped in code except in test mode", async () => {
+  const mixed = {
+    content: [
+      entry({ id: "d1", voucherStatus: "draft", voucherNumber: "BC-2026-12-0007", voucherDate: "2026-12-03T00:00:00.000+01:00", openAmount: null }),
+      entry({ id: "d2", voucherStatus: "draft", voucherNumber: "BC-2026-12-0006", voucherDate: "2026-12-02T00:00:00.000+01:00", openAmount: null }),
+      entry({ id: "real", voucherNumber: "BC-2026-09-3521" }),
+    ],
+    totalElements: 3,
+  };
+  for (const testMode of [false, true]) {
+    const lexware = fakeLexware({ "/voucherlist": mixed, "/invoices/": { lineItems: [{ name: "FL2D" }], introduction: "FL2D" } });
+    const result = await lookupBookingInInvoices({ booking: "x", email: "a@b.de" }, { request: lexware.request, testMode, findContactByEmail: async () => "c" });
+    const listCalls = lexware.calls.filter((call) => call.path.startsWith("/voucherlist"));
+    assert.ok(listCalls.length >= 1);
+    for (const call of listCalls) assert.equal(new URL(`https://x${call.path}`).searchParams.get("voucherStatus"), "any");
+    if (!testMode) {
+      assert.deepEqual(result.invoices.map((i) => i.id), ["real"]);
+      assert.equal(result.total, 1, "dropped drafts are not counted");
+    } else {
+      assert.deepEqual(result.invoices.map((i) => i.id), ["d1", "d2", "real"], "newest first");
+      assert.equal(result.invoices[0].number, "BC-2026-12-0007");
+      assert.equal(result.invoices[0].open, null);
+      assert.equal(result.invoices[0].paid, null);
+      assert.ok(lexwareBlock(result).items[0].text.includes("draft"));
+      assert.ok(lexwareBlock(result).items[0].text.includes("open n/a"));
+      assert.ok(lexwareBlock(result).notes.includes("Test mode: draft invoices are included."));
+    }
   }
-  const lexware = fakeLexware({ "/voucherlist": { content: [entry({ voucherStatus: "draft", voucherNumber: "" })] }, "/invoices/id-1": { lineItems: [{ name: "FL2D" }], introduction: "FL2D" } });
-  const result = await lookupBookingInInvoices({ booking: "x", email: "a@b.de" }, { request: lexware.request, testMode: true, findContactByEmail: async () => "c" });
-  assert.equal(result.invoices[0].status, "draft");
-  assert.equal(result.invoices[0].number, null);
-  assert.ok(lexwareBlock(result).items[0].text.startsWith("draft, no number yet"));
-  assert.ok(lexwareBlock(result).notes.includes("Test mode: draft invoices are included."));
+  // a number search for a draft's number: found in test mode only
+  for (const [testMode, found] of [[false, false], [true, true]]) {
+    const lexware = fakeLexware({ "/voucherlist": { content: [mixed.content[0]] }, "/invoices/": { lineItems: [{ name: "FL2D" }], introduction: "FL2D" } });
+    const result = await lookupBookingInInvoices({ booking: "BC-2026-12-0007", email: "a@b.de" }, { request: lexware.request, testMode });
+    assert.equal(result.state, found ? "found" : "none");
+  }
+});
+
+test("Lexware: drafts cannot push real invoices off the first page", async () => {
+  const drafts = Array.from({ length: 8 }, (_, i) => entry({ id: `d${i}`, voucherStatus: "draft", voucherNumber: `BC-2026-12-00${i}`, voucherDate: `2026-12-0${i + 1}T00:00:00.000+01:00`, openAmount: null }));
+  const lexware = fakeLexware({ "/voucherlist": { content: [...drafts, entry({ id: "real", voucherDate: "2026-09-30T00:00:00.000+02:00" })], totalElements: 9 }, "/invoices/": { lineItems: [{ name: "FL2D" }], introduction: "FL2D" } });
+  const result = await lookupBookingInInvoices({ booking: "x", email: "a@b.de" }, { request: lexware.request, testMode: false, findContactByEmail: async () => "c" });
+  assert.deepEqual(result.invoices.map((i) => i.id), ["real"]);
+  assert.ok(new URL(`https://x${lexware.calls[0].path}`).searchParams.get("size") > 5, "the page is larger than the number of lines shown");
+});
+
+test("Lexware: statuses map to open, paid, cancelled and draft", async () => {
+  const statuses = { open: "open", overdue: "open", paid: "paid", paidoff: "paid", voided: "cancelled", draft: "draft", sepadebit: "sepadebit", transferred: "transferred" };
+  for (const [lexwareStatus, expected] of Object.entries(statuses)) {
+    const lexware = fakeLexware({ "/voucherlist": { content: [entry({ voucherStatus: lexwareStatus })] }, "/invoices/": { lineItems: [{ name: "FL2D" }], introduction: "FL2D" } });
+    const result = await lookupBookingInInvoices({ booking: "x", email: "a@b.de" }, { request: lexware.request, testMode: true, findContactByEmail: async () => "c" });
+    assert.equal(result.invoices[0].status, expected, lexwareStatus);
+  }
+});
+
+test("Lexware: the invoice's own gross total is used for the amount paid", async () => {
+  // the list says 2190 (could be net), the invoice says 2606.10 gross, 600 still open
+  const lexware = fakeLexware({
+    "/voucherlist": { content: [entry({ voucherStatus: "open", totalAmount: 2190, openAmount: 600 })] },
+    "/invoices/id-1": { lineItems: [{ name: "FL2D" }], introduction: "FL2D", totalPrice: { totalNetAmount: 2190, totalGrossAmount: 2606.1 } },
+  });
+  const result = await lookupBookingInInvoices({ booking: "x", email: "a@b.de" }, { request: lexware.request, testMode: false, findContactByEmail: async () => "c" });
+  assert.equal(result.invoices[0].total, 2606.1);
+  assert.equal(result.invoices[0].paid, 2006.1);
+});
+
+test("Lexware: an invoice that cannot be read is a note, and the lookup still succeeds", async () => {
+  const lexware = fakeLexware({
+    "/voucherlist": { content: [entry()] },
+    "/invoices/id-1": rejection(404, "Not Found", "GET", "/invoices/id-1", "Resource not found"),
+  });
+  const result = await lookupBookingInInvoices({ booking: "BC-2026-09-3521", email: "a@b.de" }, { request: lexware.request, testMode: false });
+  assert.equal(result.state, "found");
+  assert.equal(result.detail, null);
+  assert.equal(result.detailError, "HTTP 404 Not Found on GET /invoices/id-1: Resource not found");
+  assert.ok(lexwareBlock(result).notes.some((note) => note.includes("could not be read") && note.includes("HTTP 404 Not Found")));
 });
 
 test("Lexware: not found says so in one line", async () => {
@@ -336,14 +466,29 @@ test("Lexware: not found says so in one line", async () => {
 });
 
 test("Lexware: a failing, hanging or unconfigured lookup is one line, never a throw", async () => {
-  const failing = fakeLexware({ "/voucherlist": new Error("Lex 406 GET /voucherlist: voucherStatus: invalid") });
   const originalError = console.error;
   console.error = () => {};
   try {
+    // Lexware rejects the call: the line carries Lexware's HTTP status, error name and message
+    const failing = fakeLexware({ "/voucherlist": rejection(406, "Not Acceptable", "GET", "/voucherlist", "overdue can not be filtered in combination with other status filters") });
     const failed = await lookupBookingSafely({ booking: "BC-2026-09-3521", email: "a@b.de" }, { request: failing.request, testMode: false });
     assert.equal(failed.state, "error");
-    assert.ok(failed.message.startsWith("Lexware lookup failed (Lex 406"));
+    assert.equal(
+      failed.message,
+      "Lexware lookup failed: HTTP 406 Not Acceptable on GET /voucherlist: overdue can not be filtered in combination with other status filters. Please check the invoice in Lexware by hand."
+    );
     assert.equal(lexwareBlock(failed).message, failed.message);
+
+    // the contact search is rejected (401: a bad key)
+    const noKey = await lookupBookingSafely(
+      { booking: "x", email: "a@b.de" },
+      { request: fakeLexware({}).request, testMode: false, findContactByEmail: async () => { throw rejection(401, "Unauthorized", "GET", "/contacts", "Missing or invalid access token"); } }
+    );
+    assert.match(noKey.message, /HTTP 401 Unauthorized on GET \/contacts: Missing or invalid access token/);
+
+    // an error that is not from Lexware still says what it was
+    const odd = await lookupBookingSafely({ booking: "BC-2026-09-3521", email: "a@b.de" }, { request: async () => { throw new TypeError("fetch failed"); }, testMode: false });
+    assert.match(odd.message, /Lexware lookup failed: fetch failed\./);
 
     const hanging = await lookupBookingSafely({ booking: "BC-2026-09-3521", email: "a@b.de" }, { request: () => new Promise(() => {}), testMode: false, timeoutMs: 30 });
     assert.equal(hanging.state, "error");
@@ -363,6 +508,31 @@ test("Lexware: a failing, hanging or unconfigured lookup is one line, never a th
   }
 });
 
+test("lexwareRequest hands a rejection's HTTP status, error name and message to its caller", async () => {
+  const savedKey = process.env.LEXWARE_API_KEY;
+  const savedFetch = globalThis.fetch;
+  process.env.LEXWARE_API_KEY = "test-key";
+  const body = JSON.stringify({ timestamp: "2026-12-03T10:00:00.000+01:00", status: 406, error: "Not Acceptable", path: "/v1/voucherlist", traceId: "abc", message: "Validation failed for request." });
+  globalThis.fetch = async (url, options) => {
+    assert.ok(String(url).startsWith("https://api.lexware.io/v1/voucherlist"));
+    assert.equal(options.method, undefined, "a read sends no method override");
+    return new Response(body, { status: 406, statusText: "Not Acceptable", headers: { "content-type": "application/json" } });
+  };
+  try {
+    const error = await lexwareRequest("/voucherlist?voucherType=invoice&voucherStatus=overdue,open").then(
+      () => assert.fail("must reject"),
+      (e) => e
+    );
+    assert.deepEqual(error.lexware, { status: 406, statusText: "Not Acceptable", method: "GET", path: "/voucherlist", detail: "Validation failed for request." });
+    assert.equal(describeLexwareError(error), "HTTP 406 Not Acceptable on GET /voucherlist: Validation failed for request.");
+    assert.match(error.message, /^Lex 406 GET \/voucherlist /, "the log line is unchanged");
+  } finally {
+    globalThis.fetch = savedFetch;
+    if (savedKey === undefined) delete process.env.LEXWARE_API_KEY;
+    else process.env.LEXWARE_API_KEY = savedKey;
+  }
+});
+
 test("Lexware lookup is read-only: GET requests only, and no write calls in the module", async () => {
   const lexware = fakeLexware({
     "/voucherlist": { content: [entry()] },
@@ -377,10 +547,11 @@ test("Lexware lookup is read-only: GET requests only, and no write calls in the 
 });
 
 test("courseFromInvoice reads what the invoice states clearly, and only that", () => {
-  assert.deepEqual(courseFromInvoice({ lineItems: [{ name: "FL2D" }], introduction: "FL2D\n24.-25. November 2026. Berlin, Germany\nRegistered by: A" }), { course: "FL2D", date: "24.-25. November 2026" });
-  assert.deepEqual(courseFromInvoice({ lineItems: [{ name: "FL2D" }], introduction: "FL2D\n28 December 2026 - 2 January 2027. Berlin" }), { course: "FL2D", date: "28 December 2026 - 2 January 2027" });
-  assert.deepEqual(courseFromInvoice({ lineItems: [{ name: "FL2D Self-Paced" }], introduction: "FL2D Self-Paced\nStart anytime. Online" }), { course: "FL2D Self-Paced", date: null });
-  assert.deepEqual(courseFromInvoice({}), { course: null, date: null });
+  assert.deepEqual(courseFromInvoice({ lineItems: [{ name: "FL2D" }], introduction: "FL2D\n24.-25. November 2026. Berlin, Germany\nRegistered by: A" }), { course: "FL2D", date: "24.-25. November 2026", totalGross: null });
+  assert.deepEqual(courseFromInvoice({ lineItems: [{ name: "FL2D" }], introduction: "FL2D\n28 December 2026 - 2 January 2027. Berlin" }), { course: "FL2D", date: "28 December 2026 - 2 January 2027", totalGross: null });
+  assert.deepEqual(courseFromInvoice({ lineItems: [{ name: "FL2D Self-Paced" }], introduction: "FL2D Self-Paced\nStart anytime. Online" }), { course: "FL2D Self-Paced", date: null, totalGross: null });
+  assert.deepEqual(courseFromInvoice({}), { course: null, date: null, totalGross: null });
+  assert.equal(courseFromInvoice({ lineItems: [{ name: "FL2D" }], totalPrice: { totalGrossAmount: 2606.1 } }).totalGross, 2606.1);
 });
 
 // --- The reply to the customer ------------------------------------------------

@@ -208,7 +208,7 @@ export function lexwareBlock(lookup, data = {}) {
     return { message: `No matching invoice found in Lexware for ${lookup.query}`, scope: null, items: [], notes: [] };
   }
   const items = lookup.invoices.map((invoice) => {
-    const money = (value) => (value === null ? "?" : formatMoney(value, invoice.currency, "en"));
+    const money = (value) => (value === null ? "n/a" : formatMoney(value, invoice.currency, "en"));
     return {
       text: `${invoice.number || "draft, no number yet"} · ${invoiceDate(invoice.date)} · ${money(invoice.total)} · ${invoice.status} · open ${money(invoice.open)}`,
       link: invoice.link,
@@ -218,6 +218,7 @@ export function lexwareBlock(lookup, data = {}) {
   const notes = [];
   if (lookup.via === "email" && lookup.total > lookup.invoices.length) notes.push(`Showing the newest ${lookup.invoices.length} of ${lookup.total} invoices for this contact.`);
   if (lookup.testMode) notes.push("Test mode: draft invoices are included.");
+  if (lookup.detailError) notes.push(`The invoice itself could not be read, so the course and date come from what the customer typed (${lookup.detailError}).`);
   return { message: null, scope, items, notes };
 }
 
