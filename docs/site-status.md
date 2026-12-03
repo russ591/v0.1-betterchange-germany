@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-01, after PR #72 (this page). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #86 (docs/com-rebuild.md). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -18,6 +18,7 @@ Last updated: 2026-12-01, after PR #72 (this page). "Live" means merged to `main
 - **Open PRs:** none.
 - **To check on Netlify (no access from here):** `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban and a Flight Levels page.
 - **Waiting on Russ:** three AGB figures that differ from the approved FAQ wording (PR #54); saved pages, theme and plugin list for the .com site switcher.
+- **.com rebuild:** `docs/com-rebuild.md` lists what the future .com rebuild must carry over (started 3 Dec); not scheduled.
 - **Not started:** 158 English descriptions that still end in "…"; long registration-page titles and 160-character Fellow descriptions; about 76 SEO-filler articles.
 - **To confirm:** CLAUDE.md lists German Fellow profile pages as deferred, but 20 exist.
 
