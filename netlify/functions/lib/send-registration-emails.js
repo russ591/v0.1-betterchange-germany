@@ -29,6 +29,15 @@ import {
   buildWaitlistNotificationText,
   buildWaitlistNotificationSubject,
 } from "./registration-email.js";
+import {
+  buildWithdrawalConfirmationSubject,
+  buildWithdrawalConfirmationHtml,
+  buildWithdrawalConfirmationText,
+  buildWithdrawalOwnerSubject,
+  buildWithdrawalOwnerHtml,
+  buildWithdrawalOwnerText,
+  isSingleEmail,
+} from "./withdrawal-email.js";
 import { buildGoogleCalendarUrl } from "./calendarLink.js";
 
 const FROM_ADDRESS = "Better Change Germany <russ@betterchange-consulting.de>";
@@ -136,4 +145,62 @@ export async function sendWaitlistNotification(data) {
     console.error("submission-created: waitlist notification send error", error);
     return "failed";
   }
+}
+
+// A withdrawal from the /widerruf/ page (§ 356a BGB). Two emails, in this
+// order: first the consumer's confirmation of receipt (bilingual, with the
+// date and time of receipt in Berlin time), then our internal notification,
+// which says whether that confirmation actually went out, so a failure is
+// never silent. `receivedAt` is when Netlify received the submission (its
+// `created_at`), not when this function happens to run. `transporter` can be
+// injected for tests. No invoice, no Lexware call: whether the withdrawal is
+// valid and what follows from it is handled by hand.
+export async function sendWithdrawalEmails(data, { receivedAt = new Date(), transporter = getTransporter() } = {}) {
+  const results = { confirmation: "not attempted", ownerNotification: "not attempted" };
+
+  if (!transporter) {
+    console.error(
+      "submission-created: GMAIL_USER or GMAIL_APP_PASSWORD not set. A withdrawal arrived but NO confirmation of receipt could be sent: handle it by hand (see the Netlify Forms submission)."
+    );
+    results.confirmation = "skipped: email service not configured";
+    results.ownerNotification = "skipped: email service not configured";
+    return results;
+  }
+
+  if (!isSingleEmail(data.email)) {
+    results.confirmation = "skipped: no valid single email address given";
+  } else {
+    try {
+      await transporter.sendMail({
+        from: FROM_ADDRESS,
+        to: String(data.email).trim(),
+        replyTo: OWNER_ADDRESS,
+        subject: buildWithdrawalConfirmationSubject(),
+        html: buildWithdrawalConfirmationHtml(data, { receivedAt }),
+        text: buildWithdrawalConfirmationText(data, { receivedAt }),
+      });
+      results.confirmation = "sent";
+    } catch (error) {
+      console.error("submission-created: withdrawal confirmation send error", error);
+      results.confirmation = "failed";
+    }
+  }
+
+  const ownerOpts = { receivedAt, confirmation: results.confirmation };
+  try {
+    await transporter.sendMail({
+      from: FROM_ADDRESS,
+      to: OWNER_ADDRESS,
+      replyTo: isSingleEmail(data.email) ? String(data.email).trim() : undefined,
+      subject: buildWithdrawalOwnerSubject(data),
+      html: buildWithdrawalOwnerHtml(data, ownerOpts),
+      text: buildWithdrawalOwnerText(data, ownerOpts),
+    });
+    results.ownerNotification = "sent";
+  } catch (error) {
+    console.error("submission-created: withdrawal owner notification send error", error);
+    results.ownerNotification = "failed";
+  }
+
+  return results;
 }

@@ -58,10 +58,14 @@ const year = new Date().getFullYear();
       class="mt-12 flex flex-col gap-4 border-t border-neutral-800 pt-8 text-[length:var(--text-caption)] text-neutral-400 sm:flex-row sm:items-center sm:justify-between"
     >
       <p>&copy; {year} Better Change. {t("footer.rights")}</p>
-      <div class="flex gap-6">
+      <div class="flex flex-wrap gap-x-6 gap-y-2">
         <a href="/impressum/" class="hover:text-surface">Impressum</a>
         <a href="/datenschutz/" class="hover:text-surface">Datenschutz</a>
         <a href="/agb/" class="hover:text-surface">AGB</a>
+        {/* § 356a BGB: the withdrawal button must be on every page, labelled
+            unambiguously. The label is "Vertrag widerrufen" ("Withdraw from
+            contract" on English pages); do not shorten or rename it. */}
+        <a href="/widerruf/" class="hover:text-surface">{t("footer.withdraw")}</a>
       </div>
     </div>
   </div>

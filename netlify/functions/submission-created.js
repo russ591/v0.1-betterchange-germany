@@ -13,7 +13,7 @@
 import { generateInvoicePdf } from "./lib/lexware-client.js";
 import { resolveDiscount, computeDiscountBreakdown, parseDiscountField } from "./lib/discount.js";
 import { incrementUsage } from "./lib/discount-store.js";
-import { sendRegistrationEmails, sendWaitlistNotification } from "./lib/send-registration-emails.js";
+import { sendRegistrationEmails, sendWaitlistNotification, sendWithdrawalEmails } from "./lib/send-registration-emails.js";
 
 export const handler = async (event) => {
   const { payload } = JSON.parse(event.body);
@@ -21,6 +21,17 @@ export const handler = async (event) => {
   if (payload.form_name === "waitlist") {
     const waitlist = await sendWaitlistNotification(payload.data);
     return { statusCode: 200, body: JSON.stringify({ waitlist }) };
+  }
+
+  // The withdrawal page (/widerruf/, § 356a BGB): a confirmation of receipt
+  // to the consumer straight away, and a notification to us. Receipt only,
+  // no invoice or Lexware involvement. The time stamped on the confirmation
+  // is when Netlify received the form (`created_at`), not when this runs.
+  if (payload.form_name === "withdrawal") {
+    const created = payload.created_at ? new Date(payload.created_at) : new Date();
+    const receivedAt = Number.isNaN(created.getTime()) ? new Date() : created;
+    const withdrawal = await sendWithdrawalEmails(payload.data, { receivedAt });
+    return { statusCode: 200, body: JSON.stringify({ withdrawal }) };
   }
 
   // The English and German registration pages submit under different form
