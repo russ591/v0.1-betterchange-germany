@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-03, after PR #86 (consent ticks with privacy links). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-03, after PR #87 (consent ticks with privacy links). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-03, after PR #86 (consent ticks with privacy links). "Live
 - **Network switcher:** .com, Italy and the Netherlands link live; Spain and Sweden "coming soon".
 - **Automation:** nightly rebuild (22:00 UTC, needs `NETLIFY_BUILD_HOOK_URL`); daily .com sync (last state 2026-11-25).
 - **Build guards:** the build fails on search titles over 45 or descriptions over 155 characters, and on any internal link, canonical, hreflang or redirect target without a trailing slash.
-- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #86 (3 Dec).
+- **Latest:** SEO work #66 to #68 (20 Nov); a demonstration FL3D date added and removed, #70/#71 (26 Nov); this status page, #72 (1 Dec); consent ticks with privacy links, #87 (3 Dec).
 
 ## In progress
 
