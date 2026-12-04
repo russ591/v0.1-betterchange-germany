@@ -28,4 +28,7 @@ backgroundAndExpertise: |-
 approach: |-
   Giuseppes Interesse an Führung, Change Management und Komplexität ist ebenso geprägt von über 30 Jahren als Pfadfinder und über 20 Jahren als Pfadfinderleiter wie von seiner Ingenieursausbildung, eine Perspektive, die sich darin zeigt, wie er Struktur mit echter Fürsorge für die Menschen verbindet, die die Arbeit leisten.
 displayOrder: 5
+trainingNotes:
+  leadership: "Giuseppe ist Approved Certified Agile Leadership Educator und einer der wenigen weltweit, die alle Guide-Zertifizierungen der Scrum Alliance besitzen. Seit 2010 hat er mehr als 15.000 Stunden gecoacht, und sein Verständnis von Führung verdankt den 20 Jahren als Pfadfinderleiter ebenso viel wie seiner Ausbildung als Ingenieur."
+  scrum: "Giuseppe ist Certified Scrum Trainer sowie Certified Enterprise und Team Coach. Seit 1999 in der Softwareentwicklung, wechselte er 2010 ins agile Coaching und Training und hat seitdem mehr als 5.000 Trainingsstunden zu Agile, Scrum, Produktmanagement und Führung gegeben."
 ---

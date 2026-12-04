@@ -191,6 +191,12 @@ const coachProfile = defineCollection({
     certifications: z.array(z.string()).optional(),
     coursesDelivered: z.array(z.string()).optional(), // TrainingCourse codes
     displayOrder: z.number().default(10),
+    // Short paragraph on this person's experience in one subject they teach,
+    // keyed by training-category id (kanban, flight-levels, coaching,
+    // leadership, scrum). Display copy only (registration "Your trainer",
+    // category hubs, Kanban course pages, profile pages): never in form
+    // values, emails or structured data. Russ's approved wording, EN and DE.
+    trainingNotes: z.record(z.string(), z.string()).optional(),
     // URL slug from the live site's sitemap (may contain accented
     // characters, e.g. "jesper-ørting"). Falls back to the content id.
     urlSlug: z.string().optional(),

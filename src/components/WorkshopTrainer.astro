@@ -1,7 +1,8 @@
 ---
 // Trainer block on the Kanban workshop pages: photo, name, role and the
-// short bio already in the coach profile (its first paragraph, no new
-// claims), with a link to the full profile. The role reads "Trainer & Coach"
+// kanban note from the coach profile (`trainingNotes.kanban`; the first
+// paragraph of the general bio when there is none), with a link to the full
+// profile. The role reads "Trainer & Coach"
 // here instead of the profile's "Flight Levels® Trainer & Coach".
 import { getEntry } from "astro:content";
 import Section from "@/components/Section.astro";
@@ -13,7 +14,7 @@ const locale = resolveLocale(Astro.currentLocale);
 const prefix = locale === "de" ? "/de" : "";
 const copy = getWorkshopCopy(locale);
 const profile = await getEntry("coach-profiles", locale === "de" ? "de/russell-hill" : "russell-hill");
-const bio = (profile?.data.bio ?? "").split(/\n\s*\n/)[0] ?? "";
+const bio = profile?.data.trainingNotes?.kanban ?? (profile?.data.bio ?? "").split(/\n\s*\n/)[0] ?? "";
 const href = profile ? withSlash(`${prefix}/about/${toPathSegment(profile.data.urlSlug ?? "russell-hill")}`) : "";
 ---
 

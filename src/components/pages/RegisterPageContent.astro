@@ -28,7 +28,8 @@ import { translateNotes } from "@/data/notesCopy";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import { getCollection } from "astro:content";
 import { getWorkshopCopy } from "@/data/workshopCopy";
-import { localeOfId } from "@/lib/i18n";
+import { localeOfId, localizedCoachProfile } from "@/lib/i18n";
+import { trainingNoteFor, firstNameOf } from "@/lib/trainingNotes";
 
 interface Props {
   session: CollectionEntry<"training-schedules">;
@@ -47,6 +48,23 @@ const prefix = locale === "de" ? "/de" : "";
 // both.
 const registrationFormName = locale === "de" ? "registration-de" : "registration";
 const sessionTrainers = await getTrainersForSessions([session]);
+// Display copy under each trainer: their note for this course's category and
+// a link to the full profile (only when they have one). Never part of the form.
+const trainerNotes = await Promise.all(
+  sessionTrainers.map(async (trainer) => {
+    if (trainer.kind !== "profile") return undefined;
+    const note = await trainingNoteFor(trainer.profile, category.id, locale);
+    if (!note) return undefined;
+    const localized = await localizedCoachProfile(trainer.profile, locale);
+    return {
+      note,
+      moreHref: trainer.profile.data.hasFullProfile
+        ? withSlash(`${prefix}/about/${toPathSegment(trainer.profile.data.urlSlug ?? baseSlug(trainer.profile.id))}`)
+        : undefined,
+      firstName: firstNameOf(localized),
+    };
+  })
+);
 
 const unitPrice = parseFloat(session.data.price.replace(/[^0-9.]/g, "")) || 0;
 const hasBulkOffer = /seats? for the price of/i.test(session.data.offer ?? "");
@@ -381,7 +399,22 @@ const scriptCopy = {
               {sessionTrainers.length > 1 ? t("register.trainerPlural") : t("register.trainerSingular")}
             </p>
             <div class="mt-2.5 flex flex-wrap gap-2">
-              {sessionTrainers.map((trainer) => <TrainerChip trainer={trainer} density="plain" />)}
+              {sessionTrainers.map((trainer, i) => {
+                const extra = trainerNotes[i];
+                return extra ? (
+                  <div class="w-full">
+                    <TrainerChip trainer={trainer} density="plain" />
+                    <p class="mt-1.5 text-[length:var(--text-small)] leading-relaxed text-neutral-600">{extra.note}</p>
+                    {extra.moreHref && (
+                      <a href={extra.moreHref} class="mt-1.5 inline-block text-[length:var(--text-small)] font-semibold text-ink">
+                        {t("trainers.moreAbout")} {extra.firstName} <span aria-hidden="true">→</span>
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <TrainerChip trainer={trainer} density="plain" />
+                );
+              })}
             </div>
           </div>
         )

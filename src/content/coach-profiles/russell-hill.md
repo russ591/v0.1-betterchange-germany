@@ -48,4 +48,8 @@ coursesDelivered:
   - FLIN
   - FLSA
 displayOrder: 1
+trainingNotes:
+  kanban: "Russ has taught and coached Kanban for 12 years, in large corporations and small start-ups alike. He co-hosts Kanban Flight Club, a Berlin meetup, and does most of his work in-house, helping teams turn a board on the wall into a system that limits work and keeps it moving."
+  flight-levels: "Russ is a Flight Levels Guide, the top level of the programme, qualified to train and certify others, and a Flight Levels Coach. Before coaching he ran technology teams himself, latterly around 60 people as head of technology at ninemsn in Australia, so the view from the portfolio meeting is as familiar to him as the one from the team board."
+  coaching: "Russ is an ICAgile Authorised Trainer and a Scrum Alliance Certified Enterprise Coach and Certified Team Coach. He worked as a senior agile coach and trainer at McKinsey & Company in Berlin, and today coaches leaders, teams and fellow coaches in-house."
 ---

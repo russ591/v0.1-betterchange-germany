@@ -22,6 +22,7 @@ import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
 import CourseBadge from "@/components/CourseBadge.astro";
 import CourseMark from "@/components/CourseMark.astro";
 import { certificationLogos } from "@/data/certifications";
+import { getEntry } from "astro:content";
 import { baseSlug, localeOfId } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 
@@ -105,6 +106,19 @@ function articleHref(article: CollectionEntry<"insights-articles">) {
   return withSlash(`${articlePrefix}/insights/${toPathSegment(article.data.urlSlug ?? baseSlug(article.id))}`);
 }
 
+// "Training with <first name>": one block per category the trainer has a note
+// for (display copy only), the category name linking to its hub.
+const trainingBlocks = (
+  await Promise.all(
+    Object.entries(profile.data.trainingNotes ?? {}).map(async ([categoryKey, note]) => {
+      const category = await getEntry("training-categories", locale === "de" ? `de/${categoryKey}` : categoryKey);
+      if (!category || !note.trim()) return undefined;
+      return { name: category.data.name, href: withSlash(`${prefix}/training/${baseSlug(category.id)}`), note };
+    })
+  )
+).filter((b) => b !== undefined);
+const trainingFirstName = profile.data.firstName ?? firstNameLabel;
+
 const hasSidebar = upcomingSessions.length > 0 || recentArticles.length > 0;
 ---
 
@@ -166,6 +180,22 @@ const hasSidebar = upcomingSessions.length > 0 || recentArticles.length > 0;
           <h2 class="text-[length:var(--text-h3)]">{t("profile.approach")}</h2>
           <div class="mt-4 max-w-2xl space-y-4 text-[length:var(--text-body)] text-neutral-600">
             {paragraphs(approach).map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      )}
+
+      {trainingBlocks.length > 0 && (
+        <div>
+          <h2 class="text-[length:var(--text-h3)]">{t("profile.trainingWith")} {trainingFirstName}</h2>
+          <div class="mt-4 max-w-2xl space-y-6">
+            {trainingBlocks.map((block) => (
+              <div>
+                <h3 class="text-[length:var(--text-h4)] font-semibold">
+                  <a href={block.href} class="hover:underline">{block.name}</a>
+                </h3>
+                <p class="mt-2 text-[length:var(--text-body)] text-neutral-600">{block.note}</p>
+              </div>
+            ))}
           </div>
         </div>
       )}

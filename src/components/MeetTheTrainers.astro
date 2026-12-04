@@ -9,25 +9,37 @@ import { baseSlug } from "@/lib/i18n";
 import TeamCard from "@/components/TeamCard.astro";
 import type { TrainerEntry } from "@/lib/trainers";
 import { resolveLocale, useTranslations } from "@/i18n/utils";
+import { trainingNoteFor } from "@/lib/trainingNotes";
 
 interface Props {
   trainers: TrainerEntry[];
   class?: string;
   // Role text to show instead of a profile's own, by base profile id.
   roleOverrides?: Record<string, string>;
+  // Category hubs pass their category id so each card shows that trainer's note for it.
+  categoryId?: string;
 }
 
-const { trainers, class: className = "", roleOverrides = {} } = Astro.props;
-const translate = useTranslations(resolveLocale(Astro.currentLocale));
+const { trainers, class: className = "", roleOverrides = {}, categoryId } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const translate = useTranslations(locale);
 const profiles = trainers.filter((entry) => entry.kind === "profile");
 const plainNames = trainers.filter((entry) => entry.kind === "name");
+const notes = new Map<string, string | undefined>(
+  await Promise.all(
+    profiles.map(async (entry) => [
+      entry.kind === "profile" ? entry.profile.id : "",
+      entry.kind === "profile" && categoryId ? await trainingNoteFor(entry.profile, categoryId, locale) : undefined,
+    ] as [string, string | undefined])
+  )
+);
 ---
 
 {
   trainers.length > 0 && (
     <Section eyebrow={translate("trainers.eyebrow")} heading={translate("trainers.heading")} class={className}>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {profiles.map((entry) => entry.kind === "profile" && <TeamCard profile={entry.profile} roleOverride={roleOverrides[baseSlug(entry.profile.id)]} />)}
+        {profiles.map((entry) => entry.kind === "profile" && <TeamCard profile={entry.profile} roleOverride={roleOverrides[baseSlug(entry.profile.id)]} note={notes.get(entry.profile.id)} />)}
       </div>
       {plainNames.length > 0 && (
         <p class="mt-6 text-[length:var(--text-small)] text-neutral-500">

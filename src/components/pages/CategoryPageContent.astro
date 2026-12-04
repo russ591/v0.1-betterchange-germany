@@ -315,7 +315,7 @@ const courseDates = (id: string) =>
   }
 </Section>
 
-<MeetTheTrainers trainers={categoryTrainers} roleOverrides={courses.some((c) => c.data.workshop) ? { "russell-hill": getWorkshopCopy(locale).trainerRole } : {}} />
+<MeetTheTrainers trainers={categoryTrainers} categoryId={baseSlug(category.id)} roleOverrides={courses.some((c) => c.data.workshop) ? { "russell-hill": getWorkshopCopy(locale).trainerRole } : {}} />
 
 {
   !courses.some((c) => c.data.workshop) && (
