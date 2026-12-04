@@ -37,7 +37,6 @@ specialities:
 certifications:
   - FL Guide®
   - FL Coach®
-  - KU Certified Trainer
   - ICAgile Authorised Trainer
   - Scrum Alliance CEC & CTC
 coursesDelivered:

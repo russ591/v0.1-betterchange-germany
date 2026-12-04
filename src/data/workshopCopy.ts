@@ -40,9 +40,9 @@ export interface WorkshopCopy {
     intro: string;
     tick: string;
     chooseDate: string;
-    noDates: string;
     savingsLabel: string;
     onePerBooking: string;
+    orderNote: string;
     summaryName: string;
   };
 }
@@ -80,8 +80,8 @@ const en: WorkshopCopy = {
     intro: "Taking both Kanban courses? Add the other course here and both cost 20 % less, per person, in either format.",
     tick: "Add",
     chooseDate: "Choose a date for the second course",
-    noDates: "There is no bookable date for the other course at the moment.",
     savingsLabel: "Kanban package (20 %)",
+    orderNote: "Kanban for Teams comes first, so only dates in that order are shown.",
     onePerBooking: "One offer per booking: with the Kanban package, the 3-for-2 offer does not apply.",
     summaryName: "Kanban package",
   },
@@ -120,8 +120,8 @@ const de: WorkshopCopy = {
     intro: "Beide Kanban-Kurse? Der zweite Kurs lässt sich hier ergänzen, beide kosten dann pro Person 20 % weniger, in jedem Format.",
     tick: "Ergänzen",
     chooseDate: "Termin für den zweiten Kurs wählen",
-    noDates: "Für den anderen Kurs ist derzeit kein Termin buchbar.",
     savingsLabel: "Kanban-Paket (20 %)",
+    orderNote: "Kanban for Teams kommt zuerst; angezeigt werden deshalb nur Termine in dieser Reihenfolge.",
     onePerBooking: "Pro Buchung gilt ein Angebot: mit dem Kanban-Paket entfällt das Angebot 3 für 2.",
     summaryName: "Kanban-Paket",
   },
