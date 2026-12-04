@@ -142,10 +142,10 @@ const trainingSchedule = defineCollection({
     price: z.string(),
     offer: z.string().optional(),
     notes: z.string().optional(),
-    // Language the session is run in. English is the default and shows no
-    // label; anything else gets a small tag next to the date everywhere the
-    // date appears (LanguageTag.astro).
-    language: z.enum(["en", "de"]).default("en"),
+    // Language the session is taught in. English is the default and shows no
+    // label; anything else adds "Taught in Italian" to the location line
+    // everywhere a date appears (SessionPlace.astro, src/lib/sessionLanguage.ts).
+    language: z.enum(["en", "de", "it", "hr", "es", "sv", "da"]).default("en"),
     // "cancelled": the date will not go ahead. The file stays as a record,
     // every listing hides it (src/lib/dates.ts) and its registration page
     // shows a cancelled notice with no form and no waitlist.

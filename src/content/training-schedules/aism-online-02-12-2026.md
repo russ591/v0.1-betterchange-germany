@@ -7,6 +7,7 @@ trainers:
   - giuseppe-de-simone
 price: €250–€350
 status: available
+language: it
 isExternal: true
 externalUrl: https://www.betterchange-consulting.it/event-details/ai-for-sm-italiano-202605/
 sourceId: '19038'

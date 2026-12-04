@@ -107,7 +107,7 @@ const prefix = locale === "de" ? "/de" : "";
     used to go to /training/full-schedule lands here, expanded (see
     ScheduleList's hash handling). scroll-mt keeps the heading clear of the
     sticky header. */}
-<Section id="schedule" eyebrow={copy.upcomingEyebrow} heading={copy.upcomingHeading} class="scroll-mt-20 bg-mist-light">
+<Section id="schedule" eyebrow={copy.upcomingEyebrow} heading={copy.upcomingHeading} intro={t("schedule.taughtInNote")} class="scroll-mt-20 bg-mist-light">
   <ScheduleList
     rows={upcomingWithCourse}
     id="hub-schedule"

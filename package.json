@@ -14,6 +14,7 @@
     "check:links": "node scripts/check-internal-links.mjs",
     "preview": "astro preview",
     "astro": "astro",
+    "test:sync": "node --test scripts/test-sync-language.mjs",
     "sync:check": "node scripts/sync-check.mjs",
     "sync:mergeable": "node scripts/sync-mergeable.mjs"
   },

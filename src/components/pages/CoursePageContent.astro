@@ -26,9 +26,10 @@ import LevelPill from "@/components/LevelPill.astro";
 import WorkshopIllustration from "@/components/WorkshopIllustration.astro";
 import { getFormatDetails, formatIcons, includedItems, type TrainingFormat } from "@/data/formatDetails";
 import CourseFaq from "@/components/CourseFaq.astro";
-import LanguageTag from "@/components/LanguageTag.astro";
+import SessionPlace from "@/components/SessionPlace.astro";
 import { translateOffer } from "@/data/offerCopy";
 import { translateLevel } from "@/data/levelIcons";
+import { languagesFact } from "@/lib/sessionLanguage";
 import { formatSessionDate, onlineDetail, isUpcomingDatedSession } from "@/lib/dates";
 import { germanizePrice } from "@/lib/prices";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
@@ -82,6 +83,8 @@ const logo = category.data.certificationBody ? certificationLogos[category.data.
 const badge = courseBadges[baseSlug(course.id)];
 const ownBadge = ownCourseBadges[baseSlug(course.id)];
 const formatDetails = getFormatDetails(locale);
+// "Languages" fact: the course's own list (English first) plus any other language its upcoming dates are taught in.
+const factLanguages = languagesFact(course.data.languages, upcoming.map((s) => s.data.language), locale);
 
 // Courses that offer self-paced alongside at least one trainer-led format
 // get the two-card "Trainer-Led vs Self-Paced" layout instead of one card
@@ -266,10 +269,10 @@ const headings = course.data.headings;
           )
         }
         {
-          course.data.languages.length > 0 && (
+          factLanguages.length > 0 && (
             <div>
               <dt class="text-neutral-500">{t("languages")}</dt>
-              <dd class="font-semibold">{course.data.languages.join(", ")}</dd>
+              <dd class="font-semibold">{factLanguages.join(", ")}</dd>
             </div>
           )
         }
@@ -374,7 +377,6 @@ const headings = course.data.headings;
                     <span class="flex flex-wrap items-center gap-2 font-bold">
                       {isSelfPaced ? t("badge.selfPaced") : formatSessionDate(session, course, "long", locale, false)}
                       {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(session, locale)}</span>}
-                      {!isSelfPaced && <LanguageTag session={session} />}
                       {isNextAvailable && (
                         <span class="rounded-[var(--radius-pill)] bg-lime px-2 py-0.5 text-[length:var(--text-caption)] font-semibold text-ink">
                           {t("schedule.nextAvailableDate")}
@@ -389,7 +391,7 @@ const headings = course.data.headings;
                       <Badge format={session.data.format} />
                     )}
                   </div>
-                  <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{session.data.location}</p>
+                  <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500"><SessionPlace session={session} /></p>
                   {trainers.length > 0 && (
                     <div class="mt-2 flex flex-wrap gap-1.5">
                       {trainers.map((trainer) => (
@@ -544,10 +546,9 @@ const headings = course.data.headings;
                 <Badge format={nextTrainerLed.session.data.format} />
                 <span class="text-[length:var(--text-caption)] text-neutral-500">
                   {formatSessionDate(nextTrainerLed.session, course, "long", locale)}
-                  <LanguageTag session={nextTrainerLed.session} class="ml-1.5" />
                 </span>
               </div>
-              <p class="text-[length:var(--text-caption)] text-neutral-500">{nextTrainerLed.session.data.location}</p>
+              <p class="text-[length:var(--text-caption)] text-neutral-500"><SessionPlace session={nextTrainerLed.session} /></p>
               {nextTrainerLed.trainers.length > 0 && (
                 <div class="flex flex-wrap gap-1.5">
                   {nextTrainerLed.trainers.map((trainer) => (

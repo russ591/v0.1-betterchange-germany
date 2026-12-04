@@ -7,6 +7,7 @@ trainers:
   - giuseppe-de-simone
 price: €1,100–€1,400
 status: available
+language: it
 isExternal: true
 externalUrl: https://www.betterchange-consulting.it/event-details/certified-scrum-product-owner-cspo-in-italiano-202705/
 sourceId: '19839'
