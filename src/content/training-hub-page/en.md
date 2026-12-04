@@ -2,6 +2,8 @@
 metaDescription: "Hands-on, certification-ready training in Flight Levels, Kanban, Scrum, coaching, leadership and scaling. In Berlin, live online or at your own pace."
 heroEyebrow: Better Change Training Academy
 heroHeading: Training that actually sticks
+heroPhoto: big-room-busy
+heroPhotoPosition: "50% 45%"
 heroBody: Hands-on, certification-ready training in Flight Levels, Kanban, Scrum, coaching, leadership and scaling. In-person in Berlin, live online, or at your own pace.
 disciplinesEyebrow: Disciplines
 disciplinesHeading: Six disciplines, one practitioner network
@@ -28,10 +30,11 @@ testimonials:
     location: Berlin
     course: FL2D
     format: In-person
-  - quote: KMP1 completely changed how I think about visualising work. Done in the best possible way. Tools I used immediately.
+  - quote: "[The Kanban training] completely changed how I think about visualising work. Done in the best possible way. Tools I used immediately."
+    showOnCourse: kft
     role: Agile Coach
     location: Amsterdam
-    course: KMP1
+    course: Kanban training
     format: In-person
   - quote: The ICP-ACC gave me a real coaching framework, not just theory. Exceptional facilitation throughout.
     role: Scrum Master

@@ -37,12 +37,11 @@ specialities:
 certifications:
   - FL Guide®
   - FL Coach®
-  - KU Certified Trainer
   - ICAgile Authorised Trainer
   - Scrum Alliance CEC & CTC
 coursesDelivered:
-  - KMP1
-  - KMP2
+  - KFT
+  - A-KFT
   - FL2D
   - FL3D
   - ICP-ACC

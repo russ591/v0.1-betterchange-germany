@@ -1,6 +1,6 @@
 ---
 name: ICAgile Agile Coaching Professional (ICP-ACC)
-code: ICPACC
+code: ICP-ACC
 urlSlug: "icagile-agile-coaching-professional-(icp-acc)"
 category: coaching
 level: Advanced
@@ -33,4 +33,6 @@ summary: Learn the difference between coaching, mentoring, teaching and facilita
 sortOrder: 1
 metaTitle: "ICP-ACC Agile Coaching in Berlin and Online"
 metaDescription: "Agile Coaching Professional (ICP-ACC), ICAgile certified. Three days in Berlin or six half days online. Learn when to coach, mentor, teach or facilitate."
+photo: small-groups
+photoPosition: "50% 35%"
 ---

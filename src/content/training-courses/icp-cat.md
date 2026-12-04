@@ -33,4 +33,6 @@ summary: Learn to navigate the complexity of organisation-wide agile change, whe
 sortOrder: 3
 metaTitle: "ICP-CAT Coaching Agile Transformations"
 metaDescription: "Coaching Agile Transformations (ICP-CAT), certified by ICAgile. In person or live online. Steer organisation-wide agile change systemically."
+photo: two-at-the-whiteboard
+photoPosition: "50% 35%"
 ---

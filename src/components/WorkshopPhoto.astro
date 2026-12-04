@@ -1,0 +1,38 @@
+---
+// A workshop photo in the house style, in the two places a page shows one as
+// content: the strip under a course page's title block, and the hero photo
+// beside a category hub's intro. Served through Astro's image pipeline
+// (responsive WebP sizes), so the 2000 px originals never reach a phone.
+// `position` is a per-page CSS object-position (the focal point), so heads
+// are never cut off in the crop. The faded "How it runs" background has its
+// own markup (CourseHowItRuns in CoursePageContent) because it is decorative.
+import { Image } from "astro:assets";
+import { getWorkshopPhoto } from "@/data/workshopPhotos";
+import { resolveLocale } from "@/i18n/utils";
+
+interface Props {
+  id: string;
+  position?: string;
+  variant: "strip" | "hero" | "side";
+  class?: string;
+}
+const { id, position = "50% 40%", variant, class: className } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const photo = getWorkshopPhoto(id, locale);
+const heights = variant === "strip" ? "h-[220px] sm:h-[360px]" : variant === "side" ? "h-[260px] md:h-[340px]" : "h-[260px] md:h-[430px]";
+const sizes = variant === "strip" ? "(min-width: 1152px) 1104px, 100vw" : variant === "side" ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 46vw, 100vw";
+---
+
+<figure class:list={["overflow-hidden rounded-[var(--radius-card)] bg-neutral-200", className]}>
+  <Image
+    src={photo.image}
+    alt={photo.alt}
+    widths={[480, 800, 1200, 1600]}
+    sizes={sizes}
+    format="webp"
+    quality={72}
+    loading="eager"
+    class={`${heights} w-full object-cover`}
+    style={`object-position: ${position}`}
+  />
+</figure>

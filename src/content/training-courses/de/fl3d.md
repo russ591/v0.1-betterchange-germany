@@ -47,4 +47,6 @@ summary: 'Flight-Level-3-Systeme gestalten, die langfristige strategische Absich
 sortOrder: 3
 metaTitle: "FL3D Flight Level 3 Design, Berlin und online"
 metaDescription: "Flight Level 3 Design (FL3D), Zertifikat der Flight Levels Academy. Zwei Tage in Berlin, online oder im eigenen Tempo. Strategie und Umsetzung verbinden."
+photo: group-at-flipchart-1
+photoPosition: "50% 35%"
 ---

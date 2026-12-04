@@ -1,0 +1,297 @@
+---
+// The green "For your team" card on the Kanban hub, with its enquiry panel.
+// The button expands a short set of questions in the page (how many teams,
+// how big, how they work today, what is in the way) instead of leaving for a
+// blank contact form; a live box shows the message that will arrive. Russ
+// chose this layout from three mock-ups on 3 Dec 2026.
+//
+// It posts to the existing contact form (`contact` / `contact-de`, one name
+// per locale as Netlify requires) so the thank-you page, the dashboard email
+// notification and the privacy tick all keep working. Each chip is a real
+// radio or checkbox, so the form works with a keyboard and a screen reader,
+// and its answers are also composed into the form's `message` field for the
+// notification email. `?course=<id>` on the hub URL (the course pages'
+// "Talk to us" buttons) opens the panel with that workshop chosen.
+import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
+import { resolveLocale } from "@/i18n/utils";
+import { withSlash } from "@/i18n/utils";
+import { getTeamEnquiryCopy } from "@/data/teamEnquiryCopy";
+
+interface Props {
+  heading: string;
+  body: string;
+  buttonLabel: string;
+  workshops: { id: string; name: string }[];
+  // "card" (default): the green card with its own button, on the hub.
+  // "panel": only the collapsed form, opened in place by any
+  // [data-team-trigger] element on the page (the course pages' "Talk to us"
+  // buttons), with `preselect` (a workshop id) chosen.
+  variant?: "card" | "panel";
+  preselect?: string;
+}
+const { heading, body, buttonLabel, workshops, variant = "card", preselect } = Astro.props;
+const isPanel = variant === "panel";
+const locale = resolveLocale(Astro.currentLocale);
+const copy = getTeamEnquiryCopy(locale);
+const prefix = locale === "de" ? "/de" : "";
+const formName = locale === "de" ? "contact-de" : "contact";
+const chip =
+  "inline-flex cursor-pointer items-center rounded-[var(--radius-pill)] border border-neutral-300 bg-surface px-4 py-2 text-[length:var(--text-small)] font-semibold transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-lime has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
+const suggestionChip =
+  "cursor-pointer rounded-[var(--radius-pill)] border border-dashed border-neutral-300 bg-surface px-3.5 py-1.5 text-[length:var(--text-small)] transition-colors hover:border-ink";
+const field =
+  "mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 bg-surface px-4 py-2.5";
+---
+
+<div id="for-your-team" class:list={["team-enquiry scroll-mt-24 overflow-hidden rounded-[var(--radius-card)] border border-lime text-ink shadow-card", isPanel ? "bg-surface" : "bg-lime"]} data-workshops={JSON.stringify(workshops.map((w) => w.id))} data-preselect={preselect} data-variant={variant}>
+  {!isPanel && (<div class="grid md:grid-cols-[1.1fr_1fr]">
+    <div class="flex flex-col items-start gap-4 p-6 sm:p-8">
+      <h2 class="text-[length:var(--text-h3)] leading-[var(--text-h3--line-height)]">{heading}</h2>
+      <p class="text-[length:var(--text-body)]">{body}</p>
+      <button
+        type="button"
+        class="team-toggle inline-flex cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
+        aria-expanded="false"
+        aria-controls="team-panel"
+        data-open-label={buttonLabel}
+        data-close-label={copy.close}
+      >
+        <span class="team-toggle-label">{buttonLabel}</span> <span aria-hidden="true" class="team-arrow transition-transform">↓</span>
+      </button>
+      <p class="text-[length:var(--text-caption)]">{copy.reassure}</p>
+      <noscript>
+        <a href={withSlash(`${prefix}/contact`)} class="font-semibold underline">{buttonLabel}</a>
+      </noscript>
+    </div>
+    <div class="flex items-center justify-center bg-white/35 p-6" aria-hidden="true">
+      <svg viewBox="0 0 300 200" class="h-auto w-full max-w-[22rem]">
+        <path d="M146 78 L146 104 M146 104 L70 104 L70 118 M146 104 L230 104 L230 118" fill="none" stroke="#0a0a0a" stroke-width="1.6" stroke-dasharray="4 4"></path>
+        {
+          [[100, 14], [22, 118], [184, 118]].map(([x, y]) => (
+            <g transform={`translate(${x},${y})`}>
+              <rect width="92" height="62" rx="9" fill="#ffffff" stroke="#0a0a0a" stroke-width="1.6"></rect>
+              <line x1="31" y1="8" x2="31" y2="54" stroke="#e4e4e0"></line>
+              <line x1="61" y1="8" x2="61" y2="54" stroke="#e4e4e0"></line>
+              <rect x="7" y="10" width="18" height="10" rx="2.5" fill="#9aff5b" stroke="#0a0a0a"></rect>
+              <rect x="7" y="25" width="18" height="10" rx="2.5" fill="#9aff5b" stroke="#0a0a0a"></rect>
+              <rect x="37" y="10" width="18" height="10" rx="2.5" fill="#9aff5b" stroke="#0a0a0a"></rect>
+              <rect x="67" y="10" width="18" height="10" rx="2.5" fill="#5fb82a" stroke="#0a0a0a"></rect>
+            </g>
+          ))
+        }
+      </svg>
+    </div>
+  </div>)}
+
+  <div class="team-slide grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 motion-reduce:transition-none" id="team-panel">
+    <div class="min-h-0 overflow-hidden">
+      <div class:list={[!isPanel && "border-t border-ink/20", "bg-surface"]}>
+        {isPanel && (
+          <div class="flex items-start justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
+            <h2 class="text-[length:var(--text-h4)]">{heading}</h2>
+            <button type="button" class="team-close cursor-pointer text-[length:var(--text-small)] font-semibold underline">{copy.close}</button>
+          </div>
+        )}
+        <form
+          name={formName}
+          method="POST"
+          data-netlify="true"
+          data-netlify-honeypot="bot-field"
+          action={withSlash(`${prefix}/thank-you`)}
+          class="team-form space-y-6 p-6 sm:p-8"
+        >
+          <input type="hidden" name="form-name" value={formName} />
+          <input type="hidden" name="message" class="team-message" value="" />
+          <p class="hidden"><label>Do not fill this in <input name="bot-field" /></label></p>
+
+          <fieldset>
+            <legend class="font-semibold">{copy.qTeams}</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {copy.teams.map((o) => <label class={chip}><input type="radio" name="teams" value={o} class="sr-only" />{o}</label>)}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="font-semibold">{copy.qSize}</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {copy.sizes.map((o, i) => <label class={chip}><input type="radio" name="team-size" value={o} data-large={i === copy.sizes.length - 1 ? "1" : undefined} class="sr-only" />{o}</label>)}
+            </div>
+            <p class="team-size-hint mt-2 text-[length:var(--text-small)] text-neutral-600" hidden>{copy.sizeHint}</p>
+          </fieldset>
+
+          <fieldset>
+            <legend class="font-semibold">{copy.qToday} <span class="font-normal text-neutral-500">{copy.pickAny}</span></legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {copy.today.map((o) => <label class={chip}><input type="checkbox" name="working-today" value={o} class="sr-only" />{o}</label>)}
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="team-challenge" class="font-semibold">{copy.qChallenge} <span class="font-normal text-neutral-500">{copy.fewWords}</span></label>
+            <textarea id="team-challenge" name="challenge" rows="3" placeholder={copy.placeholder} class={field}></textarea>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {copy.suggestions.map((o) => <button type="button" class={`team-suggestion ${suggestionChip}`}>{o}</button>)}
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="font-semibold">{copy.qCourse}</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {workshops.map((w) => <label class={chip}><input type="radio" name="workshop" value={w.name} data-course-id={w.id} class="sr-only" />{w.name}</label>)}
+              <label class={chip}><input type="radio" name="workshop" value={copy.notSure} class="sr-only" />{copy.notSure}</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="font-semibold">{copy.qWhere}</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {copy.where.map((o) => <label class={chip}><input type="radio" name="where" value={o} class="sr-only" />{o}</label>)}
+            </div>
+          </fieldset>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="team-name" class="block text-[length:var(--text-small)] font-medium">{copy.name}</label>
+              <input id="team-name" name="name" type="text" required autocomplete="name" class={field} />
+            </div>
+            <div>
+              <label for="team-email" class="block text-[length:var(--text-small)] font-medium">{copy.email}</label>
+              <input id="team-email" name="email" type="email" required autocomplete="email" class={field} />
+            </div>
+          </div>
+
+          <div class="rounded-[var(--radius-control)] border border-dashed border-neutral-300 bg-mist-light px-4 py-3 text-[length:var(--text-small)]" aria-live="polite">
+            <p class="font-semibold">{copy.previewHeading}</p>
+            <pre class="team-preview mt-2 whitespace-pre-wrap font-sans text-neutral-600"></pre>
+          </div>
+
+          <ConsentCheckbox label={copy.consent} />
+          <button type="submit" class="w-full cursor-pointer rounded-[var(--radius-control)] bg-ink px-6 py-3 font-semibold text-surface transition-colors hover:bg-neutral-800 sm:w-auto">
+            {copy.send}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .team-enquiry[data-open="true"] .team-slide {
+    grid-template-rows: 1fr;
+  }
+  .team-enquiry[data-open="true"] .team-arrow {
+    transform: rotate(180deg);
+  }
+</style>
+
+<script define:vars={{ labels: copy.msg, notSaid: copy.notSaid, intro: copy.msg.intro }}>
+  (function () {
+    var root = document.getElementById("for-your-team");
+    if (!root) return;
+    var toggle = root.querySelector(".team-toggle");
+    var label = root.querySelector(".team-toggle-label");
+    var panel = root.querySelector(".team-slide");
+    var form = root.querySelector(".team-form");
+    var preview = root.querySelector(".team-preview");
+    var messageField = root.querySelector(".team-message");
+
+    function setOpen(open, scroll) {
+      root.setAttribute("data-open", open ? "true" : "false");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        label.textContent = open ? toggle.getAttribute("data-close-label") : toggle.getAttribute("data-open-label");
+      }
+      if (open) panel.removeAttribute("inert");
+      else panel.setAttribute("inert", "");
+      if (open && scroll) {
+        setTimeout(function () {
+          try { panel.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }, 320);
+      }
+    }
+    setOpen(false);
+    if (toggle) toggle.addEventListener("click", function () {
+      setOpen(root.getAttribute("data-open") !== "true", true);
+    });
+    var closeBtn = root.querySelector(".team-close");
+    if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false, false); });
+
+    function checked(name) {
+      return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }).join(", ");
+    }
+    function compose() {
+      var ch = form.querySelector("#team-challenge").value.trim();
+      var lines = [
+        labels.teams + ": " + (checked("teams") || notSaid),
+        labels.size + ": " + (checked("team-size") || notSaid),
+        labels.today + ": " + (checked("working-today") || notSaid),
+        labels.challenge + ": " + (ch || notSaid),
+        labels.workshop + ": " + (checked("workshop") || notSaid),
+        labels.where + ": " + (checked("where") || notSaid),
+      ];
+      return lines.join("\n");
+    }
+    function update() {
+      var large = form.querySelector('input[name="team-size"][data-large]');
+      form.querySelector(".team-size-hint").hidden = !(large && large.checked);
+      var text = compose();
+      preview.textContent = text;
+      messageField.value = intro + "\n\n" + text;
+    }
+
+    // A chosen radio can be un-chosen by clicking it again (every question is optional).
+    form.addEventListener("mousedown", function (e) {
+      var input = e.target.closest && e.target.closest("label") && e.target.closest("label").querySelector('input[type="radio"]');
+      if (input) input.dataset.was = input.checked ? "1" : "";
+    });
+    form.addEventListener("click", function (e) {
+      var input = e.target;
+      if (input.matches && input.matches('input[type="radio"]') && input.dataset.was === "1") {
+        input.checked = false;
+        input.dataset.was = "";
+        update();
+      }
+    });
+    form.addEventListener("change", update);
+    form.addEventListener("input", update);
+    form.querySelectorAll(".team-suggestion").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = form.querySelector("#team-challenge");
+        var cur = t.value.trim().replace(/[.;]\s*$/, "");
+        t.value = (cur ? cur + "; " : "") + b.textContent.trim().toLowerCase();
+        update();
+      });
+    });
+    form.addEventListener("submit", update);
+
+    // Any [data-team-trigger] (a course page's "Talk to us" button) opens the
+    // form in place with that course chosen; its href stays as the no-JS
+    // fallback (the hub, with ?course=<id>).
+    function choose(id) {
+      var pick = id && form.querySelector('input[data-course-id="' + String(id).replace(/[^a-z0-9-]/gi, "") + '"]');
+      if (pick) { pick.checked = true; update(); }
+    }
+    // Delegated, so a trigger further down the page (after this script runs)
+    // works too.
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-team-trigger]");
+      if (!t) return;
+      e.preventDefault();
+      choose(t.getAttribute("data-team-trigger") || root.getAttribute("data-preselect"));
+      setOpen(true, false);
+      setTimeout(function () { root.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+    });
+
+    // "Talk to us" on a course page links here with ?course=<id>, or #for-your-team.
+    try {
+      var id = new URLSearchParams(location.search).get("course");
+      var pick = id && form.querySelector('input[data-course-id="' + id.replace(/[^a-z0-9-]/gi, "") + '"]');
+      if (pick) pick.checked = true;
+      if (pick || location.hash === "#for-your-team") {
+        setOpen(true, false);
+        setTimeout(function () { root.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+      }
+    } catch (e) {}
+    update();
+  })();
+</script>

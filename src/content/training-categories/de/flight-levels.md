@@ -10,4 +10,6 @@ metaDescription: "Flight-Levels-Training: FLIN, FL2D, FL3D und FLSA. In Berlin, 
 heading: "Flight-Levels-Training in Berlin und online"
 berlinHeading: "Flight-Levels-Training in Berlin"
 berlinBody: "FL2D, FL3D und FLSA finden in Berlin an zwei ganzen Tagen statt, in der Regel von 9:00 bis 17:00 Uhr, auf Deutsch oder Englisch, mit Russell Hill als Trainer. Die FLIN-Einführung im eigenen Tempo ist jeweils inklusive, und wer drei Plätze für denselben Kurs bucht, zahlt nur zwei."
+heroPhoto: room-groups-at-tables
+heroPhotoPosition: "50% 40%"
 ---

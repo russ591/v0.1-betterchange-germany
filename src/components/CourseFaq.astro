@@ -45,6 +45,21 @@ const general = hasInternalDates ? faq.general.filter(applies) : [];
 const family = faq.families.find((f) => f.courses.includes(courseId));
 const familyQuestions = family ? family.questions.filter(applies) : [];
 const items = [...general, ...familyQuestions];
+// Two subheaded groups when the family asks for them (the Kanban workshops).
+const groups = family?.groups
+  ? {
+      workshop: family.groups.workshopIds
+        .map((id) => items.find((q) => q.id === id))
+        .filter((q): q is Question => q !== undefined),
+      booking: items.filter((q) => !family.groups!.workshopIds.includes(q.id)),
+    }
+  : null;
+const sections = groups
+  ? [
+      { heading: family!.groups!.workshopHeading, questions: groups.workshop },
+      { heading: family!.groups!.bookingHeading, questions: groups.booking },
+    ].filter((g) => g.questions.length > 0)
+  : [{ heading: undefined, questions: items }];
 const show = items.length > 0 || hasExternalDates;
 
 const structuredData = items.length
@@ -63,21 +78,24 @@ const structuredData = items.length
 {
   show && (
     <Section heading={faq.heading} id="faq" class="border-t border-neutral-200">
-      {items.length > 0 && (
-        <div class="max-w-3xl divide-y divide-neutral-200 border-y border-neutral-200">
-          {items.map((q) => (
-            <details class="group py-4">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[length:var(--text-body)] font-semibold text-ink [&::-webkit-details-marker]:hidden">
-                <span>{q.question}</span>
-                <span aria-hidden="true" class="shrink-0 text-xl leading-none text-neutral-400 transition-transform group-open:rotate-45">
-                  +
-                </span>
-              </summary>
-              <p class="mt-3 max-w-2xl text-[length:var(--text-small)] leading-relaxed text-neutral-600">{q.answer}</p>
-            </details>
-          ))}
+      {sections.map((group) => (
+        <div class="mt-8 max-w-3xl first:mt-0">
+          {group.heading && <h3 class="mb-3 text-[length:var(--text-h4)]">{group.heading}</h3>}
+          <div class="divide-y divide-neutral-200 border-y border-neutral-200">
+            {group.questions.map((q) => (
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[length:var(--text-body)] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  <span>{q.question}</span>
+                  <span aria-hidden="true" class="shrink-0 text-xl leading-none text-neutral-400 transition-transform group-open:rotate-45">
+                    +
+                  </span>
+                </summary>
+                <p class="mt-3 max-w-2xl text-[length:var(--text-small)] leading-relaxed text-neutral-600">{q.answer}</p>
+              </details>
+            ))}
+          </div>
         </div>
-      )}
+      ))}
       {hasExternalDates && <p class="mt-6 max-w-3xl text-[length:var(--text-small)] leading-relaxed text-neutral-500">{faq.partnerNote}</p>}
       {structuredData && <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />}
     </Section>

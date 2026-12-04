@@ -5,6 +5,7 @@
 // trainerName-only fallback. Renders nothing when there's no one to show
 // (e.g. a course with no scheduled sessions yet).
 import Section from "@/components/Section.astro";
+import { baseSlug } from "@/lib/i18n";
 import TeamCard from "@/components/TeamCard.astro";
 import type { TrainerEntry } from "@/lib/trainers";
 import { resolveLocale, useTranslations } from "@/i18n/utils";
@@ -12,9 +13,11 @@ import { resolveLocale, useTranslations } from "@/i18n/utils";
 interface Props {
   trainers: TrainerEntry[];
   class?: string;
+  // Role text to show instead of a profile's own, by base profile id.
+  roleOverrides?: Record<string, string>;
 }
 
-const { trainers, class: className = "" } = Astro.props;
+const { trainers, class: className = "", roleOverrides = {} } = Astro.props;
 const translate = useTranslations(resolveLocale(Astro.currentLocale));
 const profiles = trainers.filter((entry) => entry.kind === "profile");
 const plainNames = trainers.filter((entry) => entry.kind === "name");
@@ -24,7 +27,7 @@ const plainNames = trainers.filter((entry) => entry.kind === "name");
   trainers.length > 0 && (
     <Section eyebrow={translate("trainers.eyebrow")} heading={translate("trainers.heading")} class={className}>
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {profiles.map((entry) => entry.kind === "profile" && <TeamCard profile={entry.profile} />)}
+        {profiles.map((entry) => entry.kind === "profile" && <TeamCard profile={entry.profile} roleOverride={roleOverrides[baseSlug(entry.profile.id)]} />)}
       </div>
       {plainNames.length > 0 && (
         <p class="mt-6 text-[length:var(--text-small)] text-neutral-500">

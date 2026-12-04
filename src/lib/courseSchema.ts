@@ -90,6 +90,7 @@ export function buildCourseSchema({ course, sessions, site, locale }: Options) {
           course.data.durationDays > 1 && {
             endDate: new Date(start.getTime() + (course.data.durationDays - 1) * 86_400_000).toISOString().slice(0, 10),
           }),
+        ...(!inPerson && session.data.endDate && { endDate: session.data.endDate.toISOString().slice(0, 10) }),
         ...(inPerson && { location: placeFor(session.data.location) }),
         offers: {
           "@type": "Offer",

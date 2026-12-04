@@ -19,13 +19,15 @@
 // rather than sending a visitor off-site to LinkedIn from a browsing list.
 // Price is deliberately left out of every one of these listings; it shows
 // up once a visitor clicks through to the course or registration page.
+import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Badge from "@/components/Badge.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
 import { certificationLogos } from "@/data/certifications";
-import { courseBadges } from "@/data/courseBadges";
+import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
+import CourseBadge from "@/components/CourseBadge.astro";
 import { formatSessionDate } from "@/lib/dates";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
@@ -114,6 +116,8 @@ const allTrainers = showTrainerFilter
 const hasAnyFilter = showTopicFilter || showCountryFilter || showTrainerFilter;
 
 function badgeFor(row: Row) {
+  const own = ownCourseBadges[baseSlug(row.course.id)];
+  if (own) return { kind: "own" as const, own };
   const badge = courseBadges[baseSlug(row.course.id)];
   if (badge) return { kind: "badge" as const, badge };
   const logo = row.category.data.certificationBody ? certificationLogos[row.category.data.certificationBody] : undefined;
@@ -216,6 +220,11 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
               data-trainers={row.trainers.map(trainerKey).join(" ")}
             >
               <div class="flex items-start gap-2.5">
+                {b?.kind === "own" && (
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center">
+                    <CourseBadge code={b.own.code} level={b.own.level} size={28} small />
+                  </span>
+                )}
                 {b?.kind === "badge" && (
                   <span class="flex h-7 w-7 shrink-0 items-center justify-center">
                     <Image src={b.badge} alt="" width={40} height={40} class="h-full w-full object-contain" />
@@ -228,7 +237,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                 )}
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
-                    <a href={row.coursePath} class="font-semibold hover:underline">{row.course.data.name}</a>
+                    <a href={row.coursePath} class="font-semibold hover:underline"><CourseName name={row.course.data.name} /></a>
                   </div>
                   {row.trainers.length > 0 && (
                     <div class="mt-1 flex flex-wrap gap-1.5">
@@ -322,6 +331,11 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                 >
                   <td class="px-4 py-4 sm:px-5">
                     <div class="flex items-start gap-2.5">
+                      {b?.kind === "own" && (
+                        <span class="flex h-7 w-7 shrink-0 items-center justify-center">
+                          <CourseBadge code={b.own.code} level={b.own.level} size={28} small />
+                        </span>
+                      )}
                       {b?.kind === "badge" && (
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center">
                           <Image src={b.badge} alt="" width={40} height={40} class="h-full w-full object-contain" />
@@ -334,7 +348,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                       )}
                       <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                          <a href={row.coursePath} class="font-semibold hover:underline">{row.course.data.name}</a>
+                          <a href={row.coursePath} class="font-semibold hover:underline"><CourseName name={row.course.data.name} /></a>
                         </div>
                         {row.trainers.length > 0 && (
                           <div class="mt-1 flex flex-wrap gap-1.5">

@@ -32,6 +32,20 @@ const trainingCategory = defineCollection({
     // next Berlin dates for the category (computed, never listed here).
     berlinHeading: z.string().optional(),
     berlinBody: z.string().optional(),
+    // The Kanban hub turns the card into "Public workshops": its own eyebrow,
+    // and the next-dates list also takes online sessions (with a format pill).
+    publicEyebrow: z.string().optional(),
+    publicIncludeOnline: z.boolean().default(false),
+    // Optional "For your team" card beside the "In Berlin" card: heading,
+    // paragraph and button label (the button goes to the contact page).
+    teamHeading: z.string().optional(),
+    teamBody: z.string().optional(),
+    teamButton: z.string().optional(),
+    // Workshop photo (file name in src/assets/workshop-photos, without the
+    // extension) that replaces the course list in the hero's right column,
+    // with its CSS object-position. Pages without one are unchanged.
+    heroPhoto: z.string().optional(),
+    heroPhotoPosition: z.string().optional(),
   }),
 });
 
@@ -55,12 +69,40 @@ const trainingCourse = defineCollection({
     // shared list from src/data/formatDetails.ts (e.g. the FLIN line on the
     // three advanced Flight Levels courses). Per locale, like all copy here.
     includedExtra: z.array(z.string()).default([]),
-    // true for a course that no longer leads to a certificate: its format
-    // cards leave out the "Certification credential" line and its page hides
-    // the general certificate FAQ. Set on the four Kanban courses (KMP1,
-    // KMP2, Flow Manager, ESK) since Russ's Kanban University licence ended
-    // on 3 Dec 2026. Per locale, so set it on the English and German entry.
+    // true for a course that carries no certificate: its format cards leave
+    // out the "Certification credential" line and its page hides the general
+    // certificate FAQ. No course sets it today (the four Kanban courses did
+    // from 3 Dec 2026 until the Better Change Kanban courses replaced them).
+    // Per locale, so set it on the English and German entry.
     noCertificate: z.boolean().default(false),
+    // Replaces the shared "Certification credential" line in this course's
+    // "Included" lists (per locale), for a course whose certificate is Better
+    // Change's own: "Better Change certificate of completion" on KFT/A-KFT.
+    certificateLine: z.string().optional(),
+    // Extra rows after Languages in the course page's fact list ("Group: up
+    // to 12 people", "Before you come: ..."), per locale.
+    extraFacts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+    // The hands-on workshop layout (KFT and A-KFT): adds the "two ways to take
+    // this workshop" cards, "How it runs" and "Why teams book it for
+    // themselves" blocks, with the shared copy from src/data/workshopCopy.ts.
+    workshop: z.boolean().default(false),
+    // Optional course-specific headings for the "who it's for", "what you'll
+    // learn" and "how it runs" blocks (per locale); the shared UI strings
+    // are used when absent.
+    headings: z.object({ who: z.string(), learn: z.string(), how: z.string() }).optional(),
+    // "How it runs" paragraphs, shown when set.
+    howItRuns: z.array(z.string()).default([]),
+    // Workshop photos (file names in src/assets/workshop-photos, without the
+    // extension): `photo` is the strip under the title block, `howPhoto` the
+    // faded background behind "How it runs"; each has a CSS object-position
+    // (the focal point) so heads are never cut off. Optional on every page.
+    photo: z.string().optional(),
+    photoPosition: z.string().optional(),
+    howPhoto: z.string().optional(),
+    howPhotoPosition: z.string().optional(),
+    // Photo in the right half of "Why teams book it for themselves".
+    sidePhoto: z.string().optional(),
+    sidePhotoPosition: z.string().optional(),
     whoIsThisFor: z.array(z.string()),
     whatYoullLearn: z.array(z.string()),
     summary: z.string(),
@@ -82,6 +124,12 @@ const trainingSchedule = defineCollection({
   schema: z.object({
     course: reference("training-courses"),
     date: z.coerce.date().optional(), // absent for self-paced (start anytime)
+    // Last day of a live-online session spread over several half days, and
+    // its daily times ("9:00-13:00", Berlin time). With both set the date
+    // reads "6-9 September 2027 · four half days, 9:00-13:00" everywhere
+    // (formatSessionDate); without them it stays "Starts <date>".
+    endDate: z.coerce.date().optional(),
+    times: z.string().optional(),
     format: z.enum(["in-person", "live-online", "self-paced"]),
     location: z.string(),
     // Multiple trainers can co-teach a session (several of the
@@ -344,6 +392,9 @@ const trainingHubPage = defineCollection({
     heroEyebrow: z.string(),
     heroHeading: z.string(),
     heroBody: z.string(),
+    // Workshop photo beside the hero text (see src/data/workshopPhotos.ts).
+    heroPhoto: z.string().optional(),
+    heroPhotoPosition: z.string().optional(),
     disciplinesEyebrow: z.string(),
     disciplinesHeading: z.string(),
     upcomingEyebrow: z.string(),
@@ -358,7 +409,15 @@ const trainingHubPage = defineCollection({
     feedbackHeading: z.string(),
     feedbackIntro: z.string(),
     testimonials: z.array(
-      z.object({ quote: z.string(), role: z.string(), location: z.string(), course: z.string(), format: z.string() })
+      z.object({
+        quote: z.string(),
+        role: z.string(),
+        location: z.string(),
+        course: z.string(),
+        format: z.string(),
+        // Also shown on that course's page (a course id such as "kft").
+        showOnCourse: z.string().optional(),
+      })
     ),
     ratingValue: z.string(),
     ratingLabel: z.string(),
@@ -464,7 +523,19 @@ const courseFaqs = defineCollection({
   schema: z.object({
     heading: z.string(),
     general: z.array(faqQuestion),
-    families: z.array(z.object({ id: z.string(), courses: z.array(z.string()), questions: z.array(faqQuestion) })),
+    families: z.array(
+      z.object({
+        id: z.string(),
+        courses: z.array(z.string()),
+        questions: z.array(faqQuestion),
+        // Optional two-group layout (the Kanban workshops): the ids in
+        // `workshopIds`, in that order, go under `workshopHeading`; every
+        // other shown question follows under `bookingHeading` in its data order.
+        groups: z
+          .object({ workshopHeading: z.string(), bookingHeading: z.string(), workshopIds: z.array(z.string()) })
+          .optional(),
+      })
+    ),
     partnerNote: z.string(),
   }),
 });

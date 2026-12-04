@@ -33,8 +33,8 @@ backgroundAndExpertise: |-
 approach: |-
   Russells Coaching- und Trainingsarbeit basiert auf der Überzeugung, dass die meisten organisatorischen Probleme Systemprobleme sind, keine Menschenprobleme. Seine Aufgabe ist, Organisationen zu helfen, das System klar zu sehen, bessere Systeme zu gestalten, und die Fähigkeit aufzubauen, sich weiter zu verbessern, damit Veränderungen halten, auch nachdem das Engagement endet.
 coursesDelivered:
-  - KMP1
-  - KMP2
+  - KFT
+  - A-KFT
   - FL2D
   - FL3D
   - ICP-ACC

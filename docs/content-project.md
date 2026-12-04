@@ -1,8 +1,12 @@
-# Content project: held on a branch (from 2 Dec 2026)
+# Content project: parked (from 4 Dec 2026)
 
-**Production (`main`) is deliberately held at the state of commit `8d3c3dd` (PR #72, 1 Dec 2026, 12:34 CET).** Everything done in the content project since then is on the branch **`content-project`** and goes live in **one big merge** when Russ says the project is finished. Nothing from it is on the live site until then.
+**Status (Russ, 4 Dec 2026): parked, and it may never be merged.** The `content-project` branch stays exactly as it is, untouched, with its draft PR #82 left open. **All new work, content included, now branches from `main` and goes to `main`.** Do not merge `main` into `content-project` after changes any more; if Russ revives the project, the branch is caught up with `main` once, at that point.
 
-## What is on the branch (PRs #73 to #80, 1 to 2 Dec 2026)
+## History (1 to 4 Dec 2026)
+
+Production (`main`) was held at the state of commit `8d3c3dd` (PR #72, 1 Dec 2026) from 2 Dec, with the content project on the branch **`content-project`**, to go live in one big merge. That hold is over: `main` moved on again with the Kanban for Teams work (PR #98) and the daily sync.
+
+### What is on the `content-project` branch (PRs #73 to #80, 1 to 2 Dec 2026)
 
 - In-house flow workshops page (EN and DE), its inline 30-minute conversation form, privacy links on every consent checkbox, no email address on that page (#73 to #75)
 - Services overview copy rewrite (#76)
@@ -10,19 +14,9 @@
 - German versions of the four service pages and German-language links to them (#78)
 - Title and hyphen fixes (#79, #80)
 
-## Rules while the project is held
+None of this is on the live site. The in-house page photo (`room-walls-covered`) belongs to it as well.
 
-- **Do not merge content work to `main`.** New content work branches from `content-project`, and its PR targets `content-project`.
-- Unrelated urgent fixes to production go to `main` as usual; then merge `main` into `content-project` so the two do not drift.
-- The daily .com sync keeps merging into `main`. Merge `main` into `content-project` now and then (and before the final merge).
-- To look at the whole project: the draft PR from `content-project` to `main` has a Netlify deploy preview that updates on every push to the branch. Never mark it ready or merge it without Russ saying so.
+## If the project is revived
 
-## How the branch was set up (so the final merge is clean)
-
-`main` was restored by a commit whose tree equals `8d3c3dd`, not by rewriting history. `content-project` then merged that restore commit with `-s ours`, which records it as already accounted for while keeping the branch's content. That is what lets the final merge bring everything back in one go; without it, git would see the restore as the latest word and merge nothing.
-
-## Finishing the project
-
-1. Merge `main` into `content-project`; resolve anything the sync changed.
-2. Delete this file and the "Content project" paragraph in `CLAUDE.md` on the branch.
-3. Run the pre-merge checklist in `CLAUDE.md`, update `docs/site-status.md`, mark the PR ready, and ask Russ before merging.
+1. Merge `main` into `content-project` once and resolve what the sync and other work changed. (`main` was restored by a commit whose tree equals `8d3c3dd` and `content-project` merged that commit with `-s ours`, so the final merge still brings the branch's content back.)
+2. Delete this file on the branch, run the pre-merge checklist in `CLAUDE.md`, update `docs/site-status.md`, mark PR #82 ready, and ask Russ before merging.

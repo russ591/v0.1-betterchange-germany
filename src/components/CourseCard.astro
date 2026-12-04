@@ -1,8 +1,8 @@
 ---
-import { Image } from "astro:assets";
+import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import Badge from "@/components/Badge.astro";
-import { courseBadges } from "@/data/courseBadges";
+import CourseMark from "@/components/CourseMark.astro";
 import { translateLevel } from "@/data/levelIcons";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
@@ -27,7 +27,6 @@ const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 const href = withSlash(`${prefix}/training/${baseSlug(categorySlug)}/${toPathSegment(course.data.urlSlug ?? baseSlug(course.id))}`);
-const badge = courseBadges[baseSlug(course.id)];
 ---
 
 {
@@ -37,13 +36,9 @@ const badge = courseBadges[baseSlug(course.id)];
       class="flex flex-col gap-2 py-3 first:pt-0 last:pb-0 transition-colors hover:bg-mist-light lg:flex-row lg:items-center lg:gap-3"
     >
       <div class="flex min-w-0 flex-1 items-center gap-3">
-        {badge && (
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center">
-            <Image src={badge} alt="" width={36} height={36} class="h-full w-full object-contain" />
-          </span>
-        )}
+        <CourseMark courseId={baseSlug(course.id)} box="h-8 w-8" px={32} imgWidth={36} />
         <div class="min-w-0 flex-1">
-          <p class="text-[length:var(--text-small)] font-semibold leading-snug">{course.data.name}</p>
+          <p class="text-[length:var(--text-small)] font-semibold leading-snug"><CourseName name={course.data.name} /></p>
           {course.data.level && (
             <p class="text-[length:var(--text-caption)] text-neutral-500">{translateLevel(course.data.level, locale)}</p>
           )}
@@ -57,13 +52,9 @@ const badge = courseBadges[baseSlug(course.id)];
       class="flex flex-col gap-2 border-b border-neutral-200 py-4 transition-colors hover:bg-neutral-50 sm:flex-row sm:items-center sm:justify-between"
     >
       <div class="flex items-center gap-3">
-        {badge && (
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center">
-            <Image src={badge} alt="" width={48} height={48} class="h-full w-full object-contain" />
-          </span>
-        )}
+        <CourseMark courseId={baseSlug(course.id)} box="h-9 w-9" px={36} />
         <div>
-          <p class="font-semibold">{course.data.name}</p>
+          <p class="font-semibold"><CourseName name={course.data.name} /></p>
           {course.data.level && (
             <p class="text-[length:var(--text-caption)] text-neutral-500">{translateLevel(course.data.level, locale)}</p>
           )}
@@ -81,14 +72,10 @@ const badge = courseBadges[baseSlug(course.id)];
       class="flex flex-col rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card transition-shadow hover:shadow-card-hover"
     >
       <div class="flex items-center gap-2.5">
-        {badge && (
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center">
-            <Image src={badge} alt="" width={48} height={48} class="h-full w-full object-contain" />
-          </span>
-        )}
+        <CourseMark courseId={baseSlug(course.id)} box="h-8 w-8" px={32} />
         <p class="eyebrow">{course.data.code}</p>
       </div>
-      <h3 class="mt-2 text-[length:var(--text-h4)]">{course.data.name}</h3>
+      <h3 class="mt-2 text-[length:var(--text-h4)]"><CourseName name={course.data.name} /></h3>
       <p class="mt-2 line-clamp-3 text-[length:var(--text-small)] text-neutral-600">
         {course.data.summary}
       </p>

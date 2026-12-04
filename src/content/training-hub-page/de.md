@@ -15,6 +15,8 @@
 metaDescription: "Praxisnahes, zertifizierungsreifes Training in Flight Levels, Kanban, Scrum, Coaching, Leadership und Scaling. In Berlin, online oder im eigenen Tempo."
 heroEyebrow: "Better Change Training Academy"
 heroHeading: "Training, das wirklich hängen bleibt"
+heroPhoto: big-room-busy
+heroPhotoPosition: "50% 45%"
 heroBody: "Praxisnahes, zertifizierungsreifes Training in Flight Levels, Kanban, Scrum, Coaching, Leadership und Scaling. Vor Ort in Berlin, live online oder im eigenen Tempo."
 disciplinesEyebrow: "Disziplinen"
 disciplinesHeading: "Sechs Disziplinen, ein Netzwerk aus Praktiker:innen"
@@ -41,10 +43,11 @@ testimonials:
     location: Berlin
     course: FL2D
     format: "Vor Ort"
-  - quote: "KMP1 hat meine Sicht auf die Visualisierung von Arbeit komplett verändert. Bestmöglich umgesetzt. Tools, die ich sofort einsetzen konnte."
+  - quote: "[Das Kanban-Training] hat meine Sicht auf die Visualisierung von Arbeit komplett verändert. Bestmöglich umgesetzt. Tools, die ich sofort einsetzen konnte."
+    showOnCourse: kft
     role: "Agile Coach"
     location: Amsterdam
-    course: KMP1
+    course: Kanban-Training
     format: "Vor Ort"
   - quote: "Der ICP-ACC hat mir ein echtes Coaching-Framework gegeben, nicht nur Theorie. Durchgehend außergewöhnliche Facilitation."
     role: "Scrum Master"

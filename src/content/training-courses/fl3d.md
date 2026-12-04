@@ -37,4 +37,6 @@ summary: Design Flight Level 3 systems that connect long-term strategic intent d
 sortOrder: 3
 metaTitle: "FL3D Flight Level 3 Design in Berlin, Online"
 metaDescription: "Flight Level 3 Design (FL3D), certified by Flight Levels Academy. Two days in Berlin, four half days online or self-paced. Connect strategy to daily work."
+photo: group-at-flipchart-1
+photoPosition: "50% 35%"
 ---

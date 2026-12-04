@@ -5,10 +5,11 @@
 # established convention (the draft offered a suggested German title,
 # not used); metaTitle omitted so it falls back to title, unprefixed.
 # contentType/primaryCategory/categories stay English loanwords per the
-# site-wide category-label rule. The KMP-1/FL2D programme links and the
+# site-wide category-label rule. The FL2D programme link and the
 # related-webinar link carry over the EN source's own hrefs (external
 # legacy betterchange-consulting.com URLs), same reasoning as the other
-# batch-02 articles with course-programme links.
+# batch-02 articles with course-programme links. The Kanban programme link
+# points at Kanban for Teams on this site (it replaced KMP1 on 3 Dec 2026).
 title: Discover How a Rapid Growing Business Regained Focus
 relatedTrainingIntro: "Die Workshops und Visualisierungen, die die schwarze Woche beendet haben, sind lernbar. Diese Trainings behandeln das Flight Levels Design dahinter und die Führung des Wandels drumherum."
 contentType: Blog
@@ -37,14 +38,14 @@ bodyHtml: |-
   <li><strong>Kontinuierliche Verbesserung:</strong> Die fünf Aktivitäten, visualisieren, Fokus schaffen, Interaktionen etablieren, Fortschritt messen und verbessern, die die Entwicklung und den Erfolg des Unternehmens vorantrieben.</li>
   </ul>
   <p><strong>Über den Vortragenden</strong></p>
-  <p>Russell ist Flight Levels Guide (Trainer) und Accredited Kanban Trainer (AKT) mit einer Leidenschaft dafür, Organisationen zu helfen, Wert schneller zu liefern und effektiver zu arbeiten. Er ist spezialisiert auf groß angelegte Transformationen und unterstützt Unternehmen dabei, die Koordination über mehrere Teams, Produkte, Services und Abteilungen hinweg zu visualisieren und zu verbessern. Durch die Verbindung strategischer Ziele mit dem operativen Tagesgeschäft ermöglicht er Organisationen, Flow, Zusammenarbeit und Delivery auf allen Ebenen zu verbessern.</p>
+  <p>Russell ist Flight Levels Guide (Trainer) mit einer Leidenschaft dafür, Organisationen zu helfen, Wert schneller zu liefern und effektiver zu arbeiten. Er ist spezialisiert auf groß angelegte Transformationen und unterstützt Unternehmen dabei, die Koordination über mehrere Teams, Produkte, Services und Abteilungen hinweg zu visualisieren und zu verbessern. Durch die Verbindung strategischer Ziele mit dem operativen Tagesgeschäft ermöglicht er Organisationen, Flow, Zusammenarbeit und Delivery auf allen Ebenen zu verbessern.</p>
   <p>Als starker Fürsprecher selbstorganisierter, leistungsstarker Teams treibt Russell kulturellen Wandel durch einen ganzheitlichen Ansatz voran, der nachhaltiges Wachstum und dauerhafte Verbesserungen fördert. Seine Arbeit inspiriert Organisationen, neue Erfolgsstufen zu erreichen.</p>
   <p>Mit über 30 Jahren Erfahrung in verschiedenen Branchen, einschließlich Führungspositionen in internationalen Technologieunternehmen, bringt Russell tiefgehende Expertise in kontinuierlicher Verbesserung, organisatorischem Wandel und Führung im großen Maßstab mit.</p>
   https://youtu.be/RxmDNwnkCNA
   <p><strong>Mehr erfahren</strong></p>
   <p>Interessiert daran, Kanban und Flight Levels in der eigenen Organisation anzuwenden? Die Trainingsprogramme vermitteln die dafür nötigen Fähigkeiten und Kenntnisse, um bedeutsamen Wandel voranzutreiben:</p>
   <ul>
-  <li><a href="https://www.betterchange-consulting.com/kanban-system-design-kmp-1/">Kanban System Design (KMP-1)</a></li>
+  <li><a href="/de/training/kanban/kft/">Kanban for Teams (KFT)</a></li>
   <li><a href="https://www.betterchange-consulting.com/flight-level-2-design-fl2d/">Flight Level 2 Design (FL2D)</a></li>
   </ul>
   <p><strong>Verwandte Inhalte</strong></p>

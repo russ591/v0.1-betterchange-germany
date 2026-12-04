@@ -3,9 +3,6 @@ import fl2d from "@/assets/badges/fl2d.png";
 import fl3d from "@/assets/badges/fl3d.png";
 import flsa from "@/assets/badges/flsa.png";
 import flin from "@/assets/badges/flin.png";
-import kmp from "@/assets/badges/kmp.webp";
-import esk from "@/assets/badges/esk.png";
-import flowManager from "@/assets/badges/flow-manager.png";
 import csm from "@/assets/badges/csm.png";
 import cspo from "@/assets/badges/cspo.png";
 import aCsm from "@/assets/badges/a-csm.png";
@@ -23,17 +20,15 @@ import safeForTeams from "@/assets/badges/safe-for-teams.png";
 
 // Certification badges, keyed by training-course id (the content
 // collection slug, e.g. src/content/training-courses/fl2d.md -> "fl2d").
-// Every course has one; the UI still skips the sticker for any id
-// missing here rather than showing a mismatched generic image.
+// Every certified course has one; the UI skips the sticker for any id missing
+// here rather than showing a mismatched generic image. Better Change's own
+// courses (KFT, A-KFT) have no institution badge: they get the Better Change
+// identity badge instead (`ownCourseBadges`, drawn by CourseBadge.astro).
 export const courseBadges: Record<string, ImageMetadata> = {
   fl2d,
   fl3d,
   flsa,
   flin,
-  kmp1: kmp,
-  kmp2: kmp,
-  esk,
-  "flow-manager": flowManager,
   csm,
   cspo,
   "a-csm": aCsm,
@@ -48,4 +43,12 @@ export const courseBadges: Record<string, ImageMetadata> = {
   "cal-2": cal2,
   "leading-safe": leadingSafe,
   "safe-for-teams": safeForTeams,
+};
+
+// Better Change's own, non-certified courses, keyed the same way. `level` sets
+// the three dots (1 Practitioner, 2 Advanced); a later own course needs only a
+// code and a level here.
+export const ownCourseBadges: Record<string, { code: string; level: 1 | 2 | 3 }> = {
+  kft: { code: "KFT", level: 1 },
+  "a-kft": { code: "A-KFT", level: 2 },
 };

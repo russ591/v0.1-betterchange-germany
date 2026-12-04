@@ -25,9 +25,9 @@ export interface FormatCopy {
   // course page where there's nothing to choose between.
   chooseIf: string;
   // The certification line, kept apart from `included` so a course that
-  // carries no certificate (`noCertificate` in its training-courses entry,
-  // the Kanban courses since Russ's Kanban University licence ended on
-  // 3 Dec 2026) can leave it out. Use includedItems() to build the list.
+  // carries no certificate (`noCertificate` in its training-courses entry)
+  // can leave it out, and a course with its own certificate can replace it
+  // (`certificateLine`). Use includedItems() to build the list.
   certificate: string;
   included: string[];
 }
@@ -97,7 +97,12 @@ export function getFormatDetails(locale: Locale): Record<TrainingFormat, FormatC
 
 // The "Included" list for one format of one course: the certification line
 // (unless the course sets `noCertificate`), the shared items, then the
-// course's own `includedExtra` items.
-export function includedItems(copy: FormatCopy, course: { data: { noCertificate?: boolean; includedExtra: string[] } }): string[] {
-  return [...(course.data.noCertificate ? [] : [copy.certificate]), ...copy.included, ...course.data.includedExtra];
+// course's own `includedExtra` items. A course's `certificateLine` replaces
+// the shared wording for that course only (the Better Change Kanban courses).
+export function includedItems(
+  copy: FormatCopy,
+  course: { data: { noCertificate?: boolean; certificateLine?: string; includedExtra: string[] } }
+): string[] {
+  const certificate = course.data.certificateLine ?? copy.certificate;
+  return [...(course.data.noCertificate ? [] : [certificate]), ...copy.included, ...course.data.includedExtra];
 }

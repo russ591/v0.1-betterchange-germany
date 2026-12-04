@@ -37,4 +37,6 @@ summary: Take a systemic view of your organisation and design a Flight Levels ar
 sortOrder: 4
 metaTitle: "FLSA Flight Levels Architecture in Berlin"
 metaDescription: "Flight Levels System Architecture (FLSA), certified by Flight Levels Academy. Two days in Berlin, online or self-paced. Design organisation-wide agility."
+photo: standing-circle
+photoPosition: "50% 35%"
 ---
