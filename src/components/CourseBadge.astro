@@ -2,9 +2,10 @@
 // The Better Change identity badge for our own, non-certified courses (KFT,
 // A-KFT and any later one): an ink disc with a lime rim, fine lime contour
 // lines inside the Better Change dot outline (`BLOB_PATH`, always the same
-// shape), the course code in white, three dots for the level and the words
-// "Better Change Workshop" round the edge. `small` drops the ring text and
-// dots and thickens the lines so it stays clear at 24 to 56 px.
+// shape), the course code in white, three dots for the level, "Kanban" and the
+// words "Better Change Workshop" round the edge. There is ONE design at every
+// size (like the FL2D image): nothing is dropped or thickened when it is small.
+// Only the rim has a floor, see the markup.
 import { BLOB_PATH } from "@/data/blobShape";
 
 interface Props {
@@ -12,26 +13,25 @@ interface Props {
   // 1 = Practitioner, 2 = Advanced, 3 = expert; 0 draws a dashed placeholder.
   level: 0 | 1 | 2 | 3;
   size: number;
-  small?: boolean;
   label?: string;
   class?: string;
 }
-const { code, level, size, small = false, label, class: className } = Astro.props;
+const { code, level, size, label, class: className } = Astro.props;
 
 const INK = "#0a0a0a";
 const LIME = "#9aff5b";
 // Unique per instance: a repeated id (the hidden mobile menu comes first in
 // the DOM) makes Chrome resolve every clip-path to the first, display:none copy.
-const id = `bc-${code.toLowerCase().replace(/[^a-z0-9]/g, "")}-${small ? "s" : "l"}-${Math.random().toString(36).slice(2, 8)}`;
+const id = `bc-${code.toLowerCase().replace(/[^a-z0-9]/g, "")}-${Math.random().toString(36).slice(2, 8)}`;
 const wide = code.length > 4;
-const fontSize = (small ? 74 : 50) - (wide ? 12 : 0);
+const fontSize = 50 - (wide ? 12 : 0);
 const textLength = wide ? 108 : 92;
-const scale = small ? 86 : 68;
+const scale = 68;
 const blobTransform = `translate(100 100) scale(${scale / 100})`;
 
-const step = small ? 16 : 7;
-const lineWidth = small ? 2.6 : 0.9;
-const lineOpacity = small ? 0.7 : 0.55;
+const step = 7;
+const lineWidth = 0.9;
+const lineOpacity = 0.55;
 const lines: string[] = [];
 for (let y = -20; y < 220; y += step) {
   const a = 6 + 30 * Math.max(0, 1 - Math.abs(y - 100) / 130);
@@ -57,30 +57,28 @@ for (let y = -20; y < 220; y += step) {
     r="95"
     fill={INK}
     stroke={LIME}
-    stroke-width={small ? 6 : 1.6}
+    stroke-width="1.6"
     stroke-dasharray={level === 0 ? "5 5" : undefined}
   ></circle>
-  {!small && <circle cx="100" cy="100" r="88.5" fill="none" stroke={LIME} stroke-width="0.6" opacity="0.6"></circle>}
+  {/* Rim floor: the designed 1.6-unit rim is under one screen pixel below about
+      125 px, so a non-scaling 1 px copy keeps the lime edge visible at 18 to 56 px.
+      Where the designed rim is wider it sits underneath it. */}
+  {level !== 0 && <circle cx="100" cy="100" r="95" fill="none" stroke={LIME} stroke-width="1" vector-effect="non-scaling-stroke"></circle>}
+  <circle cx="100" cy="100" r="88.5" fill="none" stroke={LIME} stroke-width="0.6" opacity="0.6"></circle>
   <clipPath id={id}><path d={BLOB_PATH} transform={blobTransform}></path></clipPath>
   <g clip-path={`url(#${id})`} fill="none" stroke={LIME} stroke-width={lineWidth} opacity={lineOpacity}>
     {lines.map((d) => <path d={d}></path>)}
   </g>
-  {
-    !small && (
-      <>
-        <path d={BLOB_PATH} transform={blobTransform} fill="none" stroke={LIME} stroke-width={90 / scale}></path>
-        <path id={`${id}-ring`} fill="none" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"></path>
-        <text font-size="8.2" font-weight="600" letter-spacing="3.4" fill={LIME}>
-          <textPath href={`#${id}-ring`} startOffset="25%" text-anchor="middle">
-            BETTER CHANGE &nbsp;·&nbsp; WORKSHOP
-          </textPath>
-        </text>
-      </>
-    )
-  }
+  <path d={BLOB_PATH} transform={blobTransform} fill="none" stroke={LIME} stroke-width={90 / scale}></path>
+  <path id={`${id}-ring`} fill="none" d="M100 100 m-78 0 a78 78 0 1 1 156 0 a78 78 0 1 1 -156 0"></path>
+  <text font-size="8.2" font-weight="600" letter-spacing="3.4" fill={LIME}>
+    <textPath href={`#${id}-ring`} startOffset="25%" text-anchor="middle">
+      BETTER CHANGE &nbsp;·&nbsp; WORKSHOP
+    </textPath>
+  </text>
   <text
     x="100"
-    y={small ? 124 : 112}
+    y="112"
     text-anchor="middle"
     font-size={fontSize}
     font-weight="700"
@@ -88,16 +86,10 @@ for (let y = -20; y < 220; y += step) {
     textLength={textLength}
     lengthAdjust="spacingAndGlyphs"
     letter-spacing="1">{code}</text>
-  {
-    !small && (
-      <>
-        {[0, 1, 2].map((i) => (
-          <circle cx={88 + i * 12} cy="128" r="3" fill={i < level ? LIME : "none"} stroke={LIME} stroke-width="1.3"></circle>
-        ))}
-        <text x="100" y="146" text-anchor="middle" font-size="6.2" font-weight="600" letter-spacing="2.4" fill="#ffffff" opacity="0.7">
-          KANBAN
-        </text>
-      </>
-    )
-  }
+  {[0, 1, 2].map((i) => (
+    <circle cx={88 + i * 12} cy="128" r="3" fill={i < level ? LIME : "none"} stroke={LIME} stroke-width="1.3"></circle>
+  ))}
+  <text x="100" y="146" text-anchor="middle" font-size="6.2" font-weight="600" letter-spacing="2.4" fill="#ffffff" opacity="0.7">
+    KANBAN
+  </text>
 </svg>

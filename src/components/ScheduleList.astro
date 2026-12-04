@@ -222,7 +222,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
               <div class="flex items-start gap-2.5">
                 {b?.kind === "own" && (
                   <span class="flex h-7 w-7 shrink-0 items-center justify-center">
-                    <CourseBadge code={b.own.code} level={b.own.level} size={28} small />
+                    <CourseBadge code={b.own.code} level={b.own.level} size={28} />
                   </span>
                 )}
                 {b?.kind === "badge" && (
@@ -333,7 +333,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                     <div class="flex items-start gap-2.5">
                       {b?.kind === "own" && (
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center">
-                          <CourseBadge code={b.own.code} level={b.own.level} size={28} small />
+                          <CourseBadge code={b.own.code} level={b.own.level} size={28} />
                         </span>
                       )}
                       {b?.kind === "badge" && (
