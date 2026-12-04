@@ -4,7 +4,7 @@ code: A-KFT
 urlSlug: "advanced-kanban-for-teams-(a-kft)"
 category: kanban
 level: Advanced
-durationText: "2 days ·\_4 x ½ days"
+durationText: "2 days in Berlin, or 4 half days online"
 durationDays: 2
 certification: Better Change certificate of completion
 certificateLine: Better Change certificate of completion

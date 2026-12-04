@@ -58,6 +58,7 @@ general:
     answer: >-
       Courses run in English unless the course date says otherwise.
   - id: times
+    excludeCategories: [kanban]
     formats: [in-person]
     question: "What are the times? Is lunch included?"
     answer: >-
@@ -89,6 +90,7 @@ general:
       Yes: a Better Change certificate of completion, naming the course, the
       dates and what it covered.
   - id: private
+    excludeCategories: [kanban]
     question: "Can you run this course just for our team?"
     answer: >-
       Yes. Every course can run as private training for your organisation, in
@@ -159,6 +161,10 @@ families:
           and FLSA together with your FLIN access link).
   - id: kanban
     courses: [kft, a-kft]
+    groups:
+      workshopHeading: "About the workshop"
+      bookingHeading: "Booking and payment"
+      workshopIds: [online-version, where, group-size, which-language, times-kanban, certificate-kanban, private-kanban, discount-kanban]
     questions:
       - id: group-size
         question: "How many people can take part?"
@@ -180,17 +186,21 @@ families:
         question: "Which language?"
         answer: >-
           English, with German to fall back on when it helps.
-      - id: prepare-private
-        question: "How do you prepare a private workshop?"
+      - id: times-kanban
+        question: "What are the times? Is lunch included?"
         answer: >-
-          A short call about your teams, one real challenge from each participant,
-          and if possible a three-to-six-month export from your tracker, so the
-          second part works with your own numbers.
-      - id: adapt
-        question: "Can it be adapted?"
+          In Berlin, both days run 9:00 to 17:00 with a proper lunch break; drinks
+          are provided, lunch isn't included. Online, the four half days run 9:00
+          to 13:00 Berlin time with short breaks, and the joining link arrives by
+          email a few days before.
+      - id: private-kanban
+        question: "Can we book it just for our team?"
         answer: >-
-          Yes. The shape of the workshop stays the same; the examples and the
-          systems you build are your own.
+          Yes, at your office or online, for one team or several (up to 12
+          people), with the examples and the systems built around your own work. We
+          start with a short call about your teams and, if possible, a
+          three-to-six-month export from your tracker, so the second part works
+          with your own numbers. Price on request.
   - id: scrum-alliance
     courses: [csm, cspo, a-csm, a-cspo, csp-sm, cal-1, cal-2]
     questions:

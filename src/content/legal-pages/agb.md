@@ -59,7 +59,7 @@ Stornierungen sind in Textform zu erklären, z. B. per E-Mail an [russ@bettercha
 
 ### Ersatzteilnehmer
 
-Der Kunde kann jederzeit ohne zusätzliche Kosten eine andere Person benennen, die an seiner Stelle teilnimmt, auch kurzfristig, etwa bei Krankheit. Es genügt eine Mitteilung in Textform mit Name und E-Mail-Adresse der Ersatzperson; die Buchung wird entsprechend angepasst. Die Ersatzperson muss die Teilnahmevoraussetzungen des Kurses erfüllen (z. B. KMP1 vor KMP2).
+Der Kunde kann jederzeit ohne zusätzliche Kosten eine andere Person benennen, die an seiner Stelle teilnimmt, auch kurzfristig, etwa bei Krankheit. Es genügt eine Mitteilung in Textform mit Name und E-Mail-Adresse der Ersatzperson; die Buchung wird entsprechend angepasst. Die Ersatzperson muss die Teilnahmevoraussetzungen des Kurses erfüllen.
 
 ### Umbuchung
 

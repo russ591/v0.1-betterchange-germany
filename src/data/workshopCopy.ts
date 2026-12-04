@@ -9,14 +9,19 @@
 import type { Locale } from "@/lib/i18n";
 
 export interface WorkshopCopy {
+  // "How it runs": the two paragraphs of `howItRuns` become two cards with
+  // these titles (per course), and one line of times beneath them.
+  howTitles: Record<string, [string, string]>;
+  howTimes: string;
+  trainerHeading: string;
+  trainerRole: string;
+  profileLink: string;
   deliveryLabel: string;
   waysHeading: string;
   publicCard: {
     heading: string;
     inPerson: string;
     liveOnline: string;
-    // Goes before the start date of the online workshop ("starting 6 September 2027").
-    starting: string;
     terms: string;
     button: string;
   };
@@ -43,13 +48,20 @@ export interface WorkshopCopy {
 }
 
 const en: WorkshopCopy = {
+  howTitles: {
+    kft: ["Part one: see how work flows", "Part two: build your own system"],
+    "a-kft": ["Part one: beyond the board", "Part two: version two of your system"],
+  },
+  howTimes: "In Berlin: two full days, 9:00 to 17:00. Online: four half days, 9:00 to 13:00 Berlin time.",
+  trainerHeading: "Your trainer",
+  trainerRole: "Trainer & Coach",
+  profileLink: "More about Russell",
   deliveryLabel: "Delivered in English, with German to fall back on when it helps.",
   waysHeading: "Two ways to take this workshop",
   publicCard: {
     heading: "Join a public workshop",
-    inPerson: "In person in Berlin: two days",
-    liveOnline: "Live online: four half days",
-    starting: "starting",
+    inPerson: "In person in Berlin",
+    liveOnline: "Live online",
     terms: "€990 per person, plus VAT; up to 12 people",
     button: "Book a place",
   },
@@ -76,13 +88,20 @@ const en: WorkshopCopy = {
 };
 
 const de: WorkshopCopy = {
+  howTitles: {
+    kft: ["Teil eins: erleben, wie Arbeit fließt", "Teil zwei: das eigene System bauen"],
+    "a-kft": ["Teil eins: über das Board hinaus", "Teil zwei: Version zwei des eigenen Systems"],
+  },
+  howTimes: "In Berlin: zwei ganze Tage, 9:00 bis 17:00 Uhr. Online: vier halbe Tage, 9:00 bis 13:00 Uhr (Berliner Zeit).",
+  trainerHeading: "Der Trainer",
+  trainerRole: "Trainer & Coach",
+  profileLink: "Mehr über Russell",
   deliveryLabel: "Auf Englisch, mit Deutsch als Rückfallebene, wenn es hilft.",
   waysHeading: "Zwei Wege zum Workshop",
   publicCard: {
     heading: "Offener Workshop",
-    inPerson: "Vor Ort in Berlin an zwei Tagen",
-    liveOnline: "Live online an vier halben Tagen",
-    starting: "ab",
+    inPerson: "Vor Ort in Berlin",
+    liveOnline: "Live online",
     terms: "€990 pro Person zzgl. MwSt.; höchstens 12 Personen",
     button: "Platz buchen",
   },
@@ -110,4 +129,54 @@ const de: WorkshopCopy = {
 
 export function getWorkshopCopy(locale: Locale): WorkshopCopy {
   return locale === "de" ? de : en;
+}
+
+// "Where next" block on a workshop's course page (replaces the related-courses
+// cards and the "More courses" band). Russ's approved wording, 4 Dec 2026.
+export interface WhereNext {
+  heading: string;
+  body: string;
+  button: string;
+  // The course the button leads to: its category slug and course id.
+  categoryId: string;
+  courseId: string;
+}
+
+const whereNext: Record<Locale, Record<string, WhereNext>> = {
+  en: {
+    kft: {
+      heading: "Where next",
+      body: "Once your board has been running for a few months, Advanced Kanban for Teams takes it further: forecasting without estimates, reading your flow data, and version two of your system.",
+      button: "Advanced Kanban for Teams",
+      categoryId: "kanban",
+      courseId: "a-kft",
+    },
+    "a-kft": {
+      heading: "Where next",
+      body: "When the trouble sits between teams rather than inside one, Flight Level 2 Design is the next step: one system for the work that crosses team boundaries.",
+      button: "Flight Level 2 Design",
+      categoryId: "flight-levels",
+      courseId: "fl2d",
+    },
+  },
+  de: {
+    kft: {
+      heading: "Wie es weitergeht",
+      body: "Läuft das Board seit einigen Monaten, geht Advanced Kanban for Teams den nächsten Schritt: Prognosen ohne Schätzungen, Flow-Daten lesen und Version zwei des eigenen Systems.",
+      button: "Advanced Kanban for Teams",
+      categoryId: "kanban",
+      courseId: "a-kft",
+    },
+    "a-kft": {
+      heading: "Wie es weitergeht",
+      body: "Liegen die Probleme eher zwischen den Teams als in einem, ist Flight Level 2 Design der nächste Schritt: ein System für die Arbeit, die über Teamgrenzen hinweg läuft.",
+      button: "Flight Level 2 Design",
+      categoryId: "flight-levels",
+      courseId: "fl2d",
+    },
+  },
+};
+
+export function getWhereNext(courseId: string, locale: Locale): WhereNext | undefined {
+  return whereNext[locale][courseId];
 }

@@ -6,8 +6,8 @@
 name: 'Kanban for Teams (KFT)'
 code: KFT
 category: de/kanban
-level: Practitioner
-durationText: "2 Tage ·\_4 x ½ Tage"
+level: Foundation
+durationText: "2 Tage in Berlin oder 4 halbe Tage online"
 durationDays: 2
 certification: Teilnahmezertifikat von Better Change
 certificateLine: Teilnahmezertifikat von Better Change
@@ -41,7 +41,7 @@ whatYoullLearn:
   - 'Eine erste Version des eigenen Kanban-Systems, bereit für den Einsatz'
 howItRuns:
   - 'Das hier ist keine Folienschlacht, weder im Raum noch online. Im ersten Teil geht es darum zu verstehen, wie Arbeit fließt, und zwar durch Tun statt Zuhören: Simulationen, Spiele und eine ordentliche Portion Spaß. Danach ist klar, warum sich Arbeit staut, was begrenzte laufende Arbeit für Tempo und Planbarkeit bedeutet, wie Arbeit und Wartezeiten sichtbar werden und welche wenigen Zahlen zeigen, ob es besser wird.'
-  - 'Im zweiten Teil wird gebaut. Es geht darum, wie ein Kanban-System gestaltet wird, und um den Bau eines echten Systems für den eigenen Arbeitsplatz und die Arbeit, die das Team tatsächlich macht. Theorie, eine Fallstudie und die praktische Gestaltung greifen ineinander, sodass jede Idee sofort angewendet wird. Am Ende stehen eine erste Version des eigenen Systems, die Begründung dahinter und ein Plan für die ersten Wochen. Online läuft derselbe Workshop an vier halben Tagen, live per Video und auf einem gemeinsamen virtuellen Whiteboard.'
+  - 'Im zweiten Teil wird gebaut. Es geht darum, wie ein Kanban-System gestaltet wird, und um den Bau eines echten Systems für den eigenen Arbeitsplatz und die Arbeit, die das Team tatsächlich macht. Theorie, eine Fallstudie und die praktische Gestaltung greifen ineinander, sodass jede Idee sofort angewendet wird. Am Ende stehen eine erste Version des eigenen Systems, die Begründung dahinter und ein Plan für die ersten Wochen.'
 summary: 'Ein praxisnaher Trainings-Workshop, der die Arbeit eines Teams in Fluss bringt, gemacht zum Mitmachen statt Zuschauen: zwei Tage in Berlin oder vier halbe Tage online. In Simulationen, Spielen und vielen Gesprächen wird klar, warum Arbeit stecken bleibt, wie Flow sichtbar und messbar wird und warum weniger anfangen mehr fertig macht. Danach entsteht ein echtes Kanban-System für den eigenen Arbeitsplatz, das direkt mitgenommen wird, bereit für den Montag.'
 sortOrder: 1
 metaTitle: "Kanban-Workshop für Teams, Berlin und online"

@@ -57,6 +57,7 @@ general:
       Die Kurse finden auf Englisch statt, sofern beim jeweiligen Termin nichts
       anderes angegeben ist.
   - id: times
+    excludeCategories: [kanban]
     formats: [in-person]
     question: "Wie sind die Kurszeiten? Ist das Mittagessen inklusive?"
     answer: >-
@@ -89,6 +90,7 @@ general:
     answer: >-
       Ja: ein Teilnahmezertifikat von Better Change mit Kurs, Datum und Inhalten.
   - id: private
+    excludeCategories: [kanban]
     question: "Ist der Kurs auch als Inhouse-Training möglich?"
     answer: >-
       Ja. Jeder Kurs ist auch als exklusives Training für eine Organisation
@@ -154,6 +156,10 @@ families:
           FLIN-Zugangslink).
   - id: kanban
     courses: [kft, a-kft]
+    groups:
+      workshopHeading: "Zum Workshop"
+      bookingHeading: "Buchung und Zahlung"
+      workshopIds: [online-version, where, group-size, which-language, times-kanban, certificate-kanban, private-kanban, discount-kanban]
     questions:
       - id: group-size
         question: "Wie viele Personen können teilnehmen?"
@@ -176,18 +182,21 @@ families:
         question: "In welcher Sprache?"
         answer: >-
           Auf Englisch, mit Deutsch als Rückfallebene, wenn es hilft.
-      - id: prepare-private
-        question: "Wie wird ein exklusiver Workshop vorbereitet?"
+      - id: times-kanban
+        question: "Wie sind die Zeiten? Ist das Mittagessen inklusive?"
         answer: >-
-          Ein kurzes Gespräch über die Teams, eine echte Herausforderung von jeder
-          teilnehmenden Person und, wenn möglich, ein Export der letzten drei bis
-          sechs Monate aus dem Ticketsystem, damit der zweite Teil mit echten
-          Zahlen arbeitet.
-      - id: adapt
-        question: "Lässt sich der Workshop anpassen?"
+          In Berlin laufen beide Tage von 9:00 bis 17:00 Uhr mit einer ordentlichen
+          Mittagspause; Getränke sind inklusive, das Mittagessen nicht. Online
+          laufen die vier halben Tage von 9:00 bis 13:00 Uhr (Berliner Zeit) mit
+          kurzen Pausen; der Zugangslink kommt einige Tage vorher per E-Mail.
+      - id: private-kanban
+        question: "Lässt sich der Workshop exklusiv für das eigene Team buchen?"
         answer: >-
-          Ja. Der Ablauf bleibt, die Beispiele und die gebauten Systeme sind die
-          eigenen.
+          Ja, vor Ort im Unternehmen oder online, für ein Team oder mehrere (bis zu
+          12 Personen), mit Beispielen und Systemen aus der eigenen Arbeit. Am
+          Anfang stehen ein kurzes Gespräch über die Teams und, wenn möglich, ein
+          Export der letzten drei bis sechs Monate aus dem Ticketsystem, damit der
+          zweite Teil mit echten Zahlen arbeitet. Preis auf Anfrage.
   - id: scrum-alliance
     courses: [csm, cspo, a-csm, a-cspo, csp-sm, cal-1, cal-2]
     questions:

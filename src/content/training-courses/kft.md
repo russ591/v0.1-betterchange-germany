@@ -3,8 +3,8 @@ name: Kanban for Teams (KFT)
 code: KFT
 urlSlug: "kanban-for-teams-(kft)"
 category: kanban
-level: Practitioner
-durationText: "2 days ·\_4 x ½ days"
+level: Foundation
+durationText: "2 days in Berlin, or 4 half days online"
 durationDays: 2
 certification: Better Change certificate of completion
 certificateLine: Better Change certificate of completion
@@ -38,7 +38,7 @@ whatYoullLearn:
   - A first version of your own team's Kanban system, ready to use
 howItRuns:
   - "This isn't a slideshow, in the room or online. The first part is about understanding how work flows, and you get there by doing rather than listening: simulations, games and a fair amount of laughter. By the end of it you'll know why work piles up, what limiting work in progress does to speed and predictability, how to make the work and its waiting visible, and which few numbers tell you whether things are getting better."
-  - "The second part is about building. You'll learn how to design a Kanban system and build a real one, for your own workplace and the work your team actually does. The theory, a case study and the hands-on design work are woven together, so each idea gets used the moment it turns up. You leave with a first version of your own system, the reasoning behind it, and a plan for the first few weeks. Online, the same workshop runs over four half days, live on video and a shared virtual whiteboard."
+  - "The second part is about building. You'll learn how to design a Kanban system and build a real one, for your own workplace and the work your team actually does. The theory, a case study and the hands-on design work are woven together, so each idea gets used the moment it turns up. You leave with a first version of your own system, the reasoning behind it, and a plan for the first few weeks."
 summary: "A hands-on training workshop that gets a team's work flowing, built for doing rather than watching: two days in Berlin or four half days online. Through simulations, games and plenty of discussion, you'll see why work gets stuck, how flow can be made visible and measured, and why starting less gets more finished. Then you'll build a real Kanban system for your own workplace and leave with it, ready to use on Monday."
 sortOrder: 1
 metaTitle: "Kanban for Teams: Workshop, Berlin and Online"

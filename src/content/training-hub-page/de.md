@@ -43,7 +43,8 @@ testimonials:
     location: Berlin
     course: FL2D
     format: "Vor Ort"
-  - quote: "KMP1 hat meine Sicht auf die Visualisierung von Arbeit komplett verändert. Bestmöglich umgesetzt. Tools, die ich sofort einsetzen konnte."
+  - quote: "[Das Kanban-Training] hat meine Sicht auf die Visualisierung von Arbeit komplett verändert. Bestmöglich umgesetzt. Tools, die ich sofort einsetzen konnte."
+    showOnCourse: kft
     role: "Agile Coach"
     location: Amsterdam
     course: Kanban-Training

@@ -88,6 +88,7 @@ const packageOptions: {
   location: string;
   iso: string;
   endIso: string;
+  format: string;
 }[] = [];
 if (isWorkshop && !isClosed) {
   const allCourses = await getCollection("training-courses", (c) => localeOfId(c.id) === locale);
@@ -107,20 +108,28 @@ if (isWorkshop && !isClosed) {
       )
       .sort((a, b) => a.data.date!.valueOf() - b.data.date!.valueOf());
     for (const sess of sessions) {
-      const dateText = formatSessionDate(sess, packagePartner, "long", locale);
+      const dateText = formatSessionDate(sess, packagePartner, "long", locale, false);
       packageOptions.push({
         id: sess.id,
-        label: `${formatLabel(sess.data.format)}: ${dateText}`,
+        label: `${formatLabel(sess.data.format)}: ${formatSessionDate(sess, packagePartner, "long", locale)}`,
         price: parseFloat(sess.data.price.replace(/[^0-9.]/g, "")) || 0,
         dateText,
         location: sess.data.location,
         iso: sess.data.date!.toISOString(),
         endIso: endIsoOf(sess, packagePartner),
+        format: sess.data.format,
       });
     }
   }
 }
-const ownDateText = formatSessionDate(session, course, "long", locale);
+const ownDateText = formatSessionDate(session, course, "long", locale, false);
+// Which course comes first in a package: the lower level (Kanban for Teams
+// before Advanced Kanban for Teams). Drives the suggested second date.
+const ownLevel = ownCourseBadges[baseSlug(course.id)]?.level ?? 1;
+const partnerLevel = packagePartner ? (ownCourseBadges[baseSlug(packagePartner.id)]?.level ?? 2) : 2;
+const ownComesFirst = ownLevel <= partnerLevel;
+const ownFormatLabel = formatLabel(session.data.format);
+const ownFullDate = formatSessionDate(session, course, "long", locale);
 
 const logo = category.data.certificationBody ? certificationLogos[category.data.certificationBody] : undefined;
 const badge = courseBadges[baseSlug(course.id)];
@@ -281,9 +290,21 @@ const scriptCopy = {
         data-bulk-offer={hasBulkOffer ? "true" : "false"}
         hidden={isClosed}
       >
-        <div class="flex items-center justify-between text-[length:var(--text-body)] text-neutral-600">
+        <div class="flex items-center justify-between text-[length:var(--text-body)] text-neutral-600" id="unit-price-row">
           <span>{t("schedule.price")}</span>
           <span id="order-unit-price">{session.data.price}</span>
+        </div>
+        {/* Kanban package: both courses with their dates and prices (filled
+            by the page script while the package is ticked). */}
+        <div id="package-lines" class="space-y-2 text-[length:var(--text-body)] text-neutral-600" hidden>
+          <div class="flex items-start justify-between gap-4">
+            <span class="min-w-0"><span id="package-own-name" class="block font-semibold text-ink"></span><span id="package-own-date" class="block text-[length:var(--text-caption)] text-neutral-500"></span></span>
+            <span id="package-own-price" class="shrink-0"></span>
+          </div>
+          <div class="flex items-start justify-between gap-4">
+            <span class="min-w-0"><span id="package-partner-name" class="block font-semibold text-ink"></span><span id="package-partner-date" class="block text-[length:var(--text-caption)] text-neutral-500"></span></span>
+            <span id="package-partner-price" class="shrink-0"></span>
+          </div>
         </div>
         <div class="mt-1 flex items-center justify-between text-[length:var(--text-body)] text-neutral-600">
           <span>{t("register.seats")}</span>
@@ -322,7 +343,7 @@ const scriptCopy = {
         </div>
         <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{t("register.pricesExclVat")}</p>
         {session.data.offer && (
-          <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{translateOffer(session.data.offer, locale)}</p>
+          <p id="session-offer-note" class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{translateOffer(session.data.offer, locale)}</p>
         )}
       </div>
 
@@ -380,7 +401,7 @@ const scriptCopy = {
     >
       <input type="hidden" name="form-name" value="waitlist" />
         <input type="hidden" name="course" value={course.data.name} />
-        <input type="hidden" name="session-date" value={formatSessionDate(session, course, "long", locale)} />
+        <input type="hidden" name="session-date" value={formatSessionDate(session, course, "long", locale, false)} />
         <input type="hidden" name="location" value={session.data.location} />
         <p class="hidden">
           <label>
@@ -474,7 +495,7 @@ const scriptCopy = {
           same signal; this survives a form rename). */}
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="course" value={course.data.name} />
-      <input type="hidden" name="session-date" value={formatSessionDate(session, course, "long", locale)} />
+      <input type="hidden" name="session-date" value={formatSessionDate(session, course, "long", locale, false)} />
       <input type="hidden" name="session-date-iso" value={session.data.date?.toISOString() ?? ""} />
       <input
         type="hidden"
@@ -750,7 +771,10 @@ const scriptCopy = {
         location: session.data.location,
         iso: session.data.date?.toISOString() ?? "",
         endIso: endIsoOf(session, course),
+        format: session.data.format,
+        label: `${ownFormatLabel}: ${ownFullDate}`,
       },
+      ownComesFirst,
       partner: packagePartner ? { code: packagePartner.data.code, name: packagePartner.data.name } : null,
       options: packageOptions,
       packageName: workshop.package.summaryName,
@@ -837,6 +861,26 @@ const scriptCopy = {
         location: hiddenLocation.value,
       }
     : null;
+  const packageLinesEl = document.getElementById("package-lines");
+  const unitPriceRowEl = document.getElementById("unit-price-row");
+  const sessionOfferNoteEl = document.getElementById("session-offer-note");
+  // The suggested second date: same format as this booking (online suggests
+  // online, Berlin suggests Berlin), the date after this one when the other
+  // course comes later in the pair (Kanban for Teams, then the advanced one),
+  // the date before it otherwise. Every listed date stays pickable.
+  function suggestedOptionId() {
+    if (!pkg.enabled || !pkg.options.length) return "";
+    const sameFormat = pkg.options.filter((o) => o.format === pkg.own.format);
+    const pools = sameFormat.length ? [sameFormat, pkg.options] : [pkg.options];
+    for (const pool of pools) {
+      const sorted = pool.slice().sort((a, b) => (a.iso < b.iso ? -1 : 1));
+      const hit = pkg.ownComesFirst
+        ? sorted.find((o) => o.iso > pkg.own.iso)
+        : sorted.filter((o) => o.iso < pkg.own.iso).pop();
+      if (hit) return hit.id;
+    }
+    return pkg.options[0].id;
+  }
   function activePackageOption() {
     if (!pkg.enabled || !pkgToggle || !pkgToggle.checked) return null;
     return pkg.options.find((o) => o.id === pkgSelect.value) ?? null;
@@ -869,6 +913,23 @@ const scriptCopy = {
     const perSeat = unitPrice + (option ? option.price : 0);
     unitPriceEl.textContent = option ? formatPrice(perSeat) : unitPriceDefault;
     syncPackageFields();
+
+    // Order summary: with the package ticked, list both courses with their
+    // dates and prices and hide the single-course price row and the 3-for-2
+    // note (one offer per booking).
+    if (packageLinesEl) {
+      packageLinesEl.hidden = !option;
+      unitPriceRowEl.hidden = Boolean(option);
+      if (sessionOfferNoteEl) sessionOfferNoteEl.hidden = Boolean(option);
+      if (option) {
+        document.getElementById("package-own-name").textContent = pkg.own.name;
+        document.getElementById("package-own-date").textContent = pkg.own.label;
+        document.getElementById("package-own-price").textContent = formatPrice(unitPrice);
+        document.getElementById("package-partner-name").textContent = pkg.partner.name;
+        document.getElementById("package-partner-date").textContent = option.label;
+        document.getElementById("package-partner-price").textContent = formatPrice(option.price);
+      }
+    }
 
     const grossSubtotal = seats * perSeat;
     orderSubtotalEl.textContent = formatPrice(grossSubtotal);
@@ -1011,6 +1072,7 @@ const scriptCopy = {
   if (pkgToggle) {
     pkgToggle.addEventListener("change", () => {
       pkgPicker.hidden = !pkgToggle.checked;
+      if (pkgToggle.checked) pkgSelect.value = suggestedOptionId() || pkgSelect.value;
       updateTotal(parseInt(seatsSelect.value, 10));
     });
     pkgSelect.addEventListener("change", () => updateTotal(parseInt(seatsSelect.value, 10)));

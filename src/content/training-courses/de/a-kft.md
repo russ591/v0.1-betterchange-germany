@@ -5,7 +5,7 @@ name: 'Advanced Kanban for Teams (A-KFT)'
 code: A-KFT
 category: de/kanban
 level: Advanced
-durationText: "2 Tage ·\_4 x ½ Tage"
+durationText: "2 Tage in Berlin oder 4 halbe Tage online"
 durationDays: 2
 certification: Teilnahmezertifikat von Better Change
 certificateLine: Teilnahmezertifikat von Better Change

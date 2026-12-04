@@ -25,6 +25,8 @@ export interface TeamEnquiryCopy {
   placeholder: string;
   suggestions: string[];
   qCourse: string;
+  qWhere: string;
+  where: string[];
   notSure: string;
   name: string;
   email: string;
@@ -40,6 +42,7 @@ export interface TeamEnquiryCopy {
     today: string;
     challenge: string;
     workshop: string;
+    where: string;
   };
 }
 
@@ -60,10 +63,12 @@ const en: TeamEnquiryCopy = {
   placeholder: "For example: too much started and not enough finished.",
   suggestions: ["Too much in progress", "Unpredictable delivery", "Urgent work jumps the queue", "Blockers and dependencies"],
   qCourse: "Which workshop sounds closer?",
+  qWhere: "Where would you like it?",
+  where: ["At our office", "Online", "Not sure yet"],
   notSure: "Not sure yet",
   name: "Your name",
   email: "Email",
-  previewHeading: "What Russ would receive",
+  previewHeading: "What we'll receive",
   notSaid: "not said",
   consent: "I agree to my data being used to respond to this enquiry, in line with the [privacy policy](privacy).",
   send: "Send enquiry",
@@ -74,6 +79,7 @@ const en: TeamEnquiryCopy = {
     today: "Working today",
     challenge: "Getting in the way",
     workshop: "Workshop",
+    where: "Where",
   },
 };
 
@@ -99,10 +105,12 @@ const de: TeamEnquiryCopy = {
     "Blockaden und Abhängigkeiten",
   ],
   qCourse: "Welcher Workshop passt eher?",
+  qWhere: "Wo soll der Workshop stattfinden?",
+  where: ["Bei uns vor Ort", "Online", "Noch offen"],
   notSure: "Noch unklar",
   name: "Name",
   email: "E-Mail",
-  previewHeading: "Das kommt bei Russ an",
+  previewHeading: "Das kommt bei uns an",
   notSaid: "keine Angabe",
   consent: "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Beantwortung dieser Anfrage verwendet werden.",
   send: "Anfrage senden",
@@ -113,6 +121,7 @@ const de: TeamEnquiryCopy = {
     today: "Arbeitsweise heute",
     challenge: "Was im Weg steht",
     workshop: "Workshop",
+    where: "Ort",
   },
 };
 

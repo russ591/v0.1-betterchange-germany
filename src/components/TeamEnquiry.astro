@@ -22,8 +22,15 @@ interface Props {
   body: string;
   buttonLabel: string;
   workshops: { id: string; name: string }[];
+  // "card" (default): the green card with its own button, on the hub.
+  // "panel": only the collapsed form, opened in place by any
+  // [data-team-trigger] element on the page (the course pages' "Talk to us"
+  // buttons), with `preselect` (a workshop id) chosen.
+  variant?: "card" | "panel";
+  preselect?: string;
 }
-const { heading, body, buttonLabel, workshops } = Astro.props;
+const { heading, body, buttonLabel, workshops, variant = "card", preselect } = Astro.props;
+const isPanel = variant === "panel";
 const locale = resolveLocale(Astro.currentLocale);
 const copy = getTeamEnquiryCopy(locale);
 const prefix = locale === "de" ? "/de" : "";
@@ -36,8 +43,8 @@ const field =
   "mt-1 w-full rounded-[var(--radius-control)] border border-neutral-300 bg-surface px-4 py-2.5";
 ---
 
-<div id="for-your-team" class="team-enquiry scroll-mt-24 overflow-hidden rounded-[var(--radius-card)] border border-lime bg-lime text-ink shadow-card" data-workshops={JSON.stringify(workshops.map((w) => w.id))}>
-  <div class="grid md:grid-cols-[1.1fr_1fr]">
+<div id="for-your-team" class:list={["team-enquiry scroll-mt-24 overflow-hidden rounded-[var(--radius-card)] border border-lime text-ink shadow-card", isPanel ? "bg-surface" : "bg-lime"]} data-workshops={JSON.stringify(workshops.map((w) => w.id))} data-preselect={preselect} data-variant={variant}>
+  {!isPanel && (<div class="grid md:grid-cols-[1.1fr_1fr]">
     <div class="flex flex-col items-start gap-4 p-6 sm:p-8">
       <h2 class="text-[length:var(--text-h3)] leading-[var(--text-h3--line-height)]">{heading}</h2>
       <p class="text-[length:var(--text-body)]">{body}</p>
@@ -74,11 +81,17 @@ const field =
         }
       </svg>
     </div>
-  </div>
+  </div>)}
 
   <div class="team-slide grid grid-rows-[0fr] transition-[grid-template-rows] duration-300 motion-reduce:transition-none" id="team-panel">
     <div class="min-h-0 overflow-hidden">
-      <div class="border-t border-ink/20 bg-surface">
+      <div class:list={[!isPanel && "border-t border-ink/20", "bg-surface"]}>
+        {isPanel && (
+          <div class="flex items-start justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-8">
+            <h2 class="text-[length:var(--text-h4)]">{heading}</h2>
+            <button type="button" class="team-close cursor-pointer text-[length:var(--text-small)] font-semibold underline">{copy.close}</button>
+          </div>
+        )}
         <form
           name={formName}
           method="POST"
@@ -126,6 +139,13 @@ const field =
             <div class="mt-2 flex flex-wrap gap-2">
               {workshops.map((w) => <label class={chip}><input type="radio" name="workshop" value={w.name} data-course-id={w.id} class="sr-only" />{w.name}</label>)}
               <label class={chip}><input type="radio" name="workshop" value={copy.notSure} class="sr-only" />{copy.notSure}</label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="font-semibold">{copy.qWhere}</legend>
+            <div class="mt-2 flex flex-wrap gap-2">
+              {copy.where.map((o) => <label class={chip}><input type="radio" name="where" value={o} class="sr-only" />{o}</label>)}
             </div>
           </fieldset>
 
@@ -177,8 +197,10 @@ const field =
 
     function setOpen(open, scroll) {
       root.setAttribute("data-open", open ? "true" : "false");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      label.textContent = open ? toggle.getAttribute("data-close-label") : toggle.getAttribute("data-open-label");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        label.textContent = open ? toggle.getAttribute("data-close-label") : toggle.getAttribute("data-open-label");
+      }
       if (open) panel.removeAttribute("inert");
       else panel.setAttribute("inert", "");
       if (open && scroll) {
@@ -188,9 +210,11 @@ const field =
       }
     }
     setOpen(false);
-    toggle.addEventListener("click", function () {
+    if (toggle) toggle.addEventListener("click", function () {
       setOpen(root.getAttribute("data-open") !== "true", true);
     });
+    var closeBtn = root.querySelector(".team-close");
+    if (closeBtn) closeBtn.addEventListener("click", function () { setOpen(false, false); });
 
     function checked(name) {
       return Array.prototype.map.call(form.querySelectorAll('input[name="' + name + '"]:checked'), function (i) { return i.value; }).join(", ");
@@ -203,6 +227,7 @@ const field =
         labels.today + ": " + (checked("working-today") || notSaid),
         labels.challenge + ": " + (ch || notSaid),
         labels.workshop + ": " + (checked("workshop") || notSaid),
+        labels.where + ": " + (checked("where") || notSaid),
       ];
       return lines.join("\n");
     }
@@ -238,6 +263,22 @@ const field =
       });
     });
     form.addEventListener("submit", update);
+
+    // Any [data-team-trigger] (a course page's "Talk to us" button) opens the
+    // form in place with that course chosen; its href stays as the no-JS
+    // fallback (the hub, with ?course=<id>).
+    function choose(id) {
+      var pick = id && form.querySelector('input[data-course-id="' + String(id).replace(/[^a-z0-9-]/gi, "") + '"]');
+      if (pick) { pick.checked = true; update(); }
+    }
+    document.querySelectorAll("[data-team-trigger]").forEach(function (t) {
+      t.addEventListener("click", function (e) {
+        e.preventDefault();
+        choose(t.getAttribute("data-team-trigger") || root.getAttribute("data-preselect"));
+        setOpen(true, false);
+        setTimeout(function () { root.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+      });
+    });
 
     // "Talk to us" on a course page links here with ?course=<id>, or #for-your-team.
     try {

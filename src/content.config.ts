@@ -32,6 +32,10 @@ const trainingCategory = defineCollection({
     // next Berlin dates for the category (computed, never listed here).
     berlinHeading: z.string().optional(),
     berlinBody: z.string().optional(),
+    // The Kanban hub turns the card into "Public workshops": its own eyebrow,
+    // and the next-dates list also takes online sessions (with a format pill).
+    publicEyebrow: z.string().optional(),
+    publicIncludeOnline: z.boolean().default(false),
     // Optional "For your team" card beside the "In Berlin" card: heading,
     // paragraph and button label (the button goes to the contact page).
     teamHeading: z.string().optional(),
@@ -117,6 +121,12 @@ const trainingSchedule = defineCollection({
   schema: z.object({
     course: reference("training-courses"),
     date: z.coerce.date().optional(), // absent for self-paced (start anytime)
+    // Last day of a live-online session spread over several half days, and
+    // its daily times ("9:00-13:00", Berlin time). With both set the date
+    // reads "6-9 September 2027 · four half days, 9:00-13:00" everywhere
+    // (formatSessionDate); without them it stays "Starts <date>".
+    endDate: z.coerce.date().optional(),
+    times: z.string().optional(),
     format: z.enum(["in-person", "live-online", "self-paced"]),
     location: z.string(),
     // Multiple trainers can co-teach a session (several of the
@@ -396,7 +406,15 @@ const trainingHubPage = defineCollection({
     feedbackHeading: z.string(),
     feedbackIntro: z.string(),
     testimonials: z.array(
-      z.object({ quote: z.string(), role: z.string(), location: z.string(), course: z.string(), format: z.string() })
+      z.object({
+        quote: z.string(),
+        role: z.string(),
+        location: z.string(),
+        course: z.string(),
+        format: z.string(),
+        // Also shown on that course's page (a course id such as "kft").
+        showOnCourse: z.string().optional(),
+      })
     ),
     ratingValue: z.string(),
     ratingLabel: z.string(),
@@ -502,7 +520,19 @@ const courseFaqs = defineCollection({
   schema: z.object({
     heading: z.string(),
     general: z.array(faqQuestion),
-    families: z.array(z.object({ id: z.string(), courses: z.array(z.string()), questions: z.array(faqQuestion) })),
+    families: z.array(
+      z.object({
+        id: z.string(),
+        courses: z.array(z.string()),
+        questions: z.array(faqQuestion),
+        // Optional two-group layout (the Kanban workshops): the ids in
+        // `workshopIds`, in that order, go under `workshopHeading`; every
+        // other shown question follows under `bookingHeading` in its data order.
+        groups: z
+          .object({ workshopHeading: z.string(), bookingHeading: z.string(), workshopIds: z.array(z.string()) })
+          .optional(),
+      })
+    ),
     partnerNote: z.string(),
   }),
 });

@@ -12,6 +12,10 @@ import CTABanner from "@/components/CTABanner.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { certificationLogos } from "@/data/certifications";
 import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
+import TeamEnquiry from "@/components/TeamEnquiry.astro";
+import WorkshopTrainer from "@/components/WorkshopTrainer.astro";
+import { getCollection, getEntry } from "astro:content";
+import { localeOfId } from "@/lib/i18n";
 import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
 import { getBackgroundPhoto } from "@/data/workshopPhotos";
 import CourseBadge from "@/components/CourseBadge.astro";
@@ -30,7 +34,7 @@ import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import type { TrainerEntry } from "@/lib/trainers";
 import { nextAvailableSession } from "@/lib/nextSession";
-import { getWorkshopCopy } from "@/data/workshopCopy";
+import { getWorkshopCopy, getWhereNext } from "@/data/workshopCopy";
 
 interface Props {
   course: CollectionEntry<"training-courses">;
@@ -108,9 +112,33 @@ const scheduledFormats = new Set(upcoming.map((s) => s.data.format));
 const isWorkshop = course.data.workshop;
 const howBg = course.data.howPhoto ? getBackgroundPhoto(course.data.howPhoto) : undefined;
 const workshop = getWorkshopCopy(locale);
+const whereNext = isWorkshop ? getWhereNext(baseSlug(course.id), locale) : undefined;
+let whereNextHref = "";
+if (whereNext) {
+  const target = (await getCollection("training-courses", (c) => localeOfId(c.id) === locale)).find((c) => baseSlug(c.id) === whereNext.courseId);
+  if (target) {
+    whereNextHref = withSlash(`${prefix}/training/${whereNext.categoryId}/${toPathSegment(target.data.urlSlug ?? baseSlug(target.id))}`);
+  }
+}
+const howTitles = isWorkshop ? workshop.howTitles[baseSlug(course.id)] : undefined;
+// The words "Flight Level 2 Design" in the how-it-runs text link to that
+// course's page (the same target as the "Where next" button).
+const linkPhrase = (text: string): (string | { text: string; href: string })[] => {
+  const phrase = "Flight Level 2 Design";
+  if (!whereNextHref || !text.includes(phrase)) return [text];
+  const [before, ...rest] = text.split(phrase);
+  return [before, { text: phrase, href: whereNextHref }, rest.join(phrase)];
+};
+const kanbanTestimonial = isWorkshop
+  ? (await getEntry("training-hub-page", locale))?.data.testimonials.find((x) => x.showOnCourse === baseSlug(course.id))
+  : undefined;
+const enquiryWorkshops = isWorkshop
+  ? (await getCollection("training-courses", (c) => c.data.workshop && c.data.category.id === course.data.category.id && localeOfId(c.id) === locale))
+      .sort((a, b) => (a.data.sortOrder ?? 99) - (b.data.sortOrder ?? 99))
+      .map((c) => ({ id: baseSlug(c.id), name: c.data.name }))
+  : [];
 const firstDated = (format: "in-person" | "live-online") =>
   upcoming.find((s) => s.data.format === format && s.data.date && !s.data.isExternal);
-const longDate = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
 const berlinSession = firstDated("in-person");
 const onlineSession = firstDated("live-online");
 const publicLines: string[] = [];
@@ -119,12 +147,8 @@ if (berlinSession) {
   publicLines.push(locale === "de" ? `${workshop.publicCard.inPerson} (${date})` : `${workshop.publicCard.inPerson}, ${date}`);
 }
 if (onlineSession) {
-  const start = longDate.format(onlineSession.data.date!);
-  publicLines.push(
-    locale === "de"
-      ? `${workshop.publicCard.liveOnline} (${workshop.publicCard.starting} ${start})`
-      : `${workshop.publicCard.liveOnline}, ${workshop.publicCard.starting} ${start}`
-  );
+  const date = formatSessionDate(onlineSession, course, "long", locale);
+  publicLines.push(locale === "de" ? `${workshop.publicCard.liveOnline} (${date})` : `${workshop.publicCard.liveOnline}, ${date}`);
 }
 // Talk to us opens the "For your team" enquiry panel on the Kanban hub with
 // this workshop already chosen (?course=<id>).
@@ -146,7 +170,7 @@ const headings = course.data.headings;
       <div class="mb-10">
         <div class="flex items-start gap-5">
           {ownBadge && (
-            <CourseBadge code={ownBadge.code} level={ownBadge.level} size={96} label={`${course.data.name} badge`} class="hidden sm:block" />
+            <CourseBadge code={ownBadge.code} level={ownBadge.level} size={96} label={`${course.data.name} badge`} class="h-14 w-14 shrink-0 sm:h-24 sm:w-24" />
           )}
           <div class="min-w-0">
             <p class="eyebrow">{category.data.name} &middot; {course.data.code}</p>
@@ -175,11 +199,22 @@ const headings = course.data.headings;
             <p class="text-[length:var(--text-small)] text-neutral-600">{workshop.teamCard.body}</p>
             <a
               href={contactHref}
+              data-team-trigger={baseSlug(course.id)}
               class="mt-auto inline-flex w-fit items-center justify-center gap-1.5 rounded-[var(--radius-control)] border border-ink px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-lime/20"
             >
               {workshop.teamCard.button} <span aria-hidden="true">→</span>
             </a>
           </div>
+        </div>
+        <div class="has-[[data-open=true]]:mt-5">
+          <TeamEnquiry
+            variant="panel"
+            heading={workshop.teamCard.heading}
+            body={workshop.teamCard.body}
+            buttonLabel={workshop.teamCard.button}
+            workshops={enquiryWorkshops}
+            preselect={baseSlug(course.id)}
+          />
         </div>
       </div>
     )
@@ -272,7 +307,7 @@ const headings = course.data.headings;
           </div>
         )
       }
-      {isWorkshop && ownBadge && <div class="mt-7"><WorkshopIllustration kind={ownBadge.level === 1 ? "board" : "forecast"} locale={locale} /></div>}
+      {isWorkshop && ownBadge && ownBadge.level === 1 && <div class="mt-7"><WorkshopIllustration kind="board" locale={locale} /></div>}
     </div>
 
     <div class="min-w-0 md:sticky md:top-24" id="ways-to-join">
@@ -407,9 +442,41 @@ const headings = course.data.headings;
           <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-surface from-30% to-transparent"></div>
         </>
       )}
-      <div class="max-w-3xl space-y-5 text-[length:var(--text-body)] text-neutral-600">
-        {course.data.howItRuns.map((paragraph) => <p>{paragraph}</p>)}
-      </div>
+      {isWorkshop && howTitles ? (
+        <>
+          <div class="grid gap-5 md:grid-cols-2">
+            {course.data.howItRuns.slice(0, 2).map((paragraph, i) => (
+              <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-7">
+                <h3 class="text-[length:var(--text-h4)]">{howTitles[i]}</h3>
+                <p class="mt-3 text-[length:var(--text-small)] leading-relaxed text-neutral-600">
+                  {linkPhrase(paragraph).map((part) =>
+                    typeof part === "string" ? part : <a href={part.href} class="font-semibold text-ink underline">{part.text}</a>
+                  )}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p class="mt-5 text-[length:var(--text-small)] font-semibold text-ink">{workshop.howTimes}</p>
+        </>
+      ) : (
+        <div class="max-w-3xl space-y-5 text-[length:var(--text-body)] text-neutral-600">
+          {course.data.howItRuns.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      )}
+    </Section>
+  )
+}
+
+{
+  kanbanTestimonial && (
+    <Section class="!py-10 sm:!py-12">
+      <figure class="max-w-3xl rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-8">
+        <blockquote class="text-[length:var(--text-h4)] leading-snug text-ink">"{kanbanTestimonial.quote}"</blockquote>
+        <figcaption class="mt-4 text-[length:var(--text-small)] text-neutral-600">
+          <span class="font-semibold text-ink">{kanbanTestimonial.role}, {kanbanTestimonial.location}</span>
+          <span class="text-neutral-500"> · {kanbanTestimonial.course} · {kanbanTestimonial.format}</span>
+        </figcaption>
+      </figure>
     </Section>
   )
 }
@@ -445,6 +512,7 @@ const headings = course.data.headings;
   </div>
 </Section>
 
+{!isWorkshop && (
 <Section
   eyebrow={t("course.howToTake")}
   heading={course.data.formats.length > 1 ? t("course.chooseFormat") : t("course.howThisRuns")}
@@ -613,6 +681,7 @@ const headings = course.data.headings;
     )
   }
 </Section>
+)}
 
 {
   isWorkshop && (
@@ -620,6 +689,7 @@ const headings = course.data.headings;
       <p class="max-w-3xl text-[length:var(--text-body)] text-neutral-600">{workshop.whyBody}</p>
       <a
         href={contactHref}
+        data-team-trigger={baseSlug(course.id)}
         class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
       >
         {workshop.teamCard.button} <span aria-hidden="true">→</span>
@@ -628,23 +698,38 @@ const headings = course.data.headings;
   )
 }
 
+{isWorkshop && <WorkshopTrainer />}
+
 <CourseFaq course={course} category={category} upcoming={upcoming} />
 
 {
-  relatedCourses.length > 0 && (
-    <Section eyebrow={t("course.relatedCourses")} class="border-t border-neutral-200">
-      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {relatedCourses.map((related) => (
-          <CourseCard course={related} categorySlug={categorySlug} />
-        ))}
-      </div>
+  isWorkshop && whereNext && whereNextHref ? (
+    <Section class="border-t border-neutral-200" heading={whereNext.heading}>
+      <p class="max-w-3xl text-[length:var(--text-body)] text-neutral-600">{whereNext.body}</p>
+      <a
+        href={whereNextHref}
+        class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
+      >
+        {whereNext.button} <span aria-hidden="true">→</span>
+      </a>
     </Section>
+  ) : (
+    <>
+      {relatedCourses.length > 0 && (
+        <Section eyebrow={t("course.relatedCourses")} class="border-t border-neutral-200">
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {relatedCourses.map((related) => (
+              <CourseCard course={related} categorySlug={categorySlug} />
+            ))}
+          </div>
+        </Section>
+      )}
+      <CTABanner
+        tone="light"
+        heading={`${t("cta.moreCoursesInPrefix")} ${category.data.name}`}
+        ctaLabel={t("cta.viewDiscipline")}
+        ctaHref={withSlash(`${prefix}/training/${categorySlug}`)}
+      />
+    </>
   )
 }
-
-<CTABanner
-  tone="light"
-  heading={`${t("cta.moreCoursesInPrefix")} ${category.data.name}`}
-  ctaLabel={t("cta.viewDiscipline")}
-  ctaHref={withSlash(`${prefix}/training/${categorySlug}`)}
-/>

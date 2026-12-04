@@ -21,32 +21,53 @@ const formatters: Record<Locale, Record<"long" | "short", Intl.DateTimeFormat>> 
 // spread across weeks, so a computed end date would be wrong there; it
 // gets a "Starts .../Beginn: ..." label instead, paired with the course's
 // own durationText (e.g. "4 x ½ days") wherever that's already shown.
+const NUMBER_WORDS: Record<Locale, string[]> = {
+  en: ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+  de: ["", "ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn"],
+};
+const EN_DASH = "\u2013";
+
+// `withTimes` (default true) adds the " · four half days, 9:00-13:00" tail to
+// a live-online range; the hidden booking fields pass false so the emails and
+// invoice carry the plain range.
 export function formatSessionDate(
   session: CollectionEntry<"training-schedules">,
   course: CollectionEntry<"training-courses">,
   monthStyle: "long" | "short" = "long",
-  locale: Locale = "en"
+  locale: Locale = "en",
+  withTimes = true
 ): string {
-  const { date, format } = session.data;
+  const { date, format, endDate, times } = session.data;
   const formatter = formatters[locale][monthStyle];
   if (!date) return locale === "de" ? "Jederzeit verfügbar" : "Start anytime";
 
-  if (format === "in-person" && course.data.durationDays > 1) {
-    const end = new Date(date.getTime() + (course.data.durationDays - 1) * 86_400_000);
-    // Intl's own formatRange() renders an en-dash ("17 – 18 November
-    // 2026"); build the plain-hyphen form by hand instead.
+  const range = (end: Date): string => {
     const sameMonthAndYear = date.getMonth() === end.getMonth() && date.getFullYear() === end.getFullYear();
     if (sameMonthAndYear) {
       // A day-only Intl format doesn't add German's trailing period on its
-      // own (unlike the full "long"/"short" formats above), so add it here.
+      // own (unlike the full "long"/"short" formats), so add it here.
       const dayOnly = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-GB", { day: "numeric" }).format(date);
       const dayLabel = locale === "de" ? `${dayOnly}.` : dayOnly;
-      return `${dayLabel}-${formatter.format(end)}`;
+      return `${dayLabel}${EN_DASH}${formatter.format(end)}`;
     }
-    return `${formatter.format(date)} - ${formatter.format(end)}`;
+    return `${formatter.format(date)} ${EN_DASH} ${formatter.format(end)}`;
+  };
+
+  if (format === "in-person" && course.data.durationDays > 1) {
+    return range(new Date(date.getTime() + (course.data.durationDays - 1) * 86_400_000));
   }
 
   if (format === "live-online") {
+    if (endDate) {
+      const plain = range(endDate);
+      if (!withTimes || !times) return plain;
+      const days = Math.round((endDate.getTime() - date.getTime()) / 86_400_000) + 1;
+      const count = NUMBER_WORDS[locale][days] || String(days);
+      const timeText = times.replace("-", EN_DASH);
+      return locale === "de"
+        ? `${plain} · ${count} halbe Tage, ${timeText} Uhr`
+        : `${plain} · ${count} half days, ${timeText}`;
+    }
     return locale === "de" ? `Beginn: ${formatter.format(date)}` : `Starts ${formatter.format(date)}`;
   }
 

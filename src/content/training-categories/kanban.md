@@ -6,8 +6,10 @@ order: 2
 metaTitle: "Kanban Training in Berlin and Online"
 metaDescription: "Hands-on Kanban workshops in English, in Berlin or live online: learn how work flows, then build your own team's Kanban system. Public or in-house."
 heading: "Kanban training workshops in Berlin and online"
-berlinHeading: "Kanban workshops in Berlin"
-berlinBody: "Both workshops run over two full days in Berlin, usually 9:00 to 17:00, in English, for up to 12 people. Book both and the Kanban package saves you 20 %."
+berlinHeading: "Public workshops in Berlin and online"
+publicEyebrow: "Public workshops"
+publicIncludeOnline: true
+berlinBody: "In Berlin, both workshops run over two full days, usually 9:00 to 17:00. Online, they run over four half days, 9:00 to 13:00 Berlin time. Always in English, for up to 12 people. Book both and the Kanban package saves you 20 %."
 teamHeading: "For your team"
 teamBody: "Your team builds its real system on its real work, with the people who'll use it taking part, at your office or online. One team or several at once, up to 12 people, price on request."
 teamButton: "Talk to us"

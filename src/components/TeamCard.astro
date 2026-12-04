@@ -9,9 +9,11 @@ import { resolveLocale, withSlash } from "@/i18n/utils";
 interface Props {
   profile: CollectionEntry<"coach-profiles">;
   density?: "compact" | "full";
+  // Replaces the profile's role text on this card (the Kanban hub shows "Trainer & Coach").
+  roleOverride?: string;
 }
 
-const { profile, density = "full" } = Astro.props;
+const { profile, density = "full", roleOverride } = Astro.props;
 const { name, role, country, languages, hasFullProfile, photo, linkedinUrl } = profile.data;
 const locale = resolveLocale(Astro.currentLocale);
 const prefix = locale === "de" ? "/de" : "";
@@ -75,7 +77,7 @@ const cardClass = `rounded-[var(--radius-card)] border border-neutral-200 bg-sur
   }
   <div>
     <p class="font-semibold">{name}</p>
-    <p class="text-[length:var(--text-small)] text-neutral-600">{role}</p>
+    <p class="text-[length:var(--text-small)] text-neutral-600">{roleOverride ?? role}</p>
     <p class="text-[length:var(--text-caption)] text-neutral-500">
       {country} · {languages.join(", ")}
     </p>
