@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-04, trainer notes per category in draft (PR #99); Kanban for Teams merged (PR #98, with workshop photos, the usability fixes and Russ's review follow-ups); content project parked, after PR #95 (fix for the Lexware lookup in the withdrawal notification), following #91 (withdrawal follow-ups), #93, #92 and #89 (legal fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-04, named Kanban testimonials and sitemap/noindex tidy-up in draft (PR #100 pending); trainer notes per category in draft (PR #99); Kanban for Teams merged (PR #98, with workshop photos, the usability fixes and Russ's review follow-ups); content project parked, after PR #95 (fix for the Lexware lookup in the withdrawal notification), following #91 (withdrawal follow-ups), #93, #92 and #89 (legal fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
@@ -17,6 +17,7 @@ Last updated: 2026-12-04, trainer notes per category in draft (PR #99); Kanban f
 
 ## In progress
 
+- **Named Kanban testimonials and search tidy-up (draft PR, awaiting Russ):** six named LinkedIn quotes (three each on the KFT page, the A-KFT page and the Kanban hub, EN and DE, quotes stay English; data in `training-hub-page` `testimonials` with `name`, `href`, `placements`; the overview keeps its anonymous quotes; no review or rating markup). The eight old KMP booking pages and the four thank-you pages are out of the sitemap; the thank-you pages are `noindex`.
 - **Content project:** parked (4 Dec). `content-project` and its draft PR #82 stay untouched and open; all new work, content included, goes from `main` to `main`. If revived, the branch is caught up with `main` once, then (`docs/content-project.md`).
 - **To check on Netlify (no access from here):** a withdrawal test against the real Lexware account (once with the test invoice number plus the booking email, once with the email only) after #95; the lookup's requests are now checked against Lexware's docs, and `LEXWARE_APP_BASE_URL` in `lexware-lookup.js` is the documented app.lexware.de, still to be confirmed against the address Russ sees; `node scripts/check-live-redirects.mjs <url>`; one contact-form test (its thank-you redirect changed); Rich Results Test on a Kanban and a Flight Levels page.
 - **Waiting on Russ:** lawyer review of the new AGB; whether and how prices are shown with or without MwSt. (separate decision); saved pages, theme and plugin list for the .com site switcher.

@@ -156,6 +156,9 @@ export const en = {
   "training.noSessionsForDisciplineSuffix": "sessions are currently scheduled.",
 
   "course.whoFor": "Who is this course for?",
+  "testimonials.heading": "What participants say",
+  "testimonials.readPost": "Read the post on LinkedIn",
+  "testimonials.readRecommendation": "Read the recommendation on LinkedIn",
   "course.whatLearn": "What you'll learn",
   "course.howToTake": "How to take this course",
   "course.chooseFormat": "Choose the format that fits you",
@@ -469,6 +472,9 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "training.nextScheduledSessions": "Nächste Termine",
 
   "course.whoFor": "Für wen ist dieser Kurs geeignet?",
+  "testimonials.heading": "Stimmen von Teilnehmenden",
+  "testimonials.readPost": "Beitrag auf LinkedIn lesen",
+  "testimonials.readRecommendation": "Empfehlung auf LinkedIn lesen",
   "course.whatLearn": "Lerninhalte",
   "course.howToTake": "Kursformate",
   "course.chooseFormat": "Das passende Format wählen",

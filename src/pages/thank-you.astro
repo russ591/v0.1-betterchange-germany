@@ -6,6 +6,6 @@ import ThankYouPageContent from "@/components/pages/ThankYouPageContent.astro";
 const copy = (await getEntry("thank-you-page", "en"))!.data;
 ---
 
-<BaseLayout title="Thank you" description={copy.metaDescription} translations={{ en: "/thank-you", de: "/de/thank-you" }}>
+<BaseLayout noindex title="Thank you" description={copy.metaDescription} translations={{ en: "/thank-you", de: "/de/thank-you" }}>
   <ThankYouPageContent copy={copy} />
 </BaseLayout>
