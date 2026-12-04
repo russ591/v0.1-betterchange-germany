@@ -36,8 +36,9 @@ export function onlineDetail(session: CollectionEntry<"training-schedules">, loc
   const days = Math.round((endDate.getTime() - date.getTime()) / 86_400_000) + 1;
   const word = NUMBER_WORDS[locale][days] || String(days);
   const count = word.charAt(0).toUpperCase() + word.slice(1);
-  const timeText = times.replace("-", EN_DASH);
-  return locale === "de" ? `${count} halbe Tage, ${timeText} Uhr` : `${count} half days, ${timeText}`;
+  // Word joiners and a no-break space keep "9:00–13:00 Uhr" on one line.
+  const timeText = times.replace("-", `\u2060${EN_DASH}\u2060`);
+  return locale === "de" ? `${count} halbe Tage, ${timeText}\u00A0Uhr` : `${count} half days, ${timeText}`;
 }
 
 // `withTimes` (default true) adds the " · four half days, 9:00-13:00" tail to

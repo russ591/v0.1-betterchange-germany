@@ -1,6 +1,6 @@
 ---
 name: ICAgile Agile Coaching Professional (ICP-ACC)
-code: ICPACC
+code: ICP-ACC
 urlSlug: "icagile-agile-coaching-professional-(icp-acc)"
 category: coaching
 level: Advanced

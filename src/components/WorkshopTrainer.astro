@@ -36,7 +36,7 @@ const href = profile ? withSlash(`${prefix}/about/${toPathSegment(profile.data.u
           <p class="text-[length:var(--text-small)] text-neutral-600">{copy.trainerRole}</p>
           <p class="mt-3 text-[length:var(--text-body)] text-neutral-600">{bio}</p>
           <a href={href} class="mt-4 inline-block text-[length:var(--text-small)] font-semibold text-ink">
-            {copy.profileLink} <span aria-hidden="true">→</span>
+            {copy.profileLink}{" "}<span aria-hidden="true">→</span>
           </a>
         </div>
       </div>

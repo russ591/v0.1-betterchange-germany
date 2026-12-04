@@ -287,7 +287,7 @@ const courseDates = (id: string) =>
                         {courseDates(course.id).map(({ session }) => (
                           <li>
                             {formatSessionDate(session, course, "long", locale, false)}
-                            {session.data.format === "live-online" && ` (${t("badge.liveOnline")})`}
+                            {session.data.format === "live-online" && ` (${t("badge.liveOnline")})`}{session.data.format === "in-person" && ` (${t("badge.inPerson")})`}
                             {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] text-neutral-500">{onlineDetail(session, locale)}</span>}
                           </li>
                         ))}

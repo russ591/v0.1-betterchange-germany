@@ -20,7 +20,9 @@ const { code, level, size, small = false, label, class: className } = Astro.prop
 
 const INK = "#0a0a0a";
 const LIME = "#9aff5b";
-const id = `bc-${code.toLowerCase().replace(/[^a-z0-9]/g, "")}-${small ? "s" : "l"}`;
+// Unique per instance: a repeated id (the hidden mobile menu comes first in
+// the DOM) makes Chrome resolve every clip-path to the first, display:none copy.
+const id = `bc-${code.toLowerCase().replace(/[^a-z0-9]/g, "")}-${small ? "s" : "l"}-${Math.random().toString(36).slice(2, 8)}`;
 const wide = code.length > 4;
 const fontSize = (small ? 74 : 50) - (wide ? 12 : 0);
 const textLength = wide ? 108 : 92;

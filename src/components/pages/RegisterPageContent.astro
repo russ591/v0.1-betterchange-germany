@@ -686,7 +686,7 @@ const scriptCopy = {
               <>
                 <label class="mt-3 flex cursor-pointer items-center gap-2 text-[length:var(--text-small)] font-medium">
                   <input type="checkbox" id="package-toggle" class="h-4 w-4" />
-                  {workshop.package.tick}: <CourseName name={packagePartner.data.name} />
+                  <span>{workshop.package.tick}: <CourseName name={packagePartner.data.name} /></span>
                 </label>
                 <div id="package-picker" class="mt-3" hidden>
                   <label for="package-session" class="block text-[length:var(--text-small)] font-medium">

@@ -9,4 +9,4 @@ const { name } = Astro.props;
 const match = name.match(/^(.*?)\s*(\([^)]*\))$/);
 ---
 
-{match ? <>{match[1]}{" "}<span class="whitespace-nowrap">{match[2]}</span></> : name}
+<span>{match ? <>{match[1]}{" "}<span class="whitespace-nowrap">{match[2]}</span></> : name}</span>
