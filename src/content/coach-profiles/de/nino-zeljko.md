@@ -27,4 +27,6 @@ backgroundAndExpertise: |-
 approach: |-
   Nino verbindet praktische Erfahrung in agilen Teams mit Coaching, Facilitation, Training und Beratung, und bewegt sich flüssig zwischen organisatorischer Verbesserung, Führungsunterstützung und Teamentwicklung. Er ist Gründer von 3F Agile Consulting, Teil des Better-Change-Kollektivs, und Certified Scrum Trainer® (CST®).
 displayOrder: 10
+trainingNotes:
+  scrum: "Nino ist Certified Scrum Trainer und Gründer von 3F Agile Consulting. In mehr als zwölf Jahren hat er mit über 50 Teams in IT, Banken, Telekommunikation, Pharma und weiteren Branchen gearbeitet und mehr als 100 Trainings und Workshops für über 1.000 Menschen gegeben."
 ---

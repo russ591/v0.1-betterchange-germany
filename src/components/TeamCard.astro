@@ -11,9 +11,11 @@ interface Props {
   density?: "compact" | "full";
   // Replaces the profile's role text on this card (the Kanban hub shows "Trainer & Coach").
   roleOverride?: string;
+  // The trainer's note for the hub's category (display copy), under the role line.
+  note?: string;
 }
 
-const { profile, density = "full", roleOverride } = Astro.props;
+const { profile, density = "full", roleOverride, note } = Astro.props;
 const { name, role, country, languages, hasFullProfile, photo, linkedinUrl } = profile.data;
 const locale = resolveLocale(Astro.currentLocale);
 const prefix = locale === "de" ? "/de" : "";
@@ -78,6 +80,7 @@ const cardClass = `rounded-[var(--radius-card)] border border-neutral-200 bg-sur
   <div>
     <p class="font-semibold">{name}</p>
     <p class="text-[length:var(--text-small)] text-neutral-600">{roleOverride ?? role}</p>
+    {note && <p class="mt-2 text-[length:var(--text-small)] leading-relaxed text-neutral-600">{note}</p>}
     <p class="text-[length:var(--text-caption)] text-neutral-500">
       {country} · {languages.join(", ")}
     </p>

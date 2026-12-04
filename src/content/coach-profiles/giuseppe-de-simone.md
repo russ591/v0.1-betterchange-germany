@@ -24,4 +24,7 @@ specialities:
   - Leadership
   - Change Management
 displayOrder: 5
+trainingNotes:
+  leadership: "Giuseppe is an Approved Certified Agile Leadership Educator and one of the few people worldwide to hold every guide-level certification from Scrum Alliance. He has coached for more than 15,000 hours since 2010, and his ideas about leadership owe as much to 20 years as a Scout leader as to his engineering training."
+  scrum: "Giuseppe is a Certified Scrum Trainer and a Certified Enterprise and Team Coach. A software developer from 1999, he moved into agile coaching and training in 2010 and has since delivered more than 5,000 class hours on Agile, Scrum, product management and leadership."
 ---

@@ -100,6 +100,8 @@ export const en = {
   "trainers.eyebrow": "Your trainers",
   "trainers.heading": "Meet the trainers",
   "trainers.alsoDeliveredBy": "Also delivered by:",
+  "trainers.moreAbout": "More about",
+  "profile.trainingWith": "Training with",
 
   "megaMenu.trainingHome": "Training Home",
   "megaMenu.servicesHome": "Services Home",
@@ -424,6 +426,8 @@ const deOverrides: Partial<Record<UIKey, string>> = {
 
   "trainers.eyebrow": "Unsere Trainer:innen",
   "trainers.heading": "Die Trainer:innen im Überblick",
+  "trainers.moreAbout": "Mehr über",
+  "profile.trainingWith": "Trainings mit",
 
   "megaMenu.trainingHome": "Training-Startseite",
   "megaMenu.servicesHome": "Leistungen-Startseite",

@@ -28,9 +28,9 @@ bodyHtml: |-
   <li><strong>Continuous Improvement:</strong> Learn about the five activities - visualise, create focus, establish interactions, measure progress, and improve - that drove the company's evolution and success.</li>
   </ul>
   <p dir="auto"><strong>Meet the speaker</strong></p>
-  <p dir="auto">Russell is a Flight Levels Guide (Trainer) with a passion for helping organisations deliver value faster and work more effectively. He specialises in large-scale transformations, helping companies visualise and improve coordination across multiple teams, products, services, and departments. By connecting strategic goals with day-to-day operations, he empowers organisations to enhance flow, collaboration, and delivery at all levels.</p>
-  <p dir="auto">A strong advocate for self-organising, high-performing teams, Russell drives cultural change through a holistic approach that fosters sustainable growth and lasting improvements. His work inspires organisations to achieve new levels of success.</p>
-  <p dir="auto">With over 30 years of experience across diverse industries, including senior leadership roles in international tech companies, Russell brings deep expertise in continuous improvement, organisational change, and leadership at scale.</p>
+  <p dir="auto">Russ is a Flight Levels Guide (Trainer) with a passion for helping organisations deliver value faster and work more effectively. He specialises in large-scale transformations, helping companies visualise and improve coordination across multiple teams, products, services, and departments. By connecting strategic goals with day-to-day operations, he empowers organisations to enhance flow, collaboration, and delivery at all levels.</p>
+  <p dir="auto">A strong advocate for self-organising, high-performing teams, Russ drives cultural change through a holistic approach that fosters sustainable growth and lasting improvements. His work inspires organisations to achieve new levels of success.</p>
+  <p dir="auto">With over 30 years of experience across diverse industries, including senior leadership roles in international tech companies, Russ brings deep expertise in continuous improvement, organisational change, and leadership at scale.</p>
   https://youtu.be/RxmDNwnkCNA
   <p dir="auto"><strong>Learn More</strong></p>
   <p dir="auto">Interested in applying Kanban and Flight Levels to your organisation? Explore our training programmes to gain the skills and knowledge needed to drive meaningful change:</p>

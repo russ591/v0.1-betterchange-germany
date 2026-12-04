@@ -15,7 +15,6 @@ export interface WorkshopCopy {
   howTimes: string;
   trainerHeading: string;
   trainerRole: string;
-  profileLink: string;
   deliveryLabel: string;
   waysHeading: string;
   publicCard: {
@@ -55,7 +54,6 @@ const en: WorkshopCopy = {
   howTimes: "In Berlin: two full days, 9:00 to 17:00. Online: four half days, 9:00 to 13:00 Berlin time.",
   trainerHeading: "Your trainer",
   trainerRole: "Trainer & Coach",
-  profileLink: "More about Russell",
   deliveryLabel: "Delivered in English, with German to fall back on when it helps.",
   waysHeading: "Two ways to take this workshop",
   publicCard: {
@@ -95,7 +93,6 @@ const de: WorkshopCopy = {
   howTimes: "In Berlin: zwei ganze Tage, 9:00 bis 17:00 Uhr. Online: vier halbe Tage, 9:00 bis 13:00 Uhr (Berliner Zeit).",
   trainerHeading: "Der Trainer",
   trainerRole: "Trainer & Coach",
-  profileLink: "Mehr über Russell",
   deliveryLabel: "Auf Englisch, mit Deutsch als Rückfallebene, wenn es hilft.",
   waysHeading: "Zwei Wege zum Workshop",
   publicCard: {
