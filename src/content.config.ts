@@ -37,6 +37,11 @@ const trainingCategory = defineCollection({
     teamHeading: z.string().optional(),
     teamBody: z.string().optional(),
     teamButton: z.string().optional(),
+    // Workshop photo (file name in src/assets/workshop-photos, without the
+    // extension) that replaces the course list in the hero's right column,
+    // with its CSS object-position. Pages without one are unchanged.
+    heroPhoto: z.string().optional(),
+    heroPhotoPosition: z.string().optional(),
   }),
 });
 
@@ -83,6 +88,14 @@ const trainingCourse = defineCollection({
     headings: z.object({ who: z.string(), learn: z.string(), how: z.string() }).optional(),
     // "How it runs" paragraphs, shown when set.
     howItRuns: z.array(z.string()).default([]),
+    // Workshop photos (file names in src/assets/workshop-photos, without the
+    // extension): `photo` is the strip under the title block, `howPhoto` the
+    // faded background behind "How it runs"; each has a CSS object-position
+    // (the focal point) so heads are never cut off. Optional on every page.
+    photo: z.string().optional(),
+    photoPosition: z.string().optional(),
+    howPhoto: z.string().optional(),
+    howPhotoPosition: z.string().optional(),
     whoIsThisFor: z.array(z.string()),
     whatYoullLearn: z.array(z.string()),
     summary: z.string(),
@@ -366,6 +379,9 @@ const trainingHubPage = defineCollection({
     heroEyebrow: z.string(),
     heroHeading: z.string(),
     heroBody: z.string(),
+    // Workshop photo beside the hero text (see src/data/workshopPhotos.ts).
+    heroPhoto: z.string().optional(),
+    heroPhotoPosition: z.string().optional(),
     disciplinesEyebrow: z.string(),
     disciplinesHeading: z.string(),
     upcomingEyebrow: z.string(),

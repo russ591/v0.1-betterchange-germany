@@ -38,4 +38,6 @@ summary: Design Flight Level 2 coordination systems that make cross-team work ge
 sortOrder: 2
 metaTitle: "FL2D Flight Level 2 Design in Berlin, Online"
 metaDescription: "Flight Level 2 Design (FL2D), certified by Flight Levels Academy. Two days in Berlin, four half days online or self-paced. Make cross-team work visible."
+photo: big-room-tables-2
+photoPosition: "50% 35%"
 ---

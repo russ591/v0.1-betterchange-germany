@@ -45,4 +45,8 @@ summary: "For teams whose Kanban board has been running for a while and has star
 sortOrder: 2
 metaTitle: "Advanced Kanban for Teams: Berlin and Online"
 metaDescription: "Advanced Kanban workshop in Berlin or live online: forecast without estimating, read your flow data, then build version two of your own system."
+photo: group-at-the-wall
+photoPosition: "50% 35%"
+howPhoto: empty-loft
+howPhotoPosition: "50% 50%"
 ---

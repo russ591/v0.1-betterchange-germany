@@ -43,4 +43,8 @@ summary: "A hands-on training workshop that gets a team's work flowing, built fo
 sortOrder: 1
 metaTitle: "Kanban for Teams: Workshop, Berlin and Online"
 metaDescription: "Hands-on Kanban workshop in Berlin or live online: simulations and games, then your own team's Kanban system. Public dates or in-house for your team."
+photo: three-at-the-board
+photoPosition: "50% 35%"
+howPhoto: empty-room-sunlit-1
+howPhotoPosition: "50% 50%"
 ---

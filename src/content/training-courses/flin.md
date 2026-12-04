@@ -33,4 +33,6 @@ summary: Get a clear, lightweight introduction to what Flight Levels is, where i
 sortOrder: 1
 metaTitle: "FLIN Flight Levels Introduction, Online"
 metaDescription: "Learn the Flight Levels basics online at your own pace, in English or German. €99, or included when you book FL2D, FL3D or FLSA. Start any time."
+photo: teams-at-work-1
+photoPosition: "50% 35%"
 ---

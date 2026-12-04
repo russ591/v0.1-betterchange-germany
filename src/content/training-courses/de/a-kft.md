@@ -46,4 +46,8 @@ summary: 'Für Teams, deren Kanban-Board schon eine Weile läuft und sich inzwis
 sortOrder: 2
 metaTitle: "Kanban für Fortgeschrittene: Berlin, online"
 metaDescription: "Kanban für Fortgeschrittene in Berlin oder live online: Prognosen ohne Schätzungen, Flow-Daten lesen, dann Version zwei des eigenen Systems bauen."
+photo: group-at-the-wall
+photoPosition: "50% 35%"
+howPhoto: empty-loft
+howPhotoPosition: "50% 50%"
 ---

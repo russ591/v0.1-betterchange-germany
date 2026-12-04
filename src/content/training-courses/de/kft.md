@@ -46,4 +46,8 @@ summary: 'Ein praxisnaher Trainings-Workshop, der die Arbeit eines Teams in Flus
 sortOrder: 1
 metaTitle: "Kanban-Workshop für Teams, Berlin und online"
 metaDescription: "Praxisnaher Kanban-Workshop in Berlin oder live online, auf Englisch: Simulationen und Spiele, dann das eigene Kanban-System. Offen oder inhouse."
+photo: three-at-the-board
+photoPosition: "50% 35%"
+howPhoto: empty-room-sunlit-1
+howPhotoPosition: "50% 50%"
 ---

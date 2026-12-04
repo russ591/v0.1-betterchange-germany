@@ -47,4 +47,6 @@ summary: 'Flight-Level-2-Koordinationssysteme gestalten, die teamübergreifende 
 sortOrder: 2
 metaTitle: "FL2D Flight Level 2 Design, Berlin und online"
 metaDescription: "Flight Level 2 Design (FL2D), Zertifikat der Flight Levels Academy. Zwei Tage in Berlin, online oder im eigenen Tempo. Teamarbeit sichtbar machen."
+photo: big-room-tables-2
+photoPosition: "50% 35%"
 ---

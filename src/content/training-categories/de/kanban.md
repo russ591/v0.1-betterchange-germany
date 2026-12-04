@@ -12,4 +12,6 @@ berlinBody: "Beide Workshops laufen in Berlin an zwei ganzen Tagen, in der Regel
 teamHeading: "Für das eigene Team"
 teamBody: "Das Team baut sein echtes System mit seiner echten Arbeit, und alle, die damit arbeiten werden, sind dabei, vor Ort im Unternehmen oder online. Ein Team oder mehrere gleichzeitig, bis zu 12 Personen, Preis auf Anfrage."
 teamButton: "Kontakt aufnehmen"
+heroPhoto: big-room-tables-1
+heroPhotoPosition: "50% 40%"
 ---

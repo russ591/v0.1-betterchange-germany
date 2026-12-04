@@ -2,6 +2,8 @@
 metaDescription: "Hands-on, certification-ready training in Flight Levels, Kanban, Scrum, coaching, leadership and scaling. In Berlin, live online or at your own pace."
 heroEyebrow: Better Change Training Academy
 heroHeading: Training that actually sticks
+heroPhoto: big-room-busy
+heroPhotoPosition: "50% 45%"
 heroBody: Hands-on, certification-ready training in Flight Levels, Kanban, Scrum, coaching, leadership and scaling. In-person in Berlin, live online, or at your own pace.
 disciplinesEyebrow: Disciplines
 disciplinesHeading: Six disciplines, one practitioner network

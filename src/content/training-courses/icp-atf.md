@@ -33,4 +33,6 @@ summary: Move beyond agenda management to genuine, purposeful group facilitation
 sortOrder: 2
 metaTitle: "ICP-ATF Agile Team Facilitation Training"
 metaDescription: "Agile Team Facilitation (ICP-ATF), certified by ICAgile. Two days in person or four half days online. Design workshops that reliably reach their outcome."
+photo: group-at-flipchart-2
+photoPosition: "50% 35%"
 ---

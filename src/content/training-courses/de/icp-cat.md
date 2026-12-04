@@ -44,4 +44,6 @@ summary: 'Die Komplexität organisationsweiten agilen Wandels navigieren, wo Coa
 sortOrder: 3
 metaTitle: "ICP-CAT Coaching Agile Transformations"
 metaDescription: "Coaching Agile Transformations (ICP-CAT), zertifiziert von ICAgile. In Präsenz oder live online. Organisationsweiten agilen Wandel systemisch steuern."
+photo: two-at-the-whiteboard
+photoPosition: "50% 35%"
 ---

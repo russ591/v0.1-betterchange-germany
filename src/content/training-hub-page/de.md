@@ -15,6 +15,8 @@
 metaDescription: "Praxisnahes, zertifizierungsreifes Training in Flight Levels, Kanban, Scrum, Coaching, Leadership und Scaling. In Berlin, online oder im eigenen Tempo."
 heroEyebrow: "Better Change Training Academy"
 heroHeading: "Training, das wirklich hängen bleibt"
+heroPhoto: big-room-busy
+heroPhotoPosition: "50% 45%"
 heroBody: "Praxisnahes, zertifizierungsreifes Training in Flight Levels, Kanban, Scrum, Coaching, Leadership und Scaling. Vor Ort in Berlin, live online oder im eigenen Tempo."
 disciplinesEyebrow: "Disziplinen"
 disciplinesHeading: "Sechs Disziplinen, ein Netzwerk aus Praktiker:innen"

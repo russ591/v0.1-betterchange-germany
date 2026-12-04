@@ -14,6 +14,7 @@ import ScheduleList from "@/components/ScheduleList.astro";
 import { certificationLogos } from "@/data/certifications";
 import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
 import CourseMark from "@/components/CourseMark.astro";
+import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
 import TeamEnquiry from "@/components/TeamEnquiry.astro";
 import { levelIcons, levelPillClasses, translateLevel } from "@/data/levelIcons";
 import { germanizePrice } from "@/lib/prices";
@@ -98,6 +99,9 @@ const berlinDates = upcomingWithCourse
       }
     </div>
 
+    {category.data.heroPhoto ? (
+      <WorkshopPhoto id={category.data.heroPhoto} position={category.data.heroPhotoPosition} variant="hero" class="min-w-0 md:sticky md:top-24" />
+    ) : (
     <div class="min-w-0 md:sticky md:top-24">
       <div class="overflow-hidden rounded-[var(--radius-card)] border border-neutral-200 bg-surface shadow-card">
         {
@@ -142,6 +146,7 @@ const berlinDates = upcomingWithCourse
         }
       </div>
     </div>
+    )}
   </div>
 </Section>
 

@@ -11,4 +11,6 @@ berlinBody: "Both workshops run over two full days in Berlin, usually 9:00 to 17
 teamHeading: "For your team"
 teamBody: "Your team builds its real system on its real work, with the people who'll use it taking part, at your office or online. One team or several at once, up to 12 people, price on request."
 teamButton: "Talk to us"
+heroPhoto: big-room-tables-1
+heroPhotoPosition: "50% 40%"
 ---

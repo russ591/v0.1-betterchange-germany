@@ -9,4 +9,6 @@ metaDescription: "Flight Levels training: FLIN, FL2D, FL3D and FLSA. In person i
 heading: "Flight Levels Training in Berlin and Online"
 berlinHeading: "Flight Levels training in Berlin"
 berlinBody: "FL2D, FL3D and FLSA run in person in Berlin over two full days, usually 9:00 to 17:00, in English or German, led by Russell Hill. Each includes the self-paced FLIN introduction, and if you book three places on the same course you pay for two."
+heroPhoto: room-groups-at-tables
+heroPhotoPosition: "50% 40%"
 ---

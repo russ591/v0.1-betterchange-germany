@@ -40,4 +40,6 @@ summary: 'Klare, leicht zugängliche Einführung in Flight Levels, was es ist, w
 sortOrder: 1
 metaTitle: "FLIN Flight Levels Einführung, online"
 metaDescription: "Flight-Levels-Grundlagen online im eigenen Tempo, auf Deutsch oder Englisch. €99, bei Buchung von FL2D, FL3D oder FLSA inklusive. Start jederzeit."
+photo: teams-at-work-1
+photoPosition: "50% 35%"
 ---

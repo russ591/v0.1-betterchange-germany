@@ -43,4 +43,6 @@ summary: 'Den Unterschied zwischen Coaching, Mentoring, Lehren und Facilitation 
 sortOrder: 1
 metaTitle: "ICP-ACC Agile Coaching in Berlin und online"
 metaDescription: "Agile Coaching Professional (ICP-ACC), ICAgile-zertifiziert. Drei Tage in Berlin oder sechs halbe Tage online. Coaching und Facilitation unterscheiden."
+photo: small-groups
+photoPosition: "50% 35%"
 ---
