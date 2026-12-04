@@ -77,7 +77,7 @@ export const en = {
   // Sold-out sessions point at the next bookable date of the same course
   "schedule.nextDate": "Next date",
   // "Book 6-7 Apr 2027" -- the date goes in between
-  "schedule.language.de": "In German",
+  "schedule.taughtInNote": "Taught in English unless marked otherwise.",
   "schedule.nextAvailablePrefix": "Next available",
   "schedule.nextAvailableSuffix": "",
   "schedule.nextAvailableDate": "Next available date",
@@ -399,7 +399,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "schedule.letUsKnow": "Kontakt aufnehmen",
   "schedule.filterDiscipline": "Disziplin",
   "schedule.nextDate": "Nächster Termin",
-  "schedule.language.de": "Auf Deutsch",
+  "schedule.taughtInNote": "Unterricht auf Englisch, sofern nicht anders angegeben.",
   "schedule.nextAvailablePrefix": "Nächster Termin:",
   "schedule.nextAvailableSuffix": "",
   // Never had a sold-out session before this pair was needed

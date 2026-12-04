@@ -8,6 +8,7 @@
 import type { CollectionEntry } from "astro:content";
 import type { Locale } from "@/lib/i18n";
 import { withSlash } from "@/lib/withSlash";
+import { inLanguageCode } from "@/lib/sessionLanguage";
 
 const COURSE_MODE = { "in-person": "Onsite", "live-online": "Online", "self-paced": "Online" } as const;
 
@@ -84,6 +85,7 @@ export function buildCourseSchema({ course, sessions, site, locale }: Options) {
       return {
         "@type": "CourseInstance",
         courseMode: COURSE_MODE[session.data.format],
+        inLanguage: inLanguageCode(session.data.language),
         ...(start && { startDate: start.toISOString().slice(0, 10) }),
         ...(start &&
           inPerson &&

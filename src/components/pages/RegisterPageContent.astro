@@ -9,7 +9,7 @@ import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
 import Badge from "@/components/Badge.astro";
-import LanguageTag from "@/components/LanguageTag.astro";
+import SessionPlace from "@/components/SessionPlace.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import ConsentCheckbox from "@/components/ConsentCheckbox.astro";
 import LegalNotice from "@/components/LegalNotice.astro";
@@ -304,12 +304,11 @@ const scriptCopy = {
               {formatSessionDate(session, course, "long", locale, false)}
               {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(session, locale)}</span>}
             </span>
-            <LanguageTag session={session} />
           </dd>
         </div>
         <div class="flex items-center justify-between">
           <dt class="text-neutral-500">{t("schedule.location")}</dt>
-          <dd class="font-semibold">{session.data.location}</dd>
+          <dd class="font-semibold text-right"><SessionPlace session={session} class="justify-end" /></dd>
         </div>
         {
           session.data.notes && (

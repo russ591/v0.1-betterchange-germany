@@ -143,7 +143,7 @@ const clients = [
   </div>
 </Section>
 
-<Section eyebrow={copy.upcomingEyebrow} heading={copy.upcomingHeading} class="border-t border-neutral-200 bg-mist-light">
+<Section eyebrow={copy.upcomingEyebrow} heading={copy.upcomingHeading} intro={t("schedule.taughtInNote")} class="border-t border-neutral-200 bg-mist-light">
   <ScheduleList rows={upcomingWithCourse} id="home-schedule" showTrainer={false} />
   <div class="mt-6 text-right">
     <Button href={withSlash(`${prefix}/training#schedule`)} variant="link" class="group">{t("schedule.fullSchedule")}</Button>

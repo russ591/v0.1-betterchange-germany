@@ -25,7 +25,7 @@ import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import MeetTheTrainers from "@/components/MeetTheTrainers.astro";
 import NamedTestimonials from "@/components/NamedTestimonials.astro";
-import LanguageTag from "@/components/LanguageTag.astro";
+import SessionPlace from "@/components/SessionPlace.astro";
 import { formatSessionDate, onlineDetail } from "@/lib/dates";
 import { registrationHref } from "@/lib/registrationLink";
 
@@ -186,7 +186,7 @@ const courseDates = (id: string) =>
                           {formatSessionDate(session, course, "long", locale, false)}
                           {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(session, locale)}</span>}
                         </span>
-                        <LanguageTag session={session} />
+                        <SessionPlace session={session} showPlace={false} />
                       </span>
                       <span class="font-semibold">
                         {t("schedule.register")} <span aria-hidden="true">&rarr;</span>
@@ -326,6 +326,7 @@ const courseDates = (id: string) =>
       : `${t("training.upcomingPrefix")} ${category.data.name} ${t("training.upcomingSuffix")}`
   }
   heading={t("training.nextScheduledSessions")}
+  intro={t("schedule.taughtInNote")}
   class="bg-mist-light"
 >
   <ScheduleList
