@@ -321,7 +321,7 @@ const headings = course.data.headings;
         <div class="flex items-center gap-3.5 border-b border-neutral-200 bg-mist-light px-5 py-4">
           {
             ownBadge ? (
-              <CourseBadge code={ownBadge.code} level={ownBadge.level} size={44} small />
+              <CourseBadge code={ownBadge.code} level={ownBadge.level} size={44} />
             ) : badge ? (
               <span class="flex h-11 w-11 shrink-0 items-center justify-center">
                 <Image src={badge} alt="" width={64} height={64} class="h-full w-full object-contain" />

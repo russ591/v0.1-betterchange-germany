@@ -149,7 +149,7 @@ const logoByCategory = Object.fromEntries(
               >
                 {ownCourseBadges[baseSlug(course.id)] ? (
                   <span class="flex h-4 w-6 shrink-0 items-center justify-center">
-                    <CourseBadge code={ownCourseBadges[baseSlug(course.id)]!.code} level={ownCourseBadges[baseSlug(course.id)]!.level} size={18} small />
+                    <CourseBadge code={ownCourseBadges[baseSlug(course.id)]!.code} level={ownCourseBadges[baseSlug(course.id)]!.level} size={18} />
                   </span>
                 ) : courseBadges[baseSlug(course.id)] ? (
                   <span class="flex h-4 w-6 shrink-0 items-center justify-center">
