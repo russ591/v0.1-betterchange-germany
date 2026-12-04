@@ -50,6 +50,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { detectLanguage } from "./sync-language.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_PATH = join(ROOT, "sync", "state.json");
@@ -426,25 +427,6 @@ const isExternalSession = (s) => s.isExternal === "true";
 // "webinar" in the title; skipped outright, never a question.
 function isWebinarEvent(e) {
   return e.categories.some((c) => /webinar/i.test(c)) || e.free || /\bwebinar\b|ask me anything/i.test(e.title);
-}
-
-// The language a session is taught in (the `language` field of a .de session).
-// .com has no language field yet, so it is read from the event's title, its
-// .com URL or its registration URL: "in italiano" (also "-it-" as a URL
-// segment) means Italian, "na hrvatskom" Croatian, "en espanol" Spanish.
-// English is the default and returns "en". A language decision in
-// sync/decisions.json (events.<id>.language) always wins.
-const LANGUAGE_PATTERNS = [
-  ["it", /\bin[\s-]+italiano\b|[-/]it[-/]/i],
-  ["hr", /\bna[\s-]+hrvatskom\b|\bhrvatski\b|[-/]hr[-/]/i],
-  ["es", /\ben[\s-]+espa(?:n|ñ)ol\b|[-/]es[-/]/i],
-];
-function detectLanguage(e, decisions = {}) {
-  const d = ((decisions.events || {})[e.id] || {}).language;
-  if (d) return d;
-  const haystack = [e.title, e.url, e.registrationUrl].filter(Boolean).join(" ");
-  for (const [code, re] of LANGUAGE_PATTERNS) if (re.test(haystack)) return code;
-  return "en";
 }
 
 // The brief's rule: skip Germany; sync everything else unless Russell Hill
