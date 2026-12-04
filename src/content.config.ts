@@ -418,11 +418,23 @@ const trainingHubPage = defineCollection({
       z.object({
         quote: z.string(),
         role: z.string(),
-        location: z.string(),
-        course: z.string(),
-        format: z.string(),
-        // Also shown on that course's page (a course id such as "kft").
-        showOnCourse: z.string().optional(),
+        // Anonymous quotes (the training overview) carry location, course
+        // and format; named ones carry name, href and placements instead.
+        location: z.string().optional(),
+        course: z.string().optional(),
+        format: z.string().optional(),
+        // Named testimonial: the person's name, the public LinkedIn post or
+        // recommendation it comes from, and which kind that link is (picks
+        // the link label). Never used for review or rating structured data.
+        name: z.string().optional(),
+        href: z.string().url().optional(),
+        linkKind: z.enum(["post", "recommendation"]).optional(),
+        // Where a named testimonial is shown, and its position there (lower
+        // first). A testimonial with placements is not shown on the
+        // training overview.
+        placements: z
+          .array(z.object({ page: z.enum(["kft", "a-kft", "kanban-hub"]), order: z.number() }))
+          .optional(),
       })
     ),
     ratingValue: z.string(),

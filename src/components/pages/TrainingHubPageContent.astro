@@ -150,7 +150,7 @@ const prefix = locale === "de" ? "/de" : "";
 
   <div class="mt-8 grid gap-6 sm:grid-cols-3">
     {
-      copy.testimonials.map((testimonial) => (
+      copy.testimonials.filter((x) => !x.placements).map((testimonial) => (
         <div class="flex flex-col rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card">
           <div class="flex gap-0.5 text-lime" aria-hidden="true">
             {Array.from({ length: 5 }).map(() => (

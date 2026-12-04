@@ -7,6 +7,7 @@ import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
+import NamedTestimonials from "@/components/NamedTestimonials.astro";
 import Badge from "@/components/Badge.astro";
 import CourseCard from "@/components/CourseCard.astro";
 import CTABanner from "@/components/CTABanner.astro";
@@ -137,9 +138,6 @@ const linkPhrase = (text: string): (string | { text: string; href: string })[] =
   const [before, ...rest] = text.split(phrase);
   return [before, { text: phrase, href: whereNextHref }, rest.join(phrase)];
 };
-const kanbanTestimonial = isWorkshop
-  ? (await getEntry("training-hub-page", locale))?.data.testimonials.find((x) => x.showOnCourse === baseSlug(course.id))
-  : undefined;
 const enquiryWorkshops = isWorkshop
   ? (await getCollection("training-courses", (c) => c.data.workshop && c.data.category.id === course.data.category.id && localeOfId(c.id) === locale))
       .sort((a, b) => (a.data.sortOrder ?? 99) - (b.data.sortOrder ?? 99))
@@ -476,19 +474,7 @@ const headings = course.data.headings;
   )
 }
 
-{
-  kanbanTestimonial && (
-    <Section class="!py-10 sm:!py-12">
-      <figure class="max-w-3xl rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-8">
-        <blockquote class="text-[length:var(--text-h4)] leading-snug text-ink">{locale === "de" ? "\u201E" : "\u201C"}{kanbanTestimonial.quote}{locale === "de" ? "\u201C" : "\u201D"}</blockquote>
-        <figcaption class="mt-4 text-[length:var(--text-small)] text-neutral-600">
-          <span class="font-semibold text-ink">{kanbanTestimonial.role}, {kanbanTestimonial.location}</span>
-          <span class="text-neutral-500"> · {kanbanTestimonial.course} · {kanbanTestimonial.format}</span>
-        </figcaption>
-      </figure>
-    </Section>
-  )
-}
+{isWorkshop && <NamedTestimonials page={baseSlug(course.id) as "kft" | "a-kft"} locale={locale} />}
 
 <Section class={course.data.howItRuns.length > 0 ? "border-t border-neutral-200" : ""}>
   <div class="grid gap-10 sm:grid-cols-2">

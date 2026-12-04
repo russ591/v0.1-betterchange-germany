@@ -23,6 +23,7 @@ import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import MeetTheTrainers from "@/components/MeetTheTrainers.astro";
+import NamedTestimonials from "@/components/NamedTestimonials.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
 import { formatSessionDate, onlineDetail } from "@/lib/dates";
 import { registrationHref } from "@/lib/registrationLink";
@@ -316,6 +317,8 @@ const courseDates = (id: string) =>
 </Section>
 
 <MeetTheTrainers trainers={categoryTrainers} categoryId={baseSlug(category.id)} roleOverrides={courses.some((c) => c.data.workshop) ? { "russell-hill": getWorkshopCopy(locale).trainerRole } : {}} />
+
+{baseSlug(category.id) === "kanban" && <NamedTestimonials page="kanban-hub" locale={locale} />}
 
 {
   !courses.some((c) => c.data.workshop) && (
