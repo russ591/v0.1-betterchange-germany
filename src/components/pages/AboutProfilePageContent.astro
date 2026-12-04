@@ -64,7 +64,7 @@ const paragraphs = (text: string) =>
     .filter(Boolean);
 
 const UPCOMING_PREVIEW_COUNT = 4;
-const firstNameLabel = name.split(" ")[0];
+const firstNameLabel = profile.data.firstName ?? name.split(" ")[0];
 
 // German word order doesn't fit the site's usual shared-key prefix/suffix
 // interpolation pattern for this one possessive string, so it's built
@@ -117,7 +117,7 @@ const trainingBlocks = (
     })
   )
 ).filter((b) => b !== undefined);
-const trainingFirstName = profile.data.firstName ?? firstNameLabel;
+const trainingFirstName = firstNameLabel;
 
 const hasSidebar = upcomingSessions.length > 0 || recentArticles.length > 0;
 ---
@@ -191,7 +191,7 @@ const hasSidebar = upcomingSessions.length > 0 || recentArticles.length > 0;
             {trainingBlocks.map((block) => (
               <div>
                 <h3 class="text-[length:var(--text-h4)] font-semibold">
-                  <a href={block.href} class="hover:underline">{block.name}</a>
+                  <a href={block.href} class="hover:underline">{block.name} <span aria-hidden="true">→</span></a>
                 </h3>
                 <p class="mt-2 text-[length:var(--text-body)] text-neutral-600">{block.note}</p>
               </div>

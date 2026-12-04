@@ -13,7 +13,7 @@ steps:
   - title: "Anliegen schildern"
     body: "Ein Trainingskurs, ein Coach oder Unterstützung bei einer umfassenderen Transformation. Ein paar Sätze reichen völlig aus."
   - title: "Antwort innerhalb eines Werktags"
-    body: "Meist direkt von Russell, mit ein oder zwei Rückfragen, um sicherzustellen, dass die richtige Option gefunden wird."
+    body: "Meist direkt von Russ, mit ein oder zwei Rückfragen, um sicherzustellen, dass die richtige Option gefunden wird."
   - title: "Terminvereinbarung"
     body: "Ein kurzes Gespräch, um Umfang, Zeitrahmen und Format zu klären. Danach folgt bei passendem Fit ein Angebot."
 languagesNote: "Training und Coaching können zweisprachig auf Englisch, Deutsch, Polnisch, Spanisch, Niederländisch, Dänisch oder Kroatisch durchgeführt werden. Angebote sind in allen Sprachen verfügbar."

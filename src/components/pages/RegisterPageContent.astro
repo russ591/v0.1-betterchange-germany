@@ -401,15 +401,37 @@ const scriptCopy = {
             <div class="mt-2.5 flex flex-wrap gap-2">
               {sessionTrainers.map((trainer, i) => {
                 const extra = trainerNotes[i];
-                return extra ? (
-                  <div class="w-full">
-                    <TrainerChip trainer={trainer} density="plain" />
-                    <p class="mt-1.5 text-[length:var(--text-small)] leading-relaxed text-neutral-600">{extra.note}</p>
-                    {extra.moreHref && (
-                      <a href={extra.moreHref} class="mt-1.5 inline-block text-[length:var(--text-small)] font-semibold text-ink">
-                        {t("trainers.moreAbout")} {extra.firstName} <span aria-hidden="true">→</span>
-                      </a>
-                    )}
+                return extra && trainer.kind === "profile" ? (
+                  <div class="flex w-full items-start gap-3">
+                    <span class="relative block h-10 w-10 shrink-0 overflow-hidden rounded-full">
+                      {trainer.profile.data.photo ? (
+                        <img
+                          src={trainer.profile.data.photo}
+                          alt=""
+                          width="40"
+                          height="40"
+                          loading="lazy"
+                          class="absolute inset-0 h-full w-full object-cover"
+                          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+                        />
+                        <span aria-hidden="true" style="display:none" class="absolute inset-0 items-center justify-center rounded-full border border-lime text-xs font-bold">
+                          {trainer.profile.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                        </span>
+                      ) : (
+                        <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center rounded-full border border-lime text-xs font-bold">
+                          {trainer.profile.data.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                        </span>
+                      )}
+                    </span>
+                    <div class="min-w-0">
+                      <p class="text-[length:var(--text-body)] font-semibold leading-10 text-ink">{trainer.profile.data.name}</p>
+                      <p class="text-[length:var(--text-small)] leading-relaxed text-neutral-600">{extra.note}</p>
+                      {extra.moreHref && (
+                        <a href={extra.moreHref} class="mt-1.5 inline-block text-[length:var(--text-small)] font-semibold text-ink">
+                          {t("trainers.moreAbout")} {extra.firstName} <span aria-hidden="true">→</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 ) : (
                   <TrainerChip trainer={trainer} density="plain" />
@@ -1057,7 +1079,7 @@ const scriptCopy = {
   // Codes are looked up server-side (checked against Netlify Blobs via
   // check-discount-code.js) rather than shipped to the client as a full
   // list — so a visitor can only ever learn whether the one code they
-  // typed is valid, never enumerate every code Russell has issued.
+  // typed is valid, never enumerate every code Russ has issued.
   async function applyDiscountCode() {
     const rawEntered = discountCodeInput.value.trim().toUpperCase();
     // A trailing "**" is a hidden marker (see netlify/functions/lib/

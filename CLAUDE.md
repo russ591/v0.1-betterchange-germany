@@ -48,6 +48,10 @@ Never merge to `main` without asking first. When your work is ready and all pre-
 
 **Redirect targets must be verified against the actual built directory, never guessed from a title.** Several existing articles have a custom `urlSlug` field preserving legacy punctuation (colons, apostrophes, periods, question marks) that differs from what a "clean" slug derived from the title would produce. When redirecting to an existing article, always look up its actual live URL in the built output before using it as a redirect target — a guessed slug will silently 404. This has recurred at least 3 times across the Insights rewrite/cleanup work.
 
+## Russ's name (Russ, 4 Dec 2026)
+
+Full name: always "Russell Hill", never "Russ Hill". First name on its own: always "Russ" (possessive "Russ's"; DE "von Russ", "Mehr über Russ"), never "Russell" alone. Visible text only: slugs, ids, URLs and structured-data person names ("Russell Hill") stay as they are. Take a trainer's first name from the profile's `firstName` field (`firstNameOf()` in `src/lib/trainingNotes.ts`), never from splitting `name` or hard-coding it. Check new copy, alt text, meta titles and descriptions for a stray "Russell" before merging.
+
 ## German translation house style
 
 - **No direct address.** Never use "Sie" or "Du" to address the reader. Use impersonal/collective/passive constructions instead ("Wir unterstützen..." / "Es lohnt sich, ..." / passive voice), consistent with how the whole site is written.
