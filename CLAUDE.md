@@ -12,7 +12,7 @@ As of the v2.0.0 milestone: the entire site is live in both languages, including
 
 Never merge to `main` without asking first. When your work is ready and all pre-merge checks pass, stop and ask Russ for explicit approval before merging — do not merge automatically even if everything looks clean. This applies to every branch, every time.
 
-**Content project on hold (from 2 Dec 2026): do not merge content work to `main`.** `main` is held at the state of commit `8d3c3dd`; every content change since then is on the branch `content-project` and goes live in one big merge when Russ says the project is finished. New content work branches from `content-project`, and its PR targets `content-project`, not `main`. Details and the finishing steps are in `docs/content-project.md`.
+**Content project parked (Russ, 4 Dec 2026): all new work, content included, branches from `main` and its PR targets `main`.** The `content-project` branch and its draft PR #82 stay exactly as they are (untouched, PR left open) in case Russ revives the project; do not merge `main` into it after changes. If the project is revived, `content-project` is caught up with `main` once, at that point. Until then `main` is the only line of work. Background and the old rules are in `docs/content-project.md`.
 
 **One narrow exception, for the daily .com-to-.de sync only** (`docs/sync-runbook.md`): a sync PR whose changed files are exclusively sync-owned training-session data files (`src/content/training-schedules/*.md` that are external, `isExternal: true`, or carry a `sourceId`) plus `sync/state.json`, or `sync/state.json` alone, may be merged by the sync itself once the build passes. Any sync PR that adds articles, or touches anything else, waits for Russ like every other PR.
 
