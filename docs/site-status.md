@@ -1,6 +1,6 @@
 # Site status: betterchange-consulting.de
 
-Last updated: 2026-12-04, named Kanban testimonials and sitemap/noindex tidy-up in draft (PR #100 pending); trainer notes per category in draft (PR #99); Kanban for Teams merged (PR #98, with workshop photos, the usability fixes and Russ's review follow-ups); content project parked, after PR #95 (fix for the Lexware lookup in the withdrawal notification), following #91 (withdrawal follow-ups), #93, #92 and #89 (legal fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
+Last updated: 2026-12-04, one Better Change seal at every size, level pill first on every course header and no language line under the Kanban titles (PR #101, merged); named Kanban testimonials and sitemap/noindex tidy-up in draft (PR #100 pending); trainer notes per category in draft (PR #99); Kanban for Teams merged (PR #98, with workshop photos, the usability fixes and Russ's review follow-ups); content project parked, after PR #95 (fix for the Lexware lookup in the withdrawal notification), following #91 (withdrawal follow-ups), #93, #92 and #89 (legal fixes). "Live" means merged to `main` (Netlify builds from it; production is not checked from the repo).
 
 ## Live
 
