@@ -61,7 +61,7 @@ testimonials:
     placements:
       - { page: kft, order: 1 }
       - { page: kanban-hub, order: 2 }
-  - quote: "Grateful for Russell's expertise and engaging teaching style …"
+  - quote: "Grateful for Russell’s expertise and engaging teaching style …"
     role: "Mediation, Systemische Organisationsentwicklung"
     name: "Marcel Wolf"
     href: "https://www.linkedin.com/posts/wolfmarcel_kanban-share-7070087055548018689-hk-G/"

@@ -472,7 +472,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "training.nextScheduledSessions": "Nächste Termine",
 
   "course.whoFor": "Für wen ist dieser Kurs geeignet?",
-  "testimonials.heading": "Stimmen von Teilnehmenden",
+  "testimonials.heading": "Was Teilnehmende sagen",
   "testimonials.readPost": "Beitrag auf LinkedIn lesen",
   "testimonials.readRecommendation": "Empfehlung auf LinkedIn lesen",
   "course.whatLearn": "Lerninhalte",
