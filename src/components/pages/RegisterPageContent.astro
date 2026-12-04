@@ -921,8 +921,12 @@ const scriptCopy = {
       hiddenLocation.value = ownHidden.location;
       return;
     }
-    hiddenCourse.value = `${pkg.packageName}: ${pkg.own.name} + ${pkg.partner.name}`;
-    hiddenDate.value = `${pkg.own.code}: ${pkg.own.dateText}; ${pkg.partner.code}: ${option.dateText}`;
+    // Always in course order (Kanban for Teams first), whichever page it is booked from.
+    const own = { name: pkg.own.name, line: `${pkg.own.code}: ${pkg.own.dateText}` };
+    const partner = { name: pkg.partner.name, line: `${pkg.partner.code}: ${option.dateText}` };
+    const [first, second] = pkg.ownComesFirst ? [own, partner] : [partner, own];
+    hiddenCourse.value = `${pkg.packageName}: ${first.name} + ${second.name}`;
+    hiddenDate.value = `${first.line}; ${second.line}`;
     hiddenLocation.value =
       pkg.own.location === option.location ? pkg.own.location : `${pkg.own.location}; ${option.location}`;
     // The calendar link and the payment due date follow whichever course starts first.
