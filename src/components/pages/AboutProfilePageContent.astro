@@ -11,6 +11,7 @@
 // to the correct locale by the caller too, one at a time via localizedArticle,
 // so it degrades to the English original for any article without a German
 // translation yet -- same graceful-fallback pattern used on the Insights hub.
+import CourseName from "@/components/CourseName.astro";
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import Section from "@/components/Section.astro";
@@ -242,7 +243,7 @@ const hasSidebar = upcomingSessions.length > 0 || recentArticles.length > 0;
                         </span>
                       )}
                       <div class="min-w-0 flex-1">
-                        <p class="text-[length:var(--text-small)] font-semibold leading-snug">{course.data.name}</p>
+                        <p class="text-[length:var(--text-small)] font-semibold leading-snug"><CourseName name={course.data.name} /></p>
                         <p class="text-[length:var(--text-caption)] text-neutral-500">{formatSessionDate(session, course, "short")}</p>
                       </div>
                     </div>

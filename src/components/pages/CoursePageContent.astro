@@ -3,6 +3,7 @@
 // /de/training/[category]/[course] (German) -- see CategoryPageContent.astro
 // for the same split pattern. Locale is read directly off the current
 // request rather than passed as a prop.
+import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Section from "@/components/Section.astro";
@@ -13,6 +14,7 @@ import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import { certificationLogos } from "@/data/certifications";
 import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
 import TeamEnquiry from "@/components/TeamEnquiry.astro";
+import CourseMark from "@/components/CourseMark.astro";
 import WorkshopTrainer from "@/components/WorkshopTrainer.astro";
 import { getCollection, getEntry } from "astro:content";
 import { localeOfId } from "@/lib/i18n";
@@ -25,7 +27,7 @@ import CourseFaq from "@/components/CourseFaq.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
 import { translateOffer } from "@/data/offerCopy";
 import { translateLevel } from "@/data/levelIcons";
-import { formatSessionDate } from "@/lib/dates";
+import { formatSessionDate, onlineDetail, isUpcomingDatedSession } from "@/lib/dates";
 import { germanizePrice } from "@/lib/prices";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
@@ -114,9 +116,15 @@ const howBg = course.data.howPhoto ? getBackgroundPhoto(course.data.howPhoto) : 
 const workshop = getWorkshopCopy(locale);
 const whereNext = isWorkshop ? getWhereNext(baseSlug(course.id), locale) : undefined;
 let whereNextHref = "";
+let whereNextCourse: CollectionEntry<"training-courses"> | undefined;
+let whereNextSessions: CollectionEntry<"training-schedules">[] = [];
 if (whereNext) {
   const target = (await getCollection("training-courses", (c) => localeOfId(c.id) === locale)).find((c) => baseSlug(c.id) === whereNext.courseId);
   if (target) {
+    whereNextCourse = target;
+    whereNextSessions = (await getCollection("training-schedules", (x) => x.data.course.id === whereNext.courseId))
+      .filter((x) => !x.data.isExternal && x.data.status === "available" && isUpcomingDatedSession(x))
+      .sort((a, b) => a.data.date!.valueOf() - b.data.date!.valueOf());
     whereNextHref = withSlash(`${prefix}/training/${whereNext.categoryId}/${toPathSegment(target.data.urlSlug ?? baseSlug(target.id))}`);
   }
 }
@@ -173,8 +181,8 @@ const headings = course.data.headings;
             <CourseBadge code={ownBadge.code} level={ownBadge.level} size={96} label={`${course.data.name} badge`} class="h-14 w-14 shrink-0 sm:h-24 sm:w-24" />
           )}
           <div class="min-w-0">
-            <p class="eyebrow">{category.data.name} &middot; {course.data.code}</p>
-            <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">{course.data.name}</h1>
+            <p class="eyebrow">{category.data.name} &middot; <span class="whitespace-nowrap">{course.data.code}</span></p>
+            <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]"><CourseName name={course.data.name} /></h1>
             <p class="mt-3 text-[length:var(--text-small)] text-neutral-500">{workshop.deliveryLabel}</p>
           </div>
         </div>
@@ -221,9 +229,9 @@ const headings = course.data.headings;
   }
   {!isWorkshop && (
     <div class="mb-8">
-      <p class="eyebrow">{category.data.name} &middot; {course.data.code}</p>
+      <p class="eyebrow">{category.data.name} &middot; <span class="whitespace-nowrap">{course.data.code}</span></p>
       <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">
-        {course.data.name}
+        <CourseName name={course.data.name} />
       </h1>
       {course.data.photo && <WorkshopPhoto id={course.data.photo} position={course.data.photoPosition} variant="strip" class="mt-8" />}
     </div>
@@ -360,7 +368,8 @@ const headings = course.data.headings;
                 >
                   <div class="flex items-center justify-between gap-3">
                     <span class="flex flex-wrap items-center gap-2 font-bold">
-                      {isSelfPaced ? t("badge.selfPaced") : formatSessionDate(session, course, "long", locale)}
+                      {isSelfPaced ? t("badge.selfPaced") : formatSessionDate(session, course, "long", locale, false)}
+                      {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(session, locale)}</span>}
                       {!isSelfPaced && <LanguageTag session={session} />}
                       {isNextAvailable && (
                         <span class="rounded-[var(--radius-pill)] bg-lime px-2 py-0.5 text-[length:var(--text-caption)] font-semibold text-ink">
@@ -436,7 +445,7 @@ const headings = course.data.headings;
             sizes="100vw"
             format="webp"
             quality={60}
-            class="absolute inset-0 -z-20 h-full w-full object-cover opacity-[.22]"
+            class="absolute inset-0 -z-20 h-full w-full object-cover opacity-40"
             style={`object-position: ${course.data.howPhotoPosition ?? "50% 50%"}`}
           />
           <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-r from-surface from-30% to-transparent"></div>
@@ -446,7 +455,7 @@ const headings = course.data.headings;
         <>
           <div class="grid gap-5 md:grid-cols-2">
             {course.data.howItRuns.slice(0, 2).map((paragraph, i) => (
-              <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-7">
+              <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-white/90 p-6 shadow-card backdrop-blur-sm sm:p-7">
                 <h3 class="text-[length:var(--text-h4)]">{howTitles[i]}</h3>
                 <p class="mt-3 text-[length:var(--text-small)] leading-relaxed text-neutral-600">
                   {linkPhrase(paragraph).map((part) =>
@@ -471,7 +480,7 @@ const headings = course.data.headings;
   kanbanTestimonial && (
     <Section class="!py-10 sm:!py-12">
       <figure class="max-w-3xl rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-8">
-        <blockquote class="text-[length:var(--text-h4)] leading-snug text-ink">"{kanbanTestimonial.quote}"</blockquote>
+        <blockquote class="text-[length:var(--text-h4)] leading-snug text-ink">{locale === "de" ? "\u201E" : "\u201C"}{kanbanTestimonial.quote}{locale === "de" ? "\u201C" : "\u201D"}</blockquote>
         <figcaption class="mt-4 text-[length:var(--text-small)] text-neutral-600">
           <span class="font-semibold text-ink">{kanbanTestimonial.role}, {kanbanTestimonial.location}</span>
           <span class="text-neutral-500"> · {kanbanTestimonial.course} · {kanbanTestimonial.format}</span>
@@ -686,14 +695,19 @@ const headings = course.data.headings;
 {
   isWorkshop && (
     <Section heading={workshop.whyHeading}>
-      <p class="max-w-3xl text-[length:var(--text-body)] text-neutral-600">{workshop.whyBody}</p>
-      <a
-        href={contactHref}
-        data-team-trigger={baseSlug(course.id)}
-        class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
-      >
-        {workshop.teamCard.button} <span aria-hidden="true">→</span>
-      </a>
+      <div class:list={["grid gap-8", course.data.sidePhoto && "md:grid-cols-2 md:items-center md:gap-12"]}>
+        <div class="min-w-0">
+          <p class="max-w-3xl text-[length:var(--text-body)] text-neutral-600">{workshop.whyBody}</p>
+          <a
+            href={contactHref}
+            data-team-trigger={baseSlug(course.id)}
+            class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
+          >
+            {workshop.teamCard.button} <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        {course.data.sidePhoto && <WorkshopPhoto id={course.data.sidePhoto} position={course.data.sidePhotoPosition} variant="side" class="min-w-0" />}
+      </div>
     </Section>
   )
 }
@@ -705,13 +719,50 @@ const headings = course.data.headings;
 {
   isWorkshop && whereNext && whereNextHref ? (
     <Section class="border-t border-neutral-200" heading={whereNext.heading}>
-      <p class="max-w-3xl text-[length:var(--text-body)] text-neutral-600">{whereNext.body}</p>
-      <a
-        href={whereNextHref}
-        class="mt-6 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
-      >
-        {whereNext.button} <span aria-hidden="true">→</span>
-      </a>
+      <div class="max-w-3xl rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-6 shadow-card sm:p-7">
+        <div class="flex items-center gap-4">
+          {whereNextCourse && baseSlug(whereNextCourse.id) in { ...ownCourseBadges, ...courseBadges } && (
+            <CourseMark courseId={baseSlug(whereNextCourse.id)} box="h-14 w-14" px={56} />
+          )}
+          <p class="text-[length:var(--text-h4)] font-semibold leading-snug">
+            <CourseName name={whereNextCourse?.data.name ?? whereNext.button} />
+          </p>
+        </div>
+        <p class="mt-4 text-[length:var(--text-body)] text-neutral-600">{whereNext.body}</p>
+        {whereNextCourse && (
+          <div class="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 border-t border-neutral-100 pt-4 text-[length:var(--text-small)]">
+            <div>
+              {whereNextSessions.length > 0 && <p class="font-semibold">{t("training.nextDatesLabel")}</p>}
+              <ul class="mt-1 space-y-1 text-neutral-600">
+                {(["in-person", "live-online"] as const).map((format) => {
+                  const next = whereNextSessions.find((x) => x.data.format === format);
+                  return (
+                    next && (
+                      <li>
+                        {formatSessionDate(next, whereNextCourse!, "long", locale, false)}
+                        {` (${t(format === "in-person" ? "badge.inPerson" : "badge.liveOnline")})`}
+                        {onlineDetail(next, locale) && <span class="block text-[length:var(--text-caption)] text-neutral-500">{onlineDetail(next, locale)}</span>}
+                      </li>
+                    )
+                  );
+                })}
+              </ul>
+            </div>
+            {whereNextCourse.data.priceFrom && (
+              <span class="font-bold">
+                {germanizePrice(whereNextCourse.data.priceFrom, locale)}
+                <span class="ml-1 text-[length:var(--text-caption)] font-normal text-neutral-500">{t("schedule.exclVat")}</span>
+              </span>
+            )}
+          </div>
+        )}
+        <a
+          href={whereNextHref}
+          class="mt-5 inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-5 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
+        >
+          {whereNext.button} <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </Section>
   ) : (
     <>

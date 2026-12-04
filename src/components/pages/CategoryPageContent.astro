@@ -4,6 +4,7 @@
 // language's categories/courses/schedules they resolve) and the translations
 // prop passed to BaseLayout. Everything visual lives here once. Locale is
 // read directly off the current request rather than passed as a prop.
+import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import Section from "@/components/Section.astro";
 import Badge from "@/components/Badge.astro";
@@ -23,7 +24,7 @@ import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import MeetTheTrainers from "@/components/MeetTheTrainers.astro";
 import LanguageTag from "@/components/LanguageTag.astro";
-import { formatSessionDate } from "@/lib/dates";
+import { formatSessionDate, onlineDetail } from "@/lib/dates";
 import { registrationHref } from "@/lib/registrationLink";
 
 interface Props {
@@ -136,7 +137,7 @@ const courseDates = (id: string) =>
               <div class="flex min-w-0 items-center gap-3">
                 <CourseMark courseId={baseSlug(course.id)} box="h-9 w-9" px={36} />
                 <div class="min-w-0">
-                  <p class="text-[length:var(--text-small)] font-semibold">{course.data.name}</p>
+                  <p class="text-[length:var(--text-small)] font-semibold"><CourseName name={course.data.name} /></p>
                   <p class="text-[length:var(--text-caption)] text-neutral-500">
                     {course.data.level && translateLevel(course.data.level, locale)}
                     {course.data.level && " · "}
@@ -175,11 +176,14 @@ const courseDates = (id: string) =>
                       class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-[length:var(--text-small)] transition-colors hover:text-neutral-600 sm:grid sm:grid-cols-[1fr_auto_auto] sm:gap-x-8"
                     >
                       <span class="flex flex-wrap items-center gap-2 font-semibold">
-                        {course.data.name}
+                        <CourseName name={course.data.name} />
                         {includeOnline && <Badge format={session.data.format} />}
                       </span>
                       <span class="flex flex-wrap items-center gap-2 text-neutral-600">
-                        {formatSessionDate(session, course, "long", locale)}
+                        <span>
+                          {formatSessionDate(session, course, "long", locale, false)}
+                          {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(session, locale)}</span>}
+                        </span>
                         <LanguageTag session={session} />
                       </span>
                       <span class="font-semibold">
@@ -263,10 +267,10 @@ const courseDates = (id: string) =>
                         </span>
                       )
                     )}
-                    {course.data.code}
+                    <span class="whitespace-nowrap">{course.data.code}</span>
                   </span>
                 </div>
-                <h3 class="mt-3 text-[length:var(--text-h4)]">{course.data.name}</h3>
+                <h3 class="mt-3 text-[length:var(--text-h4)]"><CourseName name={course.data.name} /></h3>
                 <p class="mt-2 max-w-3xl text-[length:var(--text-small)] leading-relaxed text-neutral-600">
                   {course.data.summary}
                 </p>
@@ -281,7 +285,11 @@ const courseDates = (id: string) =>
                       <p class="font-semibold">{t("training.nextDatesLabel")}</p>
                       <ul class="mt-1 space-y-0.5 text-neutral-600">
                         {courseDates(course.id).map(({ session }) => (
-                          <li>{formatSessionDate(session, course, "long", locale)}{session.data.format === "live-online" && ` (${t("badge.liveOnline")})`}</li>
+                          <li>
+                            {formatSessionDate(session, course, "long", locale, false)}
+                            {session.data.format === "live-online" && ` (${t("badge.liveOnline")})`}
+                            {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] text-neutral-500">{onlineDetail(session, locale)}</span>}
+                          </li>
                         ))}
                       </ul>
                     </div>
@@ -309,6 +317,8 @@ const courseDates = (id: string) =>
 
 <MeetTheTrainers trainers={categoryTrainers} roleOverrides={courses.some((c) => c.data.workshop) ? { "russell-hill": getWorkshopCopy(locale).trainerRole } : {}} />
 
+{
+  !courses.some((c) => c.data.workshop) && (
 <Section
   eyebrow={
     locale === "de"
@@ -332,6 +342,8 @@ const courseDates = (id: string) =>
     </a>
   </div>
 </Section>
+  )
+}
 
 <CTABanner
   tone="light"

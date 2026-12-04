@@ -27,6 +27,19 @@ const NUMBER_WORDS: Record<Locale, string[]> = {
 };
 const EN_DASH = "\u2013";
 
+// "Four half days, 9:00–13:00" (DE "Vier halbe Tage, 9:00–13:00 Uhr") for a
+// live-online session with `endDate` and `times`; "" otherwise. Shown on its
+// own smaller line in tight spaces, after the date everywhere else.
+export function onlineDetail(session: CollectionEntry<"training-schedules">, locale: Locale = "en"): string {
+  const { date, endDate, times, format } = session.data;
+  if (format !== "live-online" || !date || !endDate || !times) return "";
+  const days = Math.round((endDate.getTime() - date.getTime()) / 86_400_000) + 1;
+  const word = NUMBER_WORDS[locale][days] || String(days);
+  const count = word.charAt(0).toUpperCase() + word.slice(1);
+  const timeText = times.replace("-", EN_DASH);
+  return locale === "de" ? `${count} halbe Tage, ${timeText} Uhr` : `${count} half days, ${timeText}`;
+}
+
 // `withTimes` (default true) adds the " · four half days, 9:00-13:00" tail to
 // a live-online range; the hidden booking fields pass false so the emails and
 // invoice carry the plain range.
@@ -61,12 +74,8 @@ export function formatSessionDate(
     if (endDate) {
       const plain = range(endDate);
       if (!withTimes || !times) return plain;
-      const days = Math.round((endDate.getTime() - date.getTime()) / 86_400_000) + 1;
-      const count = NUMBER_WORDS[locale][days] || String(days);
-      const timeText = times.replace("-", EN_DASH);
-      return locale === "de"
-        ? `${plain} · ${count} halbe Tage, ${timeText} Uhr`
-        : `${plain} · ${count} half days, ${timeText}`;
+      const detail = onlineDetail(session, locale);
+      return `${plain} · ${detail.charAt(0).toLowerCase()}${detail.slice(1)}`;
     }
     return locale === "de" ? `Beginn: ${formatter.format(date)}` : `Starts ${formatter.format(date)}`;
   }

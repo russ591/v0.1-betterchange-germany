@@ -24,7 +24,8 @@ Der Vertrag kommt zustande, wenn der Anbieter die Buchung per E-Mail bestätigt 
 
 Der Anbieter erbringt Trainings- und Schulungsleistungen gemäß der Kursbeschreibung auf der Website zum Zeitpunkt der Buchung. Hierzu gehören insbesondere:
 
-* Zertifizierte Präsenz-, Live-Online- und Selbstlernkurse (KFT, A-KFT, FL2D, FL3D, ICP-ACC u. a.)
+* Zertifizierte Präsenz-, Live-Online- und Selbstlernkurse (FL2D, FL3D, ICP-ACC u. a.)
+* Eigene Trainings-Workshops von Better Change mit Teilnahmezertifikat (z. B. KFT, A-KFT)
 * Kursunterlagen in digitaler Form, die dauerhaft beim Kunden verbleiben
 * Zertifizierungen durch die jeweilige Zertifizierungsstelle (Flight Levels Academy, Scrum Alliance, ICAgile)
 * Bei Selbstlernkursen: Zugang zur Kursplattform ohne zeitliche Begrenzung; der Zugang wird nach Zahlungseingang freigeschaltet

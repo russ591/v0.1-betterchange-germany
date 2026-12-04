@@ -271,13 +271,15 @@ const field =
       var pick = id && form.querySelector('input[data-course-id="' + String(id).replace(/[^a-z0-9-]/gi, "") + '"]');
       if (pick) { pick.checked = true; update(); }
     }
-    document.querySelectorAll("[data-team-trigger]").forEach(function (t) {
-      t.addEventListener("click", function (e) {
-        e.preventDefault();
-        choose(t.getAttribute("data-team-trigger") || root.getAttribute("data-preselect"));
-        setOpen(true, false);
-        setTimeout(function () { root.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
-      });
+    // Delegated, so a trigger further down the page (after this script runs)
+    // works too.
+    document.addEventListener("click", function (e) {
+      var t = e.target.closest && e.target.closest("[data-team-trigger]");
+      if (!t) return;
+      e.preventDefault();
+      choose(t.getAttribute("data-team-trigger") || root.getAttribute("data-preselect"));
+      setOpen(true, false);
+      setTimeout(function () { root.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
     });
 
     // "Talk to us" on a course page links here with ?course=<id>, or #for-your-team.

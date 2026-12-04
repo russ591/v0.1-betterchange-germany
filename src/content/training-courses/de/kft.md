@@ -50,4 +50,6 @@ photo: three-at-the-board
 photoPosition: "50% 35%"
 howPhoto: empty-room-sunlit-1
 howPhotoPosition: "50% 50%"
+sidePhoto: boards-and-tables
+sidePhotoPosition: "50% 40%"
 ---

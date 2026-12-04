@@ -19,6 +19,7 @@
 // rather than sending a visitor off-site to LinkedIn from a browsing list.
 // Price is deliberately left out of every one of these listings; it shows
 // up once a visitor clicks through to the course or registration page.
+import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Badge from "@/components/Badge.astro";
@@ -236,7 +237,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                 )}
                 <div class="min-w-0 flex-1">
                   <div class="flex flex-wrap items-center gap-2">
-                    <a href={row.coursePath} class="font-semibold hover:underline">{row.course.data.name}</a>
+                    <a href={row.coursePath} class="font-semibold hover:underline"><CourseName name={row.course.data.name} /></a>
                   </div>
                   {row.trainers.length > 0 && (
                     <div class="mt-1 flex flex-wrap gap-1.5">
@@ -347,7 +348,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                       )}
                       <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-2">
-                          <a href={row.coursePath} class="font-semibold hover:underline">{row.course.data.name}</a>
+                          <a href={row.coursePath} class="font-semibold hover:underline"><CourseName name={row.course.data.name} /></a>
                         </div>
                         {row.trainers.length > 0 && (
                           <div class="mt-1 flex flex-wrap gap-1.5">

@@ -17,6 +17,14 @@ for (const [path, mod] of Object.entries(files)) {
 // Alt text per photo. A photo without an entry is a spare that no page uses
 // yet; using one anywhere fails the build until its alt text is written.
 const alt: Record<string, { en: string; de: string }> = {
+  "boards-and-tables": {
+    en: "Small groups at boards and tables, each working on its own system.",
+    de: "Kleine Gruppen an Boards und Tischen, jede arbeitet an ihrem eigenen System.",
+  },
+  "two-at-the-board": {
+    en: "Two participants at a board in a sunlit workshop room.",
+    de: "Zwei Teilnehmende an einem Board in einem sonnigen Workshopraum.",
+  },
   "big-room-tables-1": {
     en: "A large, high-ceilinged workshop room: small groups at tables and walls covered in sticky notes.",
     de: "Ein großer, heller Workshopraum: kleine Gruppen an Tischen, die Wände voller Haftnotizen.",

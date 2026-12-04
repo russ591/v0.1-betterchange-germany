@@ -1,4 +1,5 @@
 ---
+import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import Badge from "@/components/Badge.astro";
 import CourseMark from "@/components/CourseMark.astro";
@@ -37,7 +38,7 @@ const href = withSlash(`${prefix}/training/${baseSlug(categorySlug)}/${toPathSeg
       <div class="flex min-w-0 flex-1 items-center gap-3">
         <CourseMark courseId={baseSlug(course.id)} box="h-8 w-8" px={32} imgWidth={36} />
         <div class="min-w-0 flex-1">
-          <p class="text-[length:var(--text-small)] font-semibold leading-snug">{course.data.name}</p>
+          <p class="text-[length:var(--text-small)] font-semibold leading-snug"><CourseName name={course.data.name} /></p>
           {course.data.level && (
             <p class="text-[length:var(--text-caption)] text-neutral-500">{translateLevel(course.data.level, locale)}</p>
           )}
@@ -53,7 +54,7 @@ const href = withSlash(`${prefix}/training/${baseSlug(categorySlug)}/${toPathSeg
       <div class="flex items-center gap-3">
         <CourseMark courseId={baseSlug(course.id)} box="h-9 w-9" px={36} />
         <div>
-          <p class="font-semibold">{course.data.name}</p>
+          <p class="font-semibold"><CourseName name={course.data.name} /></p>
           {course.data.level && (
             <p class="text-[length:var(--text-caption)] text-neutral-500">{translateLevel(course.data.level, locale)}</p>
           )}
@@ -74,7 +75,7 @@ const href = withSlash(`${prefix}/training/${baseSlug(categorySlug)}/${toPathSeg
         <CourseMark courseId={baseSlug(course.id)} box="h-8 w-8" px={32} />
         <p class="eyebrow">{course.data.code}</p>
       </div>
-      <h3 class="mt-2 text-[length:var(--text-h4)]">{course.data.name}</h3>
+      <h3 class="mt-2 text-[length:var(--text-h4)]"><CourseName name={course.data.name} /></h3>
       <p class="mt-2 line-clamp-3 text-[length:var(--text-small)] text-neutral-600">
         {course.data.summary}
       </p>

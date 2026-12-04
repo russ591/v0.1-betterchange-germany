@@ -100,6 +100,9 @@ const trainingCourse = defineCollection({
     photoPosition: z.string().optional(),
     howPhoto: z.string().optional(),
     howPhotoPosition: z.string().optional(),
+    // Photo in the right half of "Why teams book it for themselves".
+    sidePhoto: z.string().optional(),
+    sidePhotoPosition: z.string().optional(),
     whoIsThisFor: z.array(z.string()),
     whatYoullLearn: z.array(z.string()),
     summary: z.string(),

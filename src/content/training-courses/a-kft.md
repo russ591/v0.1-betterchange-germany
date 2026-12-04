@@ -49,4 +49,6 @@ photo: group-at-the-wall
 photoPosition: "50% 35%"
 howPhoto: empty-loft
 howPhotoPosition: "50% 50%"
+sidePhoto: two-at-the-board
+sidePhotoPosition: "50% 40%"
 ---

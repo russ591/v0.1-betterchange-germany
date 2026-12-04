@@ -1,0 +1,12 @@
+---
+// A course name with its bracketed code kept on one line ("Advanced Kanban
+// for Teams (A-KFT)" never breaks inside "(A-" / "KFT)"). Display only: use
+// the plain `name` in form values and attributes.
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const match = name.match(/^(.*?)\s*(\([^)]*\))$/);
+---
+
+{match ? <>{match[1]}{" "}<span class="whitespace-nowrap">{match[2]}</span></> : name}

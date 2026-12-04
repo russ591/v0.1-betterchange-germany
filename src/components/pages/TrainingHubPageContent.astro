@@ -159,7 +159,7 @@ const prefix = locale === "de" ? "/de" : "";
               </svg>
             ))}
           </div>
-          <p class="mt-4 flex-1 text-[length:var(--text-body)] text-ink">"{testimonial.quote}"</p>
+          <p class="mt-4 flex-1 text-[length:var(--text-body)] text-ink">{locale === "de" ? "\u201E" : "\u201C"}{testimonial.quote}{locale === "de" ? "\u201C" : "\u201D"}</p>
           <div class="mt-6 border-t border-neutral-100 pt-4">
             <p class="text-[length:var(--text-small)] font-semibold">
               {testimonial.role}, {testimonial.location}
