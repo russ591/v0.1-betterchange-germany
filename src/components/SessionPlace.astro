@@ -45,31 +45,31 @@ const clipId = `bc-flag-${language}-${Math.random().toString(36).slice(2, 8)}`;
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true" focusable="false" class="shrink-0">
             {language === "it" && (<>
               <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
-              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="8" height="24" fill="#009246" /><rect x="8" y="0" width="8" height="24" fill="#FFFFFF" /><rect x="16" y="0" width="8" height="24" fill="#CE2B37" /></g>
+              <g clip-path={`url(#${clipId})`}><rect x="3" y="4" width="6" height="16.5" fill="#009246" /><rect x="9" y="4" width="6" height="16.5" fill="#FFFFFF" /><rect x="15" y="4" width="6" height="16.5" fill="#CE2B37" /></g>
             </>)}
             {language === "hr" && (<>
               <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
               <g clip-path={`url(#${clipId})`}>
-                <rect x="0" y="0" width="24" height="8" fill="#FF0000" /><rect x="0" y="8" width="24" height="8" fill="#FFFFFF" /><rect x="0" y="16" width="24" height="8" fill="#171796" />
-                <path d="M9.6 8.4h4.8v4.2a2.4 2.4 0 0 1-4.8 0Z" fill="#FFFFFF" />
-                <rect x="9.6" y="8.4" width="1.6" height="1.4" fill="#FF0000" /><rect x="12.8" y="8.4" width="1.6" height="1.4" fill="#FF0000" /><rect x="11.2" y="9.8" width="1.6" height="1.4" fill="#FF0000" /><rect x="9.6" y="11.2" width="1.6" height="1.4" fill="#FF0000" /><rect x="12.8" y="11.2" width="1.6" height="1.4" fill="#FF0000" /><rect x="11.2" y="12.6" width="1.6" height="1.2" fill="#FF0000" />
+                <rect x="3" y="4" width="18" height="5.5" fill="#FF0000" /><rect x="3" y="9.5" width="18" height="5.5" fill="#FFFFFF" /><rect x="3" y="15" width="18" height="5.5" fill="#171796" />
+                <g transform="translate(0 0.85)"><path d="M9.6 8.4h4.8v4.2a2.4 2.4 0 0 1-4.8 0Z" fill="#FFFFFF" />
+                <rect x="9.6" y="8.4" width="1.6" height="1.4" fill="#FF0000" /><rect x="12.8" y="8.4" width="1.6" height="1.4" fill="#FF0000" /><rect x="11.2" y="9.8" width="1.6" height="1.4" fill="#FF0000" /><rect x="9.6" y="11.2" width="1.6" height="1.4" fill="#FF0000" /><rect x="12.8" y="11.2" width="1.6" height="1.4" fill="#FF0000" /><rect x="11.2" y="12.6" width="1.6" height="1.2" fill="#FF0000" /></g>
               </g>
             </>)}
             {language === "es" && (<>
               <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
-              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="24" fill="#AA151B" /><rect x="0" y="6" width="24" height="12" fill="#F1BF00" /></g>
+              <g clip-path={`url(#${clipId})`}><rect x="3" y="4" width="18" height="16.5" fill="#AA151B" /><rect x="3" y="8.125" width="18" height="8.25" fill="#F1BF00" /></g>
             </>)}
             {language === "sv" && (<>
               <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
-              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="24" fill="#006AA7" /><rect x="6" y="0" width="4.5" height="24" fill="#FECC02" /><rect x="0" y="9.75" width="24" height="4.5" fill="#FECC02" /></g>
+              <g clip-path={`url(#${clipId})`}><rect x="3" y="4" width="18" height="16.5" fill="#006AA7" /><rect x="7.5" y="4" width="3.4" height="16.5" fill="#FECC02" /><rect x="3" y="10.7" width="18" height="3.1" fill="#FECC02" /></g>
             </>)}
             {language === "da" && (<>
               <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
-              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="24" fill="#C8102E" /><rect x="6" y="0" width="4" height="24" fill="#FFFFFF" /><rect x="0" y="10" width="24" height="4" fill="#FFFFFF" /></g>
+              <g clip-path={`url(#${clipId})`}><rect x="3" y="4" width="18" height="16.5" fill="#C8102E" /><rect x="7.5" y="4" width="3" height="16.5" fill="#FFFFFF" /><rect x="3" y="10.875" width="18" height="2.75" fill="#FFFFFF" /></g>
             </>)}
             {language === "de" && (<>
               <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
-              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="8" fill="#000000" /><rect x="0" y="8" width="24" height="8" fill="#DD0000" /><rect x="0" y="16" width="24" height="8" fill="#FFCE00" /></g>
+              <g clip-path={`url(#${clipId})`}><rect x="3" y="4" width="18" height="5.5" fill="#000000" /><rect x="3" y="9.5" width="18" height="5.5" fill="#DD0000" /><rect x="3" y="15" width="18" height="5.5" fill="#FFCE00" /></g>
             </>)}
             <path d={BUBBLE} stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
