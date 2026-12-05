@@ -1,7 +1,10 @@
 ---
 // A session's place line: a small map-pin icon before the location and, for a
 // session not taught in English, a speech-bubble icon and "Taught in Italian" /
-// "Auf Italienisch". English shows nothing extra. Used wherever a date appears
+// "Auf Italienisch". English shows nothing extra. The bubble is filled with the
+// language's flag (inline SVG, never emoji, clipped to the bubble, decoration
+// only); a language without a flag keeps the plain outline bubble. An online
+// session has no map pin (the word "Online" stays). Used wherever a date appears
 // (schedule lists, hub dates, course page dates, booking page). `showPlace`
 // false leaves out the location where a list shows dates only, so only the
 // language label remains (and nothing at all for English).
@@ -18,6 +21,11 @@ interface Props {
 const { session, showPlace = true, class: className = "" } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const label = taughtInLabel(session.data.language, locale);
+const language = session.data.language;
+const isOnline = session.data.location.trim().toLowerCase() === "online";
+const BUBBLE = "M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z";
+// Unique per instance, so a hidden copy (mobile menu) never breaks the clip.
+const clipId = `bc-flag-${language}-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
 {
@@ -25,17 +33,45 @@ const label = taughtInLabel(session.data.language, locale);
     <span class={`inline-flex flex-wrap items-center gap-x-3 gap-y-0.5 ${className}`}>
       {showPlace && (
         <span class="inline-flex items-center gap-1">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
+          {!isOnline && <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
             <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
             <circle cx="12" cy="10" r="2.3" />
-          </svg>
+          </svg>}
           <span>{session.data.location}</span>
         </span>
       )}
       {label && (
         <span class="inline-flex items-center gap-1 font-semibold text-ink">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
-            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12Z" />
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true" focusable="false" class="shrink-0">
+            {language === "it" && (<>
+              <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
+              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="8" height="24" fill="#009246" /><rect x="8" y="0" width="8" height="24" fill="#FFFFFF" /><rect x="16" y="0" width="8" height="24" fill="#CE2B37" /></g>
+            </>)}
+            {language === "hr" && (<>
+              <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
+              <g clip-path={`url(#${clipId})`}>
+                <rect x="0" y="0" width="24" height="8" fill="#FF0000" /><rect x="0" y="8" width="24" height="8" fill="#FFFFFF" /><rect x="0" y="16" width="24" height="8" fill="#171796" />
+                <path d="M9.6 8.4h4.8v4.2a2.4 2.4 0 0 1-4.8 0Z" fill="#FFFFFF" />
+                <rect x="9.6" y="8.4" width="1.6" height="1.4" fill="#FF0000" /><rect x="12.8" y="8.4" width="1.6" height="1.4" fill="#FF0000" /><rect x="11.2" y="9.8" width="1.6" height="1.4" fill="#FF0000" /><rect x="9.6" y="11.2" width="1.6" height="1.4" fill="#FF0000" /><rect x="12.8" y="11.2" width="1.6" height="1.4" fill="#FF0000" /><rect x="11.2" y="12.6" width="1.6" height="1.2" fill="#FF0000" />
+              </g>
+            </>)}
+            {language === "es" && (<>
+              <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
+              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="24" fill="#AA151B" /><rect x="0" y="6" width="24" height="12" fill="#F1BF00" /></g>
+            </>)}
+            {language === "sv" && (<>
+              <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
+              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="24" fill="#006AA7" /><rect x="6" y="0" width="4.5" height="24" fill="#FECC02" /><rect x="0" y="9.75" width="24" height="4.5" fill="#FECC02" /></g>
+            </>)}
+            {language === "da" && (<>
+              <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
+              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="24" fill="#C8102E" /><rect x="6" y="0" width="4" height="24" fill="#FFFFFF" /><rect x="0" y="10" width="24" height="4" fill="#FFFFFF" /></g>
+            </>)}
+            {language === "de" && (<>
+              <defs><clipPath id={clipId}><path d={BUBBLE} /></clipPath></defs>
+              <g clip-path={`url(#${clipId})`}><rect x="0" y="0" width="24" height="8" fill="#000000" /><rect x="0" y="8" width="24" height="8" fill="#DD0000" /><rect x="0" y="16" width="24" height="8" fill="#FFCE00" /></g>
+            </>)}
+            <path d={BUBBLE} stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
           <span>{label}</span>
         </span>
