@@ -1,7 +1,8 @@
 // The language a session is taught in. `en` is the default and is never
 // labelled anywhere; every other language gets "Taught in <language>" /
-// "Auf <Sprache>" next to the session's location (SessionPlace.astro). No
-// flags, no codes: only the language's name. To add a language, add it to
+// "Auf <Sprache>" next to the session's location (SessionPlace.astro), with the
+// language's flag inside the speech-bubble icon (decoration only, inline SVG in
+// SessionPlace.astro; a new language also needs its flag there). To add a language, add it to
 // `SESSION_LANGUAGES` (and to the `language` enum in content.config.ts).
 import type { Locale } from "@/lib/i18n";
 
