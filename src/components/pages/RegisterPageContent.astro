@@ -47,7 +47,10 @@ const prefix = locale === "de" ? "/de" : "";
 // locale therefore gets its own form name; submission-created.js accepts
 // both.
 const registrationFormName = locale === "de" ? "registration-de" : "registration";
-const sessionTrainers = await getTrainersForSessions([session]);
+// A self-paced-only course with its own copy (FLIN) has no trainer at your
+// side, so the "Your trainer" box is left out.
+const hideTrainers = Boolean(course.data.selfPacedCopy) && session.data.format === "self-paced";
+const sessionTrainers = hideTrainers ? [] : await getTrainersForSessions([session]);
 // Display copy under each trainer: their note for this course's category and
 // a link to the full profile (only when they have one). Never part of the form.
 const trainerNotes = await Promise.all(
