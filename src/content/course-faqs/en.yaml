@@ -154,9 +154,9 @@ families:
       - id: self-paced
         question: "Can I study at my own pace?"
         answer: >-
-          Yes. Every Flight Levels course (FLIN, FL2D, FL3D and FLSA) is also
-          available as a self-paced online course, with trainer check-ins along the
-          way and unlimited access to the material. You'll receive an email with
+          Yes. FLIN is a self-paced online course, and FL2D, FL3D and FLSA are also
+          available as self-paced online courses, with trainer check-ins along the
+          way. Access to the material has no time limit. You'll receive an email with
           your access link as soon as payment has been received (for FL2D, FL3D
           and FLSA together with your FLIN access link).
   - id: kanban
