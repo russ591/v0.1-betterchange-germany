@@ -42,9 +42,10 @@ const rest = restParts.join(" · ");
     }
     <div class="flex flex-col gap-2">
       <div class="flex aspect-video flex-col justify-center rounded-[var(--radius-card)] border border-neutral-200 bg-mist-light p-4 shadow-card">
-        <p class="whitespace-nowrap text-[length:var(--text-small)] text-neutral-700">
-          <strong class="text-[length:var(--text-h3)] font-bold text-ink">{data.facts.chapters}</strong> {chaptersLabel}
-          &middot; <strong class="text-[length:var(--text-h3)] font-bold text-ink">{data.facts.steps}</strong> {stepsLabel}
+        <p class="text-[length:var(--text-small)] text-neutral-700">
+          <span class="whitespace-nowrap"><strong class="text-[length:var(--text-h3)] font-bold text-ink">{data.facts.chapters}</strong> {chaptersLabel}</span>
+          <span aria-hidden="true">&middot;</span>
+          <span class="whitespace-nowrap"><strong class="text-[length:var(--text-h3)] font-bold text-ink">{data.facts.steps}</strong> {stepsLabel}</span>
         </p>
         <p class="mt-1 text-[length:var(--text-small)] leading-snug text-neutral-700">{rest}</p>
       </div>

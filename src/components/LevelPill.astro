@@ -1,0 +1,21 @@
+---
+// The course level pill (Foundation, Practitioner, Advanced, Expert), one look
+// everywhere: hub cards and course page headers. Colours from `levelPillClasses`,
+// label translated by `translateLevel()`. Renders nothing without a level.
+import { levelPillClasses, translateLevel } from "@/data/levelIcons";
+import type { Locale } from "@/lib/i18n";
+
+interface Props {
+  level?: string;
+  locale: Locale;
+}
+const { level, locale } = Astro.props;
+---
+
+{
+  level && (
+    <span class={`level-pill inline-flex items-center rounded-[var(--radius-pill)] px-3 py-1 text-[length:var(--text-caption)] font-bold uppercase tracking-[0.03em] ${levelPillClasses[level] ?? "bg-neutral-100 text-neutral-700"}`}>
+      {translateLevel(level, locale)}
+    </span>
+  )
+}

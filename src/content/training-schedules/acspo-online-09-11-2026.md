@@ -7,6 +7,7 @@ trainers:
   - giuseppe-de-simone
 price: €1,300–€1,600
 status: available
+language: it
 isExternal: true
 externalUrl: https://www.betterchange-consulting.it/event-details/advanced-certified-scrum-product-owner-acspo-202606/
 sourceId: '18321'

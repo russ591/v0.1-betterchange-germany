@@ -17,13 +17,15 @@ import CourseMark from "@/components/CourseMark.astro";
 import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
 import { getWorkshopCopy } from "@/data/workshopCopy";
 import TeamEnquiry from "@/components/TeamEnquiry.astro";
-import { levelIcons, levelPillClasses, translateLevel } from "@/data/levelIcons";
+import LevelPill from "@/components/LevelPill.astro";
+import { levelIcons, translateLevel } from "@/data/levelIcons";
 import { germanizePrice } from "@/lib/prices";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import MeetTheTrainers from "@/components/MeetTheTrainers.astro";
-import LanguageTag from "@/components/LanguageTag.astro";
+import NamedTestimonials from "@/components/NamedTestimonials.astro";
+import SessionPlace from "@/components/SessionPlace.astro";
 import { formatSessionDate, onlineDetail } from "@/lib/dates";
 import { registrationHref } from "@/lib/registrationLink";
 
@@ -184,7 +186,7 @@ const courseDates = (id: string) =>
                           {formatSessionDate(session, course, "long", locale, false)}
                           {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(session, locale)}</span>}
                         </span>
-                        <LanguageTag session={session} />
+                        <SessionPlace session={session} showPlace={false} />
                       </span>
                       <span class="font-semibold">
                         {t("schedule.register")} <span aria-hidden="true">&rarr;</span>
@@ -252,11 +254,7 @@ const courseDates = (id: string) =>
               )}
               <div class="flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                  {course.data.level && (
-                    <span class={`level-pill inline-flex items-center rounded-[var(--radius-pill)] px-3 py-1 text-[length:var(--text-caption)] font-bold uppercase tracking-[0.03em] ${levelPillClasses[course.data.level] ?? "bg-neutral-100 text-neutral-700"}`}>
-                      {translateLevel(course.data.level, locale)}
-                    </span>
-                  )}
+                  <LevelPill level={course.data.level} locale={locale} />
                   <span class="inline-flex items-center gap-1.5 rounded-[var(--radius-pill)] border border-neutral-200 py-0.5 pl-0.5 pr-2.5 text-[length:var(--text-caption)] font-semibold text-neutral-600">
                     {badge || ownBadge ? (
                       <CourseMark courseId={baseSlug(course.id)} box="h-5 w-5" px={20} imgWidth={40} />
@@ -317,6 +315,8 @@ const courseDates = (id: string) =>
 
 <MeetTheTrainers trainers={categoryTrainers} categoryId={baseSlug(category.id)} roleOverrides={courses.some((c) => c.data.workshop) ? { "russell-hill": getWorkshopCopy(locale).trainerRole } : {}} />
 
+{baseSlug(category.id) === "kanban" && <NamedTestimonials page="kanban-hub" locale={locale} />}
+
 {
   !courses.some((c) => c.data.workshop) && (
 <Section
@@ -326,6 +326,7 @@ const courseDates = (id: string) =>
       : `${t("training.upcomingPrefix")} ${category.data.name} ${t("training.upcomingSuffix")}`
   }
   heading={t("training.nextScheduledSessions")}
+  intro={t("schedule.taughtInNote")}
   class="bg-mist-light"
 >
   <ScheduleList

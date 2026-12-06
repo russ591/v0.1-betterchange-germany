@@ -50,6 +50,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { detectLanguage } from "./sync-language.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_PATH = join(ROOT, "sync", "state.json");
@@ -669,7 +670,7 @@ async function main() {
   const sessionBySourceId = Object.fromEntries(sessions.filter((x) => x.sourceId).map((x) => [x.sourceId, x]));
   const decide = (e) => decideEvent(e, courses, profiles, decisions, importedIds);
 
-  const report = { mode: MODE, generatedAt: new Date().toISOString(), source: FROM_DIR ? "dir" : USE_API ? "api" : "snapshot", snapshot: raw.snapshot || null, postTypes: publicTypes, resourcesType, newPosts: [], newFellows: [], skippedWebinars: 0, skippedPostsByDecision: 0, webinarWriteups: 0, newEvents: [], changedEvents: [], removedEvents: [], skippedEvents: [], questions: [], possiblyMissingOnDe: [], sessionMatches: [], forgotten: FORGET, notRecorded: [], trainerMismatches: [], sessionsToRemove: [], sessionsToLink: [], counts: {} };
+  const report = { mode: MODE, generatedAt: new Date().toISOString(), source: FROM_DIR ? "dir" : USE_API ? "api" : "snapshot", snapshot: raw.snapshot || null, postTypes: publicTypes, resourcesType, newPosts: [], newFellows: [], skippedWebinars: 0, skippedPostsByDecision: 0, webinarWriteups: 0, newEvents: [], changedEvents: [], removedEvents: [], skippedEvents: [], questions: [], possiblyMissingOnDe: [], sessionMatches: [], forgotten: FORGET, notRecorded: [], trainerMismatches: [], languageMismatches: [], sessionsToRemove: [], sessionsToLink: [], counts: {} };
 
   // "Today" for the upcoming/past split is the day the snapshot was built:
   // the .com snippet keeps every event starting on or after that day.
@@ -734,10 +735,15 @@ async function main() {
         report.trainerMismatches.push({ id: e.id, title: e.title, start: e.start, session: local.file, local: have, localName: local.trainerName || null, com: want, source: cls.trainer.source });
       }
     }
+    if (local) {
+      const have = local.language || "en";
+      const want = detectLanguage(e, decisions);
+      if (have !== want) report.languageMismatches.push({ id: e.id, title: e.title, start: e.start, session: local.file, have, want });
+    }
     const prev = state.events[e.id];
     // An event recorded as an open question that can now be placed (the
     // Trainer field was filled in, a decision was added) is new, not changed.
-    if (!prev || prev.question) report.newEvents.push({ ...e, course: cls.course, trainer: cls.trainer });
+    if (!prev || prev.question) report.newEvents.push({ ...e, course: cls.course, trainer: cls.trainer, language: detectLanguage(e, decisions) });
     else {
       const ch = eventChanges(prev, e);
       if (ch.length) report.changedEvents.push({ ...e, changes: ch });
@@ -859,7 +865,7 @@ async function main() {
     return;
   }
 
-  const nothingToSync = !report.newPosts.length && !report.newEvents.length && !report.changedEvents.length && !report.removedEvents.length && !report.questions.length && !report.trainerMismatches.length && !report.sessionsToRemove.length && !report.sessionsToLink.length;
+  const nothingToSync = !report.newPosts.length && !report.newEvents.length && !report.changedEvents.length && !report.removedEvents.length && !report.questions.length && !report.trainerMismatches.length && !report.languageMismatches.length && !report.sessionsToRemove.length && !report.sessionsToLink.length;
   const nothing = MODE === "check" && nothingToSync && !report.newFellows.length;
 
   if (JSON_OUT) {
@@ -886,8 +892,9 @@ async function main() {
       for (const i of items) console.log(`  - ${fmt(i)}`);
     };
     section("New posts (non-webinar; resources count as posts)", report.newPosts, (p) => `#${p.id} ${p.title} [${p.date.slice(0, 10)}${p.author ? `, ${p.author}` : ""}${p.type !== "post" ? `, type ${p.type}` : ""}]${p.webinarNote ? ` ${p.webinarNote} |` : ""}${p.authorDecision ? ` author by decision: ${p.authorDecision} |` : ""} ${p.link}`);
-    section("New non-German events", report.newEvents, (e) => `#${e.id} ${e.title} | course: ${e.course} | ${e.start}${e.end && e.end !== e.start ? ` to ${e.end}` : ""} | ${[e.city, e.country].filter(Boolean).join(", ") || (e.online ? "Online" : "?")} | ${e.cost || "no cost given"} | trainer: ${trainerLabel(e.trainer)} | organizer: ${e.organizers.join(", ") || "-"} | ${e.registrationUrl || e.url}`);
+    section("New non-German events", report.newEvents, (e) => `#${e.id} ${e.title} | course: ${e.course} | ${e.start}${e.end && e.end !== e.start ? ` to ${e.end}` : ""} | ${[e.city, e.country].filter(Boolean).join(", ") || (e.online ? "Online" : "?")} | ${e.cost || "no cost given"} | trainer: ${trainerLabel(e.trainer)} | language: ${e.language} | organizer: ${e.organizers.join(", ") || "-"} | ${e.registrationUrl || e.url}`);
     section("Changed non-German events", report.changedEvents, (e) => `#${e.id} ${e.title}: ${e.changes.map((ch) => `${ch.field} ${ch.from} -> ${ch.to}`).join("; ")}`);
+    section("Synced sessions whose language differs from .com (set `language:` in the session file)", report.languageMismatches, (m) => `${m.session}: language ${m.have} here, .com says ${m.want} | #${m.id} ${m.title} ${m.start}`);
     section("Synced sessions whose trainer differs from .com (update the session file)", report.trainerMismatches, (m) => `${m.session}: trainers ${m.local.length ? m.local.join(", ") : "(none)"}${m.localName ? ` / trainerName ${m.localName}` : ""} here, but .com (${m.source}) says ${m.com.join(", ")} | #${m.id} ${m.title} ${m.start}`);
     section("Removed or cancelled non-German events", report.removedEvents, (e) => `#${e.id ?? "?"} ${e.title} | ${e.start}`);
     section("External sessions to remove (no upcoming .com event; .com is the source of truth)", report.sessionsToRemove, (x) => `${x.session} | ${x.course} | ${x.date} | ${x.location || "?"}${x.sourceId ? ` | sourceId ${x.sourceId}` : ""}: ${x.reason}`);

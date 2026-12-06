@@ -77,7 +77,7 @@ export const en = {
   // Sold-out sessions point at the next bookable date of the same course
   "schedule.nextDate": "Next date",
   // "Book 6-7 Apr 2027" -- the date goes in between
-  "schedule.language.de": "In German",
+  "schedule.taughtInNote": "Taught in English unless marked otherwise.",
   "schedule.nextAvailablePrefix": "Next available",
   "schedule.nextAvailableSuffix": "",
   "schedule.nextAvailableDate": "Next available date",
@@ -156,6 +156,9 @@ export const en = {
   "training.noSessionsForDisciplineSuffix": "sessions are currently scheduled.",
 
   "course.whoFor": "Who is this course for?",
+  "testimonials.heading": "What participants say",
+  "testimonials.readPost": "Read the post on LinkedIn",
+  "testimonials.readRecommendation": "Read the recommendation on LinkedIn",
   "course.whatLearn": "What you'll learn",
   "course.howToTake": "How to take this course",
   "course.chooseFormat": "Choose the format that fits you",
@@ -396,7 +399,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "schedule.letUsKnow": "Kontakt aufnehmen",
   "schedule.filterDiscipline": "Disziplin",
   "schedule.nextDate": "Nächster Termin",
-  "schedule.language.de": "Auf Deutsch",
+  "schedule.taughtInNote": "Unterricht auf Englisch, sofern nicht anders angegeben.",
   "schedule.nextAvailablePrefix": "Nächster Termin:",
   "schedule.nextAvailableSuffix": "",
   // Never had a sold-out session before this pair was needed
@@ -469,6 +472,9 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "training.nextScheduledSessions": "Nächste Termine",
 
   "course.whoFor": "Für wen ist dieser Kurs geeignet?",
+  "testimonials.heading": "Was Teilnehmende sagen",
+  "testimonials.readPost": "Beitrag auf LinkedIn lesen",
+  "testimonials.readRecommendation": "Empfehlung auf LinkedIn lesen",
   "course.whatLearn": "Lerninhalte",
   "course.howToTake": "Kursformate",
   "course.chooseFormat": "Das passende Format wählen",

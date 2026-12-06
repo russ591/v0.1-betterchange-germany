@@ -13,11 +13,22 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
-  // Astro's built-in 404 exclusion only catches the bare /404 page; the
-  // German 404 at /de/404 is a distinct routed page (not the special
-  // 404.html file) so it needs excluding explicitly too.
+  // Left out of the sitemap: /admin, the 404 pages (Astro's built-in 404
+  // exclusion only catches the bare /404; /de/404 is a distinct routed page),
+  // the four thank-you pages (also noindex), and the old KMP booking pages
+  // (kmp1-/kmp2-...), which now 301 to KFT and A-KFT.
   integrations: [
-    sitemap({ filter: (page) => !page.includes("/admin") && !/\/404\/?$/.test(new URL(page).pathname) }),
+    sitemap({
+      filter: (page) => {
+        const path = new URL(page).pathname;
+        return (
+          !path.includes("/admin") &&
+          !/\/404\/?$/.test(path) &&
+          !/^(\/de)?(\/training\/register)?\/thank-you\/?$/.test(path) &&
+          !/^(\/de)?\/training\/register\/kmp[12]-/.test(path)
+        );
+      },
+    }),
   ],
   vite: {
     plugins: [tailwindcss()],

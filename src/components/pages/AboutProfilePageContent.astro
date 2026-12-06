@@ -259,7 +259,7 @@ const hasSidebar = upcomingSessions.length > 0 || recentArticles.length > 0;
                     <div class="flex min-w-0 flex-1 items-center gap-3">
                       {b?.kind === "own" && (
                         <span class="flex h-8 w-8 shrink-0 items-center justify-center">
-                          <CourseBadge code={b.own.code} level={b.own.level} size={32} small />
+                          <CourseBadge code={b.own.code} level={b.own.level} size={32} />
                         </span>
                       )}
                       {b?.kind === "badge" && (

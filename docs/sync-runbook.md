@@ -98,6 +98,7 @@ Only non-German training events reach this step. The script already skips events
      - bent-myllerup            # coach-profiles id; omit if the trainer has no profile and use trainerName instead
    price: from DKK 7,000        # exactly as given on .com, in its own currency
    status: available
+   language: it                 # only when not English: copy the `language:` the report shows for the event (en is the default, omit it)
    isExternal: true
    externalUrl: https://...     # the .com event's registration link ("website" field)
    sourceId: '5101'             # the .com event id

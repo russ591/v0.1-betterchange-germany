@@ -165,10 +165,10 @@ const trainingSchedule = defineCollection({
     price: z.string(),
     offer: z.string().optional(),
     notes: z.string().optional(),
-    // Language the session is run in. English is the default and shows no
-    // label; anything else gets a small tag next to the date everywhere the
-    // date appears (LanguageTag.astro).
-    language: z.enum(["en", "de"]).default("en"),
+    // Language the session is taught in. English is the default and shows no
+    // label; anything else adds "Taught in Italian" to the location line
+    // everywhere a date appears (SessionPlace.astro, src/lib/sessionLanguage.ts).
+    language: z.enum(["en", "de", "it", "hr", "es", "sv", "da"]).default("en"),
     // "cancelled": the date will not go ahead. The file stays as a record,
     // every listing hides it (src/lib/dates.ts) and its registration page
     // shows a cancelled notice with no form and no waitlist.
@@ -441,11 +441,23 @@ const trainingHubPage = defineCollection({
       z.object({
         quote: z.string(),
         role: z.string(),
-        location: z.string(),
-        course: z.string(),
-        format: z.string(),
-        // Also shown on that course's page (a course id such as "kft").
-        showOnCourse: z.string().optional(),
+        // Anonymous quotes (the training overview) carry location, course
+        // and format; named ones carry name, href and placements instead.
+        location: z.string().optional(),
+        course: z.string().optional(),
+        format: z.string().optional(),
+        // Named testimonial: the person's name, the public LinkedIn post or
+        // recommendation it comes from, and which kind that link is (picks
+        // the link label). Never used for review or rating structured data.
+        name: z.string().optional(),
+        href: z.string().url().optional(),
+        linkKind: z.enum(["post", "recommendation"]).optional(),
+        // Where a named testimonial is shown, and its position there (lower
+        // first). A testimonial with placements is not shown on the
+        // training overview.
+        placements: z
+          .array(z.object({ page: z.enum(["kft", "a-kft", "kanban-hub"]), order: z.number() }))
+          .optional(),
       })
     ),
     ratingValue: z.string(),

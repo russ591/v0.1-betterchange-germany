@@ -23,7 +23,7 @@ import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Badge from "@/components/Badge.astro";
-import LanguageTag from "@/components/LanguageTag.astro";
+import SessionPlace from "@/components/SessionPlace.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
 import { certificationLogos } from "@/data/certifications";
 import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
@@ -222,7 +222,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
               <div class="flex items-start gap-2.5">
                 {b?.kind === "own" && (
                   <span class="flex h-7 w-7 shrink-0 items-center justify-center">
-                    <CourseBadge code={b.own.code} level={b.own.level} size={28} small />
+                    <CourseBadge code={b.own.code} level={b.own.level} size={28} />
                   </span>
                 )}
                 {b?.kind === "badge" && (
@@ -257,9 +257,8 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                 <div class="min-w-0">
                   <p class="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
                     {formatSessionDate(row.session, row.course, "long", locale)}
-                    <LanguageTag session={row.session} />
                   </p>
-                  <p class="text-neutral-500">{row.session.data.location}</p>
+                  <p class="text-neutral-500"><SessionPlace session={row.session} /></p>
                 </div>
                 {row.session.data.status === "sold-out" ? (
                   row.next ? (
@@ -333,7 +332,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                     <div class="flex items-start gap-2.5">
                       {b?.kind === "own" && (
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center">
-                          <CourseBadge code={b.own.code} level={b.own.level} size={28} small />
+                          <CourseBadge code={b.own.code} level={b.own.level} size={28} />
                         </span>
                       )}
                       {b?.kind === "badge" && (
@@ -360,7 +359,6 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                   </td>
                   <td class="whitespace-nowrap px-4 py-4 font-medium sm:px-5">
                     {formatSessionDate(row.session, row.course, "long", locale)}
-                    <LanguageTag session={row.session} class="ml-2" />
                     {row.next && (
                       <a
                         href={registrationHref(row.next, prefix)}
@@ -370,7 +368,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                       </a>
                     )}
                   </td>
-                  <td class="px-4 py-4 text-neutral-600 sm:px-5">{row.session.data.location}</td>
+                  <td class="px-4 py-4 text-neutral-600 sm:px-5"><SessionPlace session={row.session} /></td>
                   <td class="px-4 py-4 sm:px-5">
                     <Badge format={row.session.data.format} />
                   </td>
