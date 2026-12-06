@@ -11,6 +11,7 @@ import CTABanner from "@/components/CTABanner.astro";
 import CourseScreenshot from "@/components/CourseScreenshot.astro";
 import FormatComparison from "@/components/FormatComparison.astro";
 import LevelPill from "@/components/LevelPill.astro";
+import SelfPacedFaq from "@/components/SelfPacedFaq.astro";
 import { flinImage, widthsUpTo } from "@/lib/flinImages";
 import { germanizePrice } from "@/lib/prices";
 import { translateOffer } from "@/data/offerCopy";
@@ -46,8 +47,8 @@ const stepNumber = "flex h-7 w-7 shrink-0 items-center justify-center rounded-fu
 <Section class="bg-mist-light">
   <div class="mb-8">
     <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-      <LevelPill level={course.data.level} locale={locale} />
       <p class="eyebrow">{t("flsp.spEyebrow")} &middot; <span class="whitespace-nowrap">{course.data.code}</span></p>
+      <LevelPill level={course.data.level} locale={locale} />
     </div>
     <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">
       {t("selfPaced.eyebrowPrefix")} {course.data.name}
@@ -193,16 +194,7 @@ const stepNumber = "flex h-7 w-7 shrink-0 items-center justify-center rounded-fu
 </Section>
 
 <Section heading={t("selfPaced.faqHeading")}>
-  <div class="max-w-2xl space-y-4">
-    {
-      faqs.map((item) => (
-        <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-5">
-          <p class="font-semibold">{item.question}</p>
-          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{item.answer}</p>
-        </div>
-      ))
-    }
-  </div>
+  <SelfPacedFaq own={faqs} />
 </Section>
 
 <CTABanner tone="light" heading={t("selfPaced.readyHeading")} ctaLabel={t("schedule.startNow")} ctaHref={bookHref} />

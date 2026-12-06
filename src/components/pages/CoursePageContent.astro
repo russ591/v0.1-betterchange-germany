@@ -196,8 +196,8 @@ const selfPacedForCards = upcoming.find((s) => s.data.format === "self-paced");
           )}
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <LevelPill level={course.data.level} locale={locale} />
               <p class="eyebrow">{category.data.name} &middot; <span class="whitespace-nowrap">{course.data.code}</span></p>
+              <LevelPill level={course.data.level} locale={locale} />
             </div>
             <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]"><CourseName name={course.data.name} /></h1>
           </div>
@@ -246,8 +246,8 @@ const selfPacedForCards = upcoming.find((s) => s.data.format === "self-paced");
   {!isWorkshop && (
     <div class="mb-8">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <LevelPill level={course.data.level} locale={locale} />
               <p class="eyebrow">{category.data.name} &middot; <span class="whitespace-nowrap">{course.data.code}</span></p>
+              <LevelPill level={course.data.level} locale={locale} />
             </div>
       <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">
         <CourseName name={course.data.name} />
@@ -379,17 +379,21 @@ const selfPacedForCards = upcoming.find((s) => s.data.format === "self-paced");
               const isSelfPaced = session.data.format === "self-paced";
               const isSoldOut = session.data.status === "sold-out";
               const isNextAvailable = nextAvailableIds.has(session.id);
+              // Self-paced row of FL2D/FL3D/FLSA: the row books (its action is the
+              // stretched link) and a second link, never nested, goes to the page.
+              const splitRow = isSelfPaced && !!selfPacedPage && !isSoldOut;
+              const Row = splitRow ? "div" : "a";
+              const rowProps = splitRow ? {} : { href: registrationHref(session, prefix), ...registrationLinkAttrs(session) };
               return (
-                <a
-                  href={isSelfPaced && selfPacedPage ? selfPacedHref : registrationHref(session, prefix)}
-                  {...(isSelfPaced && selfPacedPage ? {} : registrationLinkAttrs(session))}
-                  class={`block border-b border-neutral-100 px-5 py-4 transition-colors last:border-0 ${
+                <Row
+                  {...rowProps}
+                  class={`block border-b border-neutral-100 px-5 py-4 transition-colors last:border-0 ${splitRow ? "relative has-[a:focus-visible]:outline has-[a:focus-visible]:outline-2 has-[a:focus-visible]:-outline-offset-2 has-[a:focus-visible]:outline-ink " : ""}${
                     isSoldOut ? "bg-neutral-50 text-neutral-500" : isSelfPaced ? "bg-lime/10 hover:bg-lime/20" : "hover:bg-mist-light"
                   }`}
                 >
                   <div class="flex flex-col-reverse items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                     <span class="flex flex-wrap items-center gap-2 font-bold">
-                      {isSelfPaced ? t("badge.selfPaced") : formatSessionDate(session, course, "long", locale, false)}
+                      {isSelfPaced ? (selfPacedPage && locale === "de" ? t("course.selfPacedTitle") : t("badge.selfPaced")) : formatSessionDate(session, course, "long", locale, false)}
                       {onlineDetail(session, locale) && <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(session, locale)}</span>}
                       {isNextAvailable && (
                         <span class="rounded-[var(--radius-pill)] bg-lime px-2 py-0.5 text-[length:var(--text-caption)] font-semibold text-ink">
@@ -427,9 +431,17 @@ const selfPacedForCards = upcoming.find((s) => s.data.format === "self-paced");
                           {t("schedule.joinWaitlist")} <span aria-hidden="true">→</span>
                         </span>
                       </span>
+                    ) : splitRow ? (
+                        <a
+                          href={registrationHref(session, prefix)}
+                          {...registrationLinkAttrs(session)}
+                          class="text-[length:var(--text-small)] font-semibold text-ink after:absolute after:inset-0 focus-visible:outline-none"
+                        >
+                          {t("schedule.startNow")} <span aria-hidden="true">→</span>
+                        </a>
                     ) : (
                       <span class="text-[length:var(--text-small)] font-semibold text-ink">
-                        {isSelfPaced ? (selfPacedPage ? t("flsp.seeInside") : t("schedule.startNow")) : t("schedule.register")} <span aria-hidden="true">→</span>
+                        {isSelfPaced ? t("schedule.startNow") : t("schedule.register")} <span aria-hidden="true">→</span>
                       </span>
                     )}
                   </div>
@@ -438,7 +450,20 @@ const selfPacedForCards = upcoming.find((s) => s.data.format === "self-paced");
                       {translateOffer(session.data.offer, locale)}
                     </p>
                   )}
-                </a>
+                  {splitRow && (
+                    <a
+                      href={selfPacedHref}
+                      class="relative z-10 mt-3 flex items-center gap-1.5 border-t border-dashed border-neutral-300 pt-2.5 text-[length:var(--text-caption)] font-semibold text-neutral-600 transition-colors hover:text-ink"
+                    >
+                      <svg aria-hidden="true" viewBox="0 0 16 16" class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="8" cy="8" r="6.5" />
+                        <path d="M8 7.2v4" stroke-linecap="round" />
+                        <circle cx="8" cy="4.9" r=".6" fill="currentColor" stroke="none" />
+                      </svg>
+                      <span>{t("flsp.whatsInSelfPaced")} <span aria-hidden="true">→</span></span>
+                    </a>
+                  )}
+                </Row>
               );
             })
           )

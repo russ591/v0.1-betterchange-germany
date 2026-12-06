@@ -17,6 +17,8 @@ import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink"
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
+import SelfPacedFaq from "@/components/SelfPacedFaq.astro";
+import LevelPill from "@/components/LevelPill.astro";
 import type { TrainerEntry } from "@/lib/trainers";
 
 interface Props {
@@ -66,7 +68,10 @@ const trainerSession = course.data.selfPacedPage
 <Section class="bg-mist-light">
   <div class="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-start">
     <div class="min-w-0">
-      <p class="eyebrow">{t("selfPaced.eyebrowPrefix")} &middot; {course.data.code}</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p class="eyebrow">{t("selfPaced.eyebrowPrefix")} &middot; {course.data.code}</p>
+        <LevelPill level={course.data.level} locale={locale} />
+      </div>
       <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">
         {t("selfPaced.eyebrowPrefix")} {course.data.name}
       </h1>
@@ -125,19 +130,11 @@ const trainerSession = course.data.selfPacedPage
 </Section>
 
 <Section heading={t("selfPaced.faqHeading")} class="bg-mist-light">
-  <div class="max-w-2xl space-y-4">
-    {
-      (course.data.selfPacedFaq.length > 0
-        ? course.data.selfPacedFaq
-        : [{ question: t("selfPaced.faqCertificationQuestion"), answer: t("selfPaced.faqCertificationAnswer") }]
-      ).map((item) => (
-        <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-5">
-          <p class="font-semibold">{item.question}</p>
-          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{item.answer}</p>
-        </div>
-      ))
-    }
-  </div>
+  <SelfPacedFaq
+    own={course.data.selfPacedFaq.length > 0
+      ? course.data.selfPacedFaq
+      : [{ question: t("selfPaced.faqCertificationQuestion"), answer: t("selfPaced.faqCertificationAnswer") }]}
+  />
 </Section>
 
 <CTABanner

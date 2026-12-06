@@ -375,6 +375,10 @@ export const en = {
   "flsp.chaptersFlin": "Flight Levels Introduction (FLIN) is included, and it's worth doing first.",
   "flsp.compareEyebrow": "Choosing a format",
   "flsp.compareHeading": "Self-paced or trainer-led?",
+  "schedule.whatsInside": "What's inside",
+  "flsp.whatsInSelfPaced": "What's in the self-paced workshop?",
+  "selfPaced.faqPayQuestion": "How do I pay? Can my employer pay?",
+  "selfPaced.faqPayAnswer": "You don't pay at booking. You receive a VAT invoice by email straight away, made out to your company if you like, and pay by bank transfer. Your access link follows as soon as the payment arrives.",
 } as const;
 
 export type UIKey = keyof typeof en;
@@ -743,6 +747,10 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "flsp.chaptersFlin": "Die Flight Levels Introduction (FLIN) ist inklusive und am besten vorab durchzuarbeiten.",
   "flsp.compareEyebrow": "Format wählen",
   "flsp.compareHeading": "Im eigenen Tempo oder trainergeführt?",
+  "schedule.whatsInside": "Was steckt drin?",
+  "flsp.whatsInSelfPaced": "Was steckt im Selbstlern-Workshop?",
+  "selfPaced.faqPayQuestion": "Wie wird bezahlt? Kann der Arbeitgeber die Rechnung übernehmen?",
+  "selfPaced.faqPayAnswer": "Bezahlt wird nicht bei der Buchung. Die Rechnung mit ausgewiesener MwSt. kommt sofort per E-Mail, auf Wunsch auf das Unternehmen ausgestellt, und wird per Überweisung bezahlt. Der Zugangslink folgt, sobald die Zahlung eingegangen ist.",
 };
 
 export const de: Record<UIKey, string> = { ...dePlaceholders, ...deOverrides };
