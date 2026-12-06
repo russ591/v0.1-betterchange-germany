@@ -1,0 +1,70 @@
+---
+// The trainer-led vs self-paced comparison table for FL2D, FL3D and FLSA
+// (courses with `selfPacedPage`), on the course page and the self-paced page.
+// Three columns at every width (label column narrow, smaller text on a phone,
+// no horizontal overflow). The two buttons are the only links. Prices come from
+// the session data; the self-paced "How you learn" row is per course.
+import type { CollectionEntry } from "astro:content";
+import { germanizePrice } from "@/lib/prices";
+import { formatIcons } from "@/data/formatDetails";
+import { resolveLocale, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  course: CollectionEntry<"training-courses">;
+  trainerSession?: CollectionEntry<"training-schedules">;
+  selfPacedSession?: CollectionEntry<"training-schedules">;
+  trainerHref: string;
+  selfPacedHref: string;
+  selfPacedButton: string;
+}
+const { course, trainerSession, selfPacedSession, trainerHref, selfPacedHref, selfPacedButton } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const code = course.data.code;
+const price = (s?: CollectionEntry<"training-schedules">) =>
+  s ? `${germanizePrice(s.data.price, locale)} ${t("schedule.exclVat")}` : course.data.priceFrom ? `${t("flsp.fromPrice")} ${germanizePrice(course.data.priceFrom, locale)} ${t("schedule.exclVat")}` : "";
+const rows: { label: string; trainer: string; self: string }[] = [
+  { label: t("flsp.rowWhere"), trainer: t("flsp.trainerWhere"), self: t("flsp.selfWhere") },
+  { label: t("flsp.rowWhen"), trainer: t("flsp.trainerWhen"), self: t("flsp.selfWhen") },
+  { label: t("flsp.rowLearn"), trainer: t("flsp.trainerLearn"), self: course.data.selfPacedPage!.howYouLearn },
+  { label: t("flsp.rowTrainer"), trainer: t("flsp.trainerTime"), self: t("flsp.selfTime") },
+  { label: t("flsp.rowCertificate"), trainer: t("flsp.certificateValue").replace("{code}", code), self: t("flsp.certificateValue").replace("{code}", code) },
+  { label: t("flsp.rowFlin"), trainer: t("flsp.flinIncluded"), self: t("flsp.flinIncluded") },
+  { label: t("flsp.rowPrice"), trainer: price(trainerSession), self: price(selfPacedSession) },
+];
+const cell = "px-2 py-3 text-[11px] leading-snug sm:px-4 sm:text-[length:var(--text-small)] break-words hyphens-auto";
+const btn =
+  "inline-flex items-center justify-center gap-1 rounded-[var(--radius-control)] bg-ink px-2 py-2 text-[11px] font-semibold text-surface transition-colors hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-4 sm:text-sm";
+---
+
+<div class="overflow-hidden rounded-[var(--radius-card)] border border-neutral-200 bg-surface shadow-card">
+  <div class="grid grid-cols-[22%_1fr_1fr] items-stretch border-b border-neutral-200 sm:grid-cols-[20%_1fr_1fr]">
+    <div></div>
+    <div class="flex items-center gap-1.5 px-2 py-3 text-[length:var(--text-small)] font-bold sm:px-4">
+      <span aria-hidden="true" class="hidden h-5 w-5 shrink-0 sm:block [&>svg]:h-5 [&>svg]:w-5" set:html={formatIcons["in-person"]} />
+      <span class="min-w-0 break-words text-[12px] sm:text-[length:var(--text-small)]">{t("course.trainerLedTitle")}</span>
+    </div>
+    <div class="flex items-center gap-1.5 bg-lime/15 px-2 py-3 text-[length:var(--text-small)] font-bold sm:px-4">
+      <span aria-hidden="true" class="hidden h-5 w-5 shrink-0 sm:block [&>svg]:h-5 [&>svg]:w-5" set:html={formatIcons["self-paced"]} />
+      <span class="min-w-0 break-words text-[12px] sm:text-[length:var(--text-small)]">{t("course.selfPacedTitle")}</span>
+    </div>
+  </div>
+  {
+    rows.map((row) => (
+      <div class="grid grid-cols-[22%_1fr_1fr] border-b border-neutral-100 sm:grid-cols-[20%_1fr_1fr]">
+        <div class={`${cell} font-semibold text-neutral-500`}>{row.label}</div>
+        <div class={`${cell} text-neutral-700`}>{row.trainer}</div>
+        <div class={`${cell} bg-lime/10 text-neutral-700`}>{row.self}</div>
+      </div>
+    ))
+  }
+  <div class="grid grid-cols-[22%_1fr_1fr] sm:grid-cols-[20%_1fr_1fr]">
+    <div></div>
+    <div class="px-2 py-3 sm:px-4">
+      <a href={trainerHref} class={btn}>{t("flsp.seeDates")} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="bg-lime/10 px-2 py-3 sm:px-4">
+      <a href={selfPacedHref} class={btn}>{selfPacedButton} <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</div>

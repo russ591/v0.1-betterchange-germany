@@ -8,6 +8,9 @@ import Section from "@/components/Section.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
+import SelfPacedWorkshop from "@/components/SelfPacedWorkshop.astro";
+import { getCollection } from "astro:content";
+import { isUpcomingOrSelfPaced } from "@/lib/dates";
 import { getCourseFormatDetails, includedItems } from "@/data/formatDetails";
 import { germanizePrice } from "@/lib/prices";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
@@ -30,6 +33,14 @@ const prefix = locale === "de" ? "/de" : "";
 const categorySlug = baseSlug(category.id);
 const courseSlug = toPathSegment(course.data.urlSlug ?? baseSlug(course.id));
 const details = getCourseFormatDetails(locale, course)["self-paced"];
+// FL2D, FL3D and FLSA (selfPacedPage) get the rebuilt page; the comparison table
+// needs the next dated trainer-led session, the same one the course page uses.
+const courseHref = withSlash(`${prefix}/training/${categorySlug}/${courseSlug}`);
+const trainerSession = course.data.selfPacedPage
+  ? (await getCollection("training-schedules"))
+      .filter((s) => baseSlug(s.data.course.id) === baseSlug(course.id) && s.data.format !== "self-paced" && s.data.status === "available" && isUpcomingOrSelfPaced(s))
+      .sort((a, b) => (a.data.date?.valueOf() ?? 0) - (b.data.date?.valueOf() ?? 0))[0]
+  : undefined;
 ---
 
 <Breadcrumbs
@@ -41,6 +52,17 @@ const details = getCourseFormatDetails(locale, course)["self-paced"];
   ]}
 />
 
+{
+  course.data.selfPacedPage ? (
+    <SelfPacedWorkshop
+      course={course}
+      categoryName={category.data.name}
+      selfPacedSession={selfPacedSession}
+      trainerSession={trainerSession}
+      courseHref={courseHref}
+    />
+  ) : (
+    <>
 <Section class="bg-mist-light">
   <div class="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-start">
     <div class="min-w-0">
@@ -124,3 +146,6 @@ const details = getCourseFormatDetails(locale, course)["self-paced"];
   ctaLabel={t("schedule.startNow")}
   ctaHref={registrationHref(selfPacedSession, prefix)}
 />
+    </>
+  )
+}

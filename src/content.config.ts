@@ -89,6 +89,23 @@ const trainingCourse = defineCollection({
     // The course's own FAQ on its /self-paced/ page, replacing the shared
     // certification question. Per locale.
     selfPacedFaq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+    // FL2D, FL3D and FLSA: trainer-led and self-paced presented on an equal
+    // footing (two cards under the course title, a comparison table, and a
+    // rebuilt self-paced page). Per locale; shared strings are in ui.ts
+    // ("flsp.*"). Images are file names (without .png) in
+    // src/assets/flight-levels-self-paced.
+    selfPacedPage: z
+      .object({
+        cardImage: z.string(),
+        cardAlt: z.string(),
+        screenshot: z.object({ desktop: z.string(), phone: z.string(), alt: z.string() }),
+        intro: z.array(z.string()),
+        facts: z.object({ steps: z.string(), time: z.string(), videos: z.string(), access: z.string() }),
+        steps: z.array(z.object({ image: z.string(), title: z.string(), text: z.string(), alt: z.string() })),
+        chapters: z.array(z.object({ title: z.string(), note: z.string().optional() })),
+        howYouLearn: z.string(),
+      })
+      .optional(),
     // Screenshot strip instead of a workshop photo (file names in
     // src/assets/flin, without .png): desktop/tablet and phone versions.
     screenshot: z.object({ desktop: z.string(), phone: z.string(), alt: z.string() }).optional(),

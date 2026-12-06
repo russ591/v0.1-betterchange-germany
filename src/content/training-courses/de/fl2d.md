@@ -49,4 +49,58 @@ metaTitle: "FL2D Flight Level 2 Design, Berlin und online"
 metaDescription: "Flight Level 2 Design (FL2D), Zertifikat der Flight Levels Academy. Zwei Tage in Berlin, online oder im eigenen Tempo. Teamarbeit sichtbar machen."
 photo: big-room-tables-2
 photoPosition: "50% 35%"
+selfPacedPage:
+  cardImage: fl2d-card-self-paced
+  cardAlt: "Das Flow-Experiment auf einem Miro-Board, gespielt in einer Videolektion."
+  screenshot:
+    desktop: fl2d-course-browser
+    phone: fl2d-course-browser-phone
+    alt: "Der FL2D-Selbstlern-Workshop im Browser: Kapitelliste und eine Videolektion zum Flow-Experiment."
+  intro:
+    - "Der komplette FL2D-Workshop im Browser, im eigenen Tempo. Eine Stunde hier, eine Woche Pause, dann weiter. Gedacht für alle, die sich nicht auf feste Termine festlegen können, weder vor Ort noch online."
+    - "Und es ist keine Folienschau mit Tonspur. Ein eigenes Miro-Board enthält dieselben Übungen wie im Raum, das Flow-Experiment wird im Video gespielt und anschließend ausgewertet, und unterwegs sind Check-ins mit Russ möglich, wann immer sie weiterhelfen."
+  facts:
+    steps: "76"
+    time: "14–16 Stunden, am besten verteilt"
+    videos: "Englisch oder Deutsch"
+    access: "Zeitlich unbegrenzt"
+  steps:
+    - image: fl2d-step-miro-board
+      title: "Ein eigenes Miro-Board"
+      text: "Jede Person bekommt ein eigenes, fertig eingerichtetes Miro-Board mit denselben Übungen wie im Raum. Ein Miro-Konto ist nicht nötig. Jeder Schritt wird am eigenen Use Case erarbeitet, nicht an einem ausgedachten."
+      alt: "Die Übung zum eigenen Use Case, mit dem Link zum eigenen Miro-Board."
+    - image: fl2d-step-simulation
+      title: "Die Simulation im Video"
+      text: "Das Flow-Experiment wird in zwei Runden gespielt und gefilmt. Zugeschaut wird wie vom Rand des Tisches, und das ist ein erstaunlich guter Platz."
+      alt: "Das Flow-Experiment mitten im Spiel: Arbeit staut sich bei Build Prototype und Test Prototype."
+    - image: fl2d-step-debrief
+      title: "Dann die Auswertung"
+      text: "Acht kurze Auswertungen zeigen, was das Spiel sichtbar gemacht hat: Durchsatz, Durchlaufzeit, Systemstabilität, Arbeitsgröße, Priorisierung, spätes Commitment und mehr."
+      alt: "Die Auswertung zum Durchsatz: fertige Elemente pro Minute in einer Zeittabelle."
+  chapters:
+    - title: "Flight Level 2 im Überblick"
+    - title: "Der eigene Use Case"
+    - title: "Outcomes definieren und messen"
+    - title: "Die Situation visualisieren"
+      note: "mit einem Katalog von Flow-Mustern"
+    - title: "Fokus schaffen"
+      note: "mit dem Flow-Experiment und seinen Auswertungen"
+    - title: "Agile Interaktionen etablieren"
+    - title: "Verbessern"
+    - title: "Take-off"
+    - title: "Feedback und Zertifikat"
+  howYouLearn: "Videolektionen, dieselben Übungen auf einem eigenen Miro-Board und das Flow-Experiment im Video, samt Auswertung"
+selfPacedFaq:
+  - question: "Wie lange dauert es?"
+    answer: "Am Stück wären es etwa zwei Tage, also 14 bis 16 Stunden. Empfehlenswert ist mehr Zeit: in Etappen arbeiten, jeden Teil sacken lassen und zwischendurch im Arbeitsalltag ausprobieren."
+  - question: "Wie funktionieren die Check-ins mit Russ?"
+    answer: "Nach der Buchung meldet sich Russ per E-Mail, um die Termine abzustimmen. Wie sie genutzt werden, ist frei wählbar: eine Session von zwei Stunden, zwei von einer Stunde oder vier halbe Stunden, vor dem Start, mittendrin oder zurück im Arbeitsalltag. Insgesamt bis zu zwei Stunden, und nur bei Bedarf: Manche arbeiten den Workshop ganz allein durch."
+  - question: "Ist ein Miro-Konto nötig?"
+    answer: "Nein. Das Board ist fertig eingerichtet und öffnet sich direkt aus dem Kurs. Ein vorhandenes Miro-Konto ist natürlich auch kein Problem."
+  - question: "Ist das Zertifikat dasselbe wie beim trainergeführten Workshop?"
+    answer: "Ja, es ist dieselbe FL2D-Zertifizierung."
+  - question: "Ist die FLIN vorher nötig?"
+    answer: "Die FLIN ist inklusive, der Link kommt mit der Buchung. FL2D baut darauf auf, deshalb lohnt es sich, sie zuerst durchzuarbeiten."
+  - question: "In welcher Sprache ist der Workshop?"
+    answer: "Die Videos gibt es auf Englisch oder Deutsch. Auch die Check-ins mit Russ sind in beiden Sprachen möglich."
 ---

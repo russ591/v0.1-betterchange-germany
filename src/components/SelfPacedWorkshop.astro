@@ -1,0 +1,208 @@
+---
+// The rebuilt self-paced page for FL2D, FL3D and FLSA (courses with
+// `selfPacedPage`): hero with the course in a browser, intro, facts and the
+// price card with the check-ins box; "How it works" (three steps plus the
+// check-ins card); the chapters; "What you'll learn"; the comparison table; the
+// FAQs and the closing banner. FLIN keeps SelfPacedPageContent's own layout.
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import Section from "@/components/Section.astro";
+import CTABanner from "@/components/CTABanner.astro";
+import CourseScreenshot from "@/components/CourseScreenshot.astro";
+import FormatComparison from "@/components/FormatComparison.astro";
+import LevelPill from "@/components/LevelPill.astro";
+import { flinImage, widthsUpTo } from "@/lib/flinImages";
+import { germanizePrice } from "@/lib/prices";
+import { translateOffer } from "@/data/offerCopy";
+import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
+import { withSlash, resolveLocale, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  course: CollectionEntry<"training-courses">;
+  categoryName: string;
+  selfPacedSession: CollectionEntry<"training-schedules">;
+  trainerSession?: CollectionEntry<"training-schedules">;
+  courseHref: string;
+}
+const { course, categoryName, selfPacedSession, trainerSession, courseHref } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const prefix = locale === "de" ? "/de" : "";
+const page = course.data.selfPacedPage!;
+const bookHref = registrationHref(selfPacedSession, prefix);
+const dates = `${courseHref}#ways-to-join`;
+const faqs = course.data.selfPacedFaq;
+const facts: [string, string][] = [
+  [t("flsp.factSteps"), page.facts.steps],
+  [t("flsp.factTime"), page.facts.time],
+  [t("flsp.factVideos"), page.facts.videos],
+  [t("flsp.factAccess"), page.facts.access],
+  [t("flsp.factCertification"), course.data.code],
+];
+const portrait = "/coaches/russell-hill.webp";
+const stepNumber = "flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime text-[length:var(--text-small)] font-bold text-ink";
+---
+
+<Section class="bg-mist-light">
+  <div class="mb-8">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <LevelPill level={course.data.level} locale={locale} />
+      <p class="eyebrow">{t("flsp.spEyebrow")} &middot; <span class="whitespace-nowrap">{course.data.code}</span></p>
+    </div>
+    <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">
+      {t("selfPaced.eyebrowPrefix")} {course.data.name}
+    </h1>
+    <CourseScreenshot {...page.screenshot} class="mt-8" />
+  </div>
+  <div class="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-start">
+    <div class="min-w-0">
+      <div class="max-w-2xl space-y-4 text-[length:var(--text-body)] text-neutral-600">
+        {page.intro.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 text-[length:var(--text-small)]">
+        {
+          facts.map(([label, value]) => (
+            <div>
+              <dt class="text-neutral-500">{label}</dt>
+              <dd class="font-semibold">{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="min-w-0 md:sticky md:top-24">
+      <div class="overflow-hidden rounded-[var(--radius-card)] border border-lime bg-lime/5 shadow-card">
+        <div class="border-b border-neutral-200 bg-surface px-5 py-4">
+          <p class="font-semibold">{t("schedule.startNow")}</p>
+          <p class="text-[length:var(--text-caption)] text-neutral-500">{t("selfPaced.beginWhenReady")}</p>
+        </div>
+        <div class="p-5">
+          <p class="text-[length:var(--text-h3)] font-bold">{germanizePrice(selfPacedSession.data.price, locale)}</p>
+          <p class="text-[length:var(--text-caption)] text-neutral-500">{t("schedule.exclVat")}</p>
+          <div class="mt-4 flex items-center gap-3 rounded-[var(--radius-control)] bg-lime/20 p-3">
+            <img src={portrait} alt="" width="44" height="44" class="h-11 w-11 shrink-0 rounded-full object-cover" />
+            <p class="text-[length:var(--text-small)] leading-snug text-neutral-700">
+              <strong class="block text-ink">{t("flsp.checkinsBoxTitle")}</strong>
+              {t("flsp.checkinsBoxLine")}
+            </p>
+          </div>
+          <a
+            href={bookHref}
+            {...registrationLinkAttrs(selfPacedSession)}
+            class="mt-5 inline-flex w-full items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-4 py-3 text-sm font-semibold text-surface transition-colors hover:bg-neutral-800"
+          >
+            {t("schedule.startNow")} <span aria-hidden="true">→</span>
+          </a>
+          {selfPacedSession.data.offer && (
+            <p class="mt-3 text-[length:var(--text-caption)] text-neutral-500">{translateOffer(selfPacedSession.data.offer, locale)}</p>
+          )}
+          <a href={dates} class="mt-3 block text-[length:var(--text-caption)] font-semibold text-ink underline">
+            {t("flsp.preferDates")} →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<Section eyebrow={t("flsp.howEyebrow")} heading={t("flsp.howHeading")} intro={t("flsp.howIntro")}>
+  <div class="grid gap-6 md:grid-cols-2">
+    {
+      page.steps.map((step, i) => {
+        const img = flinImage(step.image);
+        return (
+          <div class="flex flex-col gap-4">
+            <figure class="overflow-hidden rounded-[var(--radius-card)] border border-neutral-200 bg-neutral-100">
+              <Image
+                src={img}
+                alt={step.alt}
+                widths={widthsUpTo(img, [480, 720, 960])}
+                sizes="(min-width: 768px) 50vw, 100vw"
+                format="webp"
+                quality={82}
+                class="block aspect-video w-full object-cover"
+              />
+            </figure>
+            <div class="flex items-start gap-3">
+              <span class={stepNumber} aria-hidden="true">{i + 1}</span>
+              <div class="min-w-0">
+                <h3 class="text-[length:var(--text-h4)]">{step.title}</h3>
+                <p class="mt-2 text-[length:var(--text-small)] leading-relaxed text-neutral-600">{step.text}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })
+    }
+    <div class="flex flex-col gap-4">
+      <div class="flex aspect-video items-center gap-4 rounded-[var(--radius-card)] border border-lime bg-lime/10 p-5 sm:gap-6 sm:p-8">
+        <img src={portrait} alt="" width="96" height="96" class="h-16 w-16 shrink-0 rounded-full object-cover sm:h-24 sm:w-24" />
+        <div class="min-w-0">
+          <p class="text-[length:var(--text-h3)] font-bold leading-tight">{t("flsp.checkinsBig")}</p>
+          <p class="mt-1 text-[length:var(--text-small)] text-neutral-700">{t("flsp.checkinsSmall")}</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class={stepNumber} aria-hidden="true">{page.steps.length + 1}</span>
+        <div class="min-w-0">
+          <h3 class="text-[length:var(--text-h4)]">{t("flsp.checkinsTitle")}</h3>
+          <p class="mt-2 text-[length:var(--text-small)] leading-relaxed text-neutral-600">{t("flsp.checkinsText")}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<Section eyebrow={t("flsp.chaptersEyebrow")} heading={t("flsp.chaptersHeading")} class="bg-mist-light">
+  <ol class="grid gap-3 sm:grid-cols-2">
+    {
+      page.chapters.map((chapter, i) => (
+        <li class="flex items-start gap-3 rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-4 shadow-card">
+          <span class={stepNumber} aria-hidden="true">{i + 1}</span>
+          <div class="min-w-0">
+            <p class="font-bold">{chapter.title}</p>
+            {chapter.note && <p class="mt-0.5 text-[length:var(--text-caption)] text-neutral-500">{chapter.note}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <p class="mt-6 text-[length:var(--text-small)] text-neutral-600">{t("flsp.chaptersFlin")}</p>
+</Section>
+
+<Section eyebrow={t("selfPaced.curriculumEyebrow")} heading={t("course.whatLearn")}>
+  <ul class="max-w-2xl space-y-3 text-[length:var(--text-body)] text-neutral-600">
+    {course.data.whatYoullLearn.map((item) => (
+      <li class="flex gap-2.5">
+        <span aria-hidden="true" class="blob-dot mt-2.5 h-1.5 w-1.5 shrink-0 bg-lime" />
+        <span>{item}</span>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<Section eyebrow={t("flsp.compareEyebrow")} heading={t("flsp.compareHeading")} class="bg-mist-light">
+  <FormatComparison
+    course={course}
+    trainerSession={trainerSession}
+    selfPacedSession={selfPacedSession}
+    trainerHref={dates}
+    selfPacedHref={bookHref}
+    selfPacedButton={t("schedule.startNow")}
+  />
+</Section>
+
+<Section heading={t("selfPaced.faqHeading")}>
+  <div class="max-w-2xl space-y-4">
+    {
+      faqs.map((item) => (
+        <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-5">
+          <p class="font-semibold">{item.question}</p>
+          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{item.answer}</p>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<CTABanner tone="light" heading={t("selfPaced.readyHeading")} ctaLabel={t("schedule.startNow")} ctaHref={bookHref} />

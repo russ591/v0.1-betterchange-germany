@@ -49,4 +49,60 @@ metaTitle: "FL3D Flight Level 3 Design, Berlin und online"
 metaDescription: "Flight Level 3 Design (FL3D), Zertifikat der Flight Levels Academy. Zwei Tage in Berlin, online oder im eigenen Tempo. Strategie und Umsetzung verbinden."
 photo: group-at-flipchart-1
 photoPosition: "50% 35%"
+selfPacedPage:
+  cardImage: fl3d-card-self-paced
+  cardAlt: "Eine Übungsseite aus FL3D mit dem Link zum eigenen Miro-Board."
+  screenshot:
+    desktop: fl3d-course-browser
+    phone: fl3d-course-browser-phone
+    alt: "Der FL3D-Selbstlern-Workshop im Browser: Kapitelliste und eine Übung zum DRONEZ-Fall."
+  intro:
+    - "Der komplette FL3D-Workshop im Browser, im eigenen Tempo. Eine Stunde hier, eine Woche Pause, dann weiter. Gedacht für alle, die sich nicht auf feste Termine festlegen können, weder vor Ort noch online."
+    - "Und es ist keine Folienschau mit Tonspur. Ein eigenes Miro-Board enthält dieselben Übungen wie im Raum, jede wird erst am DRONEZ-Fall und dann an der eigenen Organisation geübt, und unterwegs sind Check-ins mit Russ möglich, wann immer sie weiterhelfen."
+  facts:
+    steps: "58"
+    time: "14–16 Stunden, am besten verteilt"
+    videos: "Englisch oder Deutsch"
+    access: "Zeitlich unbegrenzt"
+  steps:
+    - image: fl3d-step-video
+      title: "Kurze Videolektionen"
+      text: "Jedes Kapitel beginnt mit einem kurzen Video, auf Englisch oder Deutsch. Anhalten, zurückspulen, nächste Woche weitermachen: alles kein Problem."
+      alt: "Eine Videolektion: ein Flight Level 3 Board, das Strategie und Umsetzung verbindet."
+    - image: fl3d-step-dronez
+      title: "Der DRONEZ-Fall auf einem eigenen Miro-Board"
+      text: "Das eigene Miro-Board ist fertig eingerichtet, mit denselben Übungen wie im Raum, und ein Miro-Konto ist nicht nötig. Geübt wird jeder Schritt zuerst an DRONEZ, einem für den Kurs erfundenen Drohnenhersteller."
+      alt: "Die SOFI-Übung zum DRONEZ-Fall auf einem Miro-Board."
+    - image: fl3d-step-own-case
+      title: "Dann die eigene Organisation"
+      text: "Danach dieselben Übungen für die eigene Organisation, Schritt für Schritt, bis ein eigenes Flight Level 3 Board steht."
+      alt: "Die FL3D-Use-Case-Vorlage."
+  chapters:
+    - title: "Flight Level 3 im Überblick"
+    - title: "Ein Flight Level 3 Board"
+    - title: "Flight Level 3 in verschiedenen Größenordnungen"
+    - title: "Den Use Case vorstellen"
+    - title: "SOFI"
+      note: "Stories, Outcomes und Flight Items"
+    - title: "Flight Level 3 Board Design"
+    - title: "Outcomes"
+    - title: "Stories"
+    - title: "Fokus schaffen und Grenzen setzen"
+    - title: "Agile Interaktionen etablieren"
+    - title: "Take-off und Fazit"
+    - title: "Feedback und Zertifikat"
+  howYouLearn: "Videolektionen, dann dieselben Übungen auf einem eigenen Miro-Board: erst der DRONEZ-Fall, dann die eigene Organisation"
+selfPacedFaq:
+  - question: "Wie lange dauert es?"
+    answer: "Am Stück wären es etwa zwei Tage, also 14 bis 16 Stunden. Empfehlenswert ist mehr Zeit: in Etappen arbeiten, jeden Teil sacken lassen und zwischendurch im Arbeitsalltag ausprobieren."
+  - question: "Wie funktionieren die Check-ins mit Russ?"
+    answer: "Nach der Buchung meldet sich Russ per E-Mail, um die Termine abzustimmen. Wie sie genutzt werden, ist frei wählbar: eine Session von zwei Stunden, zwei von einer Stunde oder vier halbe Stunden, vor dem Start, mittendrin oder zurück im Arbeitsalltag. Insgesamt bis zu zwei Stunden, und nur bei Bedarf: Manche arbeiten den Workshop ganz allein durch."
+  - question: "Ist ein Miro-Konto nötig?"
+    answer: "Nein. Das Board ist fertig eingerichtet und öffnet sich direkt aus dem Kurs. Ein vorhandenes Miro-Konto ist natürlich auch kein Problem."
+  - question: "Ist das Zertifikat dasselbe wie beim trainergeführten Workshop?"
+    answer: "Ja, es ist dieselbe FL3D-Zertifizierung."
+  - question: "Ist die FLIN vorher nötig?"
+    answer: "Die FLIN ist inklusive, der Link kommt mit der Buchung. FL3D baut darauf auf, deshalb lohnt es sich, sie zuerst durchzuarbeiten."
+  - question: "In welcher Sprache ist der Workshop?"
+    answer: "Die Videos gibt es auf Englisch oder Deutsch. Auch die Check-ins mit Russ sind in beiden Sprachen möglich."
 ---

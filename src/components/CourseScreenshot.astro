@@ -3,7 +3,7 @@
 // in place of a workshop photo: a desktop/tablet version and a phone version,
 // both shown as they are (no grading, no softening).
 import { getImage } from "astro:assets";
-import { flinImage } from "@/lib/flinImages";
+import { flinImage, widthsUpTo } from "@/lib/flinImages";
 
 interface Props {
   desktop: string;
@@ -12,8 +12,10 @@ interface Props {
   class?: string;
 }
 const { desktop, phone, alt, class: className } = Astro.props;
-const wide = await getImage({ src: flinImage(desktop), format: "webp", quality: 85, widths: [1104, 2208] });
-const narrow = await getImage({ src: flinImage(phone), format: "webp", quality: 85, widths: [342, 684] });
+const wideSrc = flinImage(desktop);
+const narrowSrc = flinImage(phone);
+const wide = await getImage({ src: wideSrc, format: "webp", quality: 85, widths: widthsUpTo(wideSrc, [1104, 2208]) });
+const narrow = await getImage({ src: narrowSrc, format: "webp", quality: 85, widths: widthsUpTo(narrowSrc, [342, 684]) });
 const srcset = (img: Awaited<ReturnType<typeof getImage>>) => img.srcSet.attribute;
 ---
 

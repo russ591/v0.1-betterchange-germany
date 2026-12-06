@@ -19,6 +19,8 @@ import CourseMark from "@/components/CourseMark.astro";
 import WorkshopTrainer from "@/components/WorkshopTrainer.astro";
 import { getCollection, getEntry } from "astro:content";
 import { localeOfId } from "@/lib/i18n";
+import FlspTwoWays from "@/components/FlspTwoWays.astro";
+import FormatComparison from "@/components/FormatComparison.astro";
 import CourseScreenshot from "@/components/CourseScreenshot.astro";
 import LookInsideCourse from "@/components/LookInsideCourse.astro";
 import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
@@ -166,6 +168,14 @@ if (onlineSession) {
 // this workshop already chosen (?course=<id>).
 const contactHref = withSlash(`${prefix}/training/${baseSlug(category.id)}?course=${baseSlug(course.id)}#for-your-team`);
 const headings = course.data.headings;
+// FL2D, FL3D and FLSA (selfPacedPage): the two ways to take the course sit
+// under the title, the self-paced row leads to the self-paced page and the
+// lower format cards become a comparison table. Next trainer-led date, place and
+// prices come from the session data.
+const selfPacedPage = course.data.selfPacedPage;
+const selfPacedHref = withSlash(`${prefix}/training/${categorySlug}/${courseSlug}/self-paced`);
+const trainerLedForCards = upcoming.find((s) => s.data.format !== "self-paced" && s.data.status === "available");
+const selfPacedForCards = upcoming.find((s) => s.data.format === "self-paced");
 ---
 
 <Breadcrumbs
@@ -242,7 +252,8 @@ const headings = course.data.headings;
       <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">
         <CourseName name={course.data.name} />
       </h1>
-      {course.data.photo && <WorkshopPhoto id={course.data.photo} position={course.data.photoPosition} variant="strip" class="mt-8" />}
+      {course.data.photo && !selfPacedPage && <WorkshopPhoto id={course.data.photo} position={course.data.photoPosition} variant="strip" class="mt-8" />}
+      {selfPacedPage && <FlspTwoWays course={course} trainerSession={trainerLedForCards} selfPacedSession={selfPacedForCards} selfPacedHref={selfPacedHref} class="mt-8" />}
       {course.data.screenshot && <CourseScreenshot {...course.data.screenshot} class="mt-8" />}
     </div>
   )}
@@ -370,8 +381,8 @@ const headings = course.data.headings;
               const isNextAvailable = nextAvailableIds.has(session.id);
               return (
                 <a
-                  href={registrationHref(session, prefix)}
-                  {...registrationLinkAttrs(session)}
+                  href={isSelfPaced && selfPacedPage ? selfPacedHref : registrationHref(session, prefix)}
+                  {...(isSelfPaced && selfPacedPage ? {} : registrationLinkAttrs(session))}
                   class={`block border-b border-neutral-100 px-5 py-4 transition-colors last:border-0 ${
                     isSoldOut ? "bg-neutral-50 text-neutral-500" : isSelfPaced ? "bg-lime/10 hover:bg-lime/20" : "hover:bg-mist-light"
                   }`}
@@ -418,7 +429,7 @@ const headings = course.data.headings;
                       </span>
                     ) : (
                       <span class="text-[length:var(--text-small)] font-semibold text-ink">
-                        {isSelfPaced ? t("schedule.startNow") : t("schedule.register")} <span aria-hidden="true">→</span>
+                        {isSelfPaced ? (selfPacedPage ? t("flsp.seeInside") : t("schedule.startNow")) : t("schedule.register")} <span aria-hidden="true">→</span>
                       </span>
                     )}
                   </div>
@@ -523,11 +534,20 @@ const headings = course.data.headings;
 {!isWorkshop && (
 <Section
   eyebrow={t("course.howToTake")}
-  heading={course.data.formats.length > 1 ? t("course.chooseFormat") : t("course.howThisRuns")}
+  heading={selfPacedPage ? t("flsp.tableHeading") : course.data.formats.length > 1 ? t("course.chooseFormat") : t("course.howThisRuns")}
   class="bg-mist-light"
 >
   {
-    isSelfPacedEligible ? (
+    selfPacedPage ? (
+      <FormatComparison
+        course={course}
+        trainerSession={trainerLedForCards}
+        selfPacedSession={selfPacedForCards}
+        trainerHref="#ways-to-join"
+        selfPacedHref={selfPacedHref}
+        selfPacedButton={t("flsp.seeInside")}
+      />
+    ) : isSelfPacedEligible ? (
       <div class="grid gap-6 lg:grid-cols-2">
         <div class="flex flex-col gap-5 rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-7 shadow-card">
           <span aria-hidden="true" class="blob-dot flex h-11 w-11 items-center justify-center bg-lime" set:html={formatIcons["in-person"]} />

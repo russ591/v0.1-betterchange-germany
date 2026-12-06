@@ -1,0 +1,102 @@
+---
+// "Two ways to take {code}": the trainer-led and the self-paced workshop as two
+// equal cards under the title of FL2D, FL3D and FLSA (courses with
+// `selfPacedPage`). Each whole card is ONE link (the button inside is the
+// visible cue, not a second link): the trainer-led card goes to the dates
+// (#ways-to-join), the self-paced card to the self-paced page. Next date, place
+// and prices come from the session data. Copy: "flsp.*" in src/i18n/ui.ts.
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
+import { flinImage, widthsUpTo } from "@/lib/flinImages";
+import { formatSessionDate } from "@/lib/dates";
+import { germanizePrice } from "@/lib/prices";
+import { formatIcons } from "@/data/formatDetails";
+import { resolveLocale, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  course: CollectionEntry<"training-courses">;
+  trainerSession?: CollectionEntry<"training-schedules">;
+  selfPacedSession?: CollectionEntry<"training-schedules">;
+  selfPacedHref: string;
+  class?: string;
+}
+const { course, trainerSession, selfPacedSession, selfPacedHref, class: className } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const page = course.data.selfPacedPage!;
+const cardImg = flinImage(page.cardImage);
+const city = trainerSession ? trainerSession.data.location.split(",")[0].trim() : "";
+const link =
+  "group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] shadow-card transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink";
+const button =
+  "mt-auto inline-flex w-fit items-center justify-center gap-1.5 rounded-[var(--radius-control)] bg-ink px-4 py-2.5 text-sm font-semibold text-surface transition-colors group-hover:bg-neutral-800";
+---
+
+<div class={className}>
+  <h2 class="text-[length:var(--text-h4)]">{t("flsp.twoWays").replace("{code}", course.data.code)}</h2>
+  <div class="mt-4 grid gap-5 sm:grid-cols-2">
+    <a href="#ways-to-join" class:list={[link, "border border-neutral-200 bg-surface"]}>
+      {course.data.photo && <WorkshopPhoto id={course.data.photo} position={course.data.photoPosition} variant="card" />}
+      <div class="flex flex-1 flex-col gap-3 p-6">
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-[var(--radius-pill)] border border-neutral-300 bg-neutral-50 px-2.5 py-1 text-[length:var(--text-caption)] font-semibold text-neutral-700">
+          <span aria-hidden="true" class="flex h-4 w-4 items-center justify-center [&>svg]:h-4 [&>svg]:w-4" set:html={formatIcons["in-person"]} />
+          {t("flsp.trainerTag")}
+        </span>
+        <h3 class="text-[length:var(--text-h4)]">{t("course.trainerLedTitle")}</h3>
+        <p class="text-[length:var(--text-small)] leading-relaxed text-neutral-600">{t("flsp.trainerText")}</p>
+        <p class="text-[length:var(--text-small)] text-neutral-600">
+          {
+            trainerSession ? (
+              <>
+                {t("flsp.next")}{" "}<strong class="text-ink">{formatSessionDate(trainerSession, course, "long", locale, false)}, {city}</strong>
+                &middot; <strong class="text-ink">{germanizePrice(trainerSession.data.price, locale)}</strong> {t("schedule.exclVat")}
+              </>
+            ) : (
+              <>
+                {t("flsp.noDates")}
+                {course.data.priceFrom && (
+                  <>
+                    {" "}&middot; {t("flsp.fromPrice")}{" "}<strong class="text-ink">{germanizePrice(course.data.priceFrom, locale)}</strong> {t("schedule.exclVat")}
+                  </>
+                )}
+              </>
+            )
+          }
+        </p>
+        <span class={button}>{t("flsp.seeDates")} <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+    <a href={selfPacedHref} class:list={[link, "border border-lime bg-lime/5"]}>
+      <figure class="overflow-hidden bg-neutral-100">
+        <Image
+          src={cardImg}
+          alt={page.cardAlt}
+          widths={widthsUpTo(cardImg, [480, 800, 1080])}
+          sizes="(min-width: 1152px) 540px, (min-width: 640px) 50vw, 100vw"
+          format="webp"
+          quality={82}
+          loading="eager"
+          class="block aspect-[16/7] w-full object-cover object-left-top"
+        />
+      </figure>
+      <div class="flex flex-1 flex-col gap-3 p-6">
+        <span class="inline-flex w-fit items-center gap-1.5 rounded-[var(--radius-pill)] bg-lime/25 px-2.5 py-1 text-[length:var(--text-caption)] font-semibold text-ink">
+          <span aria-hidden="true" class="flex h-4 w-4 items-center justify-center [&>svg]:h-4 [&>svg]:w-4" set:html={formatIcons["self-paced"]} />
+          {t("flsp.selfTag")}
+        </span>
+        <h3 class="text-[length:var(--text-h4)]">{t("course.selfPacedTitle")}</h3>
+        <p class="text-[length:var(--text-small)] leading-relaxed text-neutral-600">{t("flsp.selfText")}</p>
+        <p class="text-[length:var(--text-small)] text-neutral-600">
+          <strong class="text-ink">{t("flsp.startAnytime")}</strong>
+          {selfPacedSession && (
+            <>
+              {" "}&middot; <strong class="text-ink">{germanizePrice(selfPacedSession.data.price, locale)}</strong> {t("schedule.exclVat")}
+            </>
+          )}
+        </p>
+        <span class={button}>{t("flsp.seeInside")} <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
+  </div>
+</div>
