@@ -33,6 +33,40 @@ summary: Get a clear, lightweight introduction to what Flight Levels is, where i
 sortOrder: 1
 metaTitle: "FLIN Flight Levels Introduction, Online"
 metaDescription: "Learn the Flight Levels basics online at your own pace, in English or German. €99, or included when you book FL2D, FL3D or FLSA. Start any time."
-photo: teams-at-work-1
-photoPosition: "50% 35%"
+screenshot:
+  desktop: flin-course-browser
+  phone: flin-course-browser-phone
+  alt: "The Flight Levels Introduction in a web browser, with a video lesson on the three Flight Levels."
+selfPacedCopy:
+  description: "Video lessons, exercises and quizzes in your browser, with a PDF workbook to download and print. Start when you like and go at your own pace."
+  chooseIf: "Choose this as a first look at Flight Levels, or to prepare for FL2D, FL3D or FLSA, where it's included in the price."
+  included:
+    - "Video lessons, exercises and quizzes"
+    - "PDF workbook to download and print"
+    - "Indefinite access"
+selfPacedFaq:
+  - question: "Do I need FLIN before FL2D, FL3D or FLSA?"
+    answer: "Yes. It's included when you book any of them, and the link comes with your booking. The workshops build on it: FL2D, for example, opens with a warm-up on the FLIN material, so it's worth working through it beforehand."
+  - question: "Can I take FLIN on its own?"
+    answer: "Of course. Book it here for €99 plus VAT and work through it whenever suits you. No workshop needed."
+  - question: "What do I need?"
+    answer: "A web browser, and ideally a printer for the PDF workbook. A pen and a piece of paper will do too."
+lookInside:
+  heading: "A look inside the course"
+  intro: "Video lessons with hand-drawn illustrations, exercises for your workbook, and quizzes along the way. Work through it in your browser, whenever suits you."
+  cards:
+    - image: flin-lesson-why-flight-levels
+      caption: "Chapter 2 · Why Flight Levels?"
+      alt: "Video lesson from chapter 2: two men in a sinking rowing boat."
+    - image: flin-lesson-search-for-causes
+      caption: "Chapter 3 · The search for the causes"
+      alt: "Video lesson from chapter 3: a detective with a magnifying glass."
+    - image: flin-lesson-end-to-end-flow
+      caption: "Chapter 4 · Establishing end-to-end flow"
+      alt: "Video lesson from chapter 4: a long row of boards, from idea to done."
+  facts:
+    chapters: "6"
+    steps: "45"
+    line: "chapters · steps · video lessons, exercises, quizzes"
+    caption: "The whole course, at your own pace"
 ---

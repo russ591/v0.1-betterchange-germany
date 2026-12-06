@@ -19,12 +19,14 @@ import CourseMark from "@/components/CourseMark.astro";
 import WorkshopTrainer from "@/components/WorkshopTrainer.astro";
 import { getCollection, getEntry } from "astro:content";
 import { localeOfId } from "@/lib/i18n";
+import CourseScreenshot from "@/components/CourseScreenshot.astro";
+import LookInsideCourse from "@/components/LookInsideCourse.astro";
 import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
 import { getBackgroundPhoto } from "@/data/workshopPhotos";
 import CourseBadge from "@/components/CourseBadge.astro";
 import LevelPill from "@/components/LevelPill.astro";
 import WorkshopIllustration from "@/components/WorkshopIllustration.astro";
-import { getFormatDetails, formatIcons, includedItems, type TrainingFormat } from "@/data/formatDetails";
+import { getCourseFormatDetails, formatIcons, includedItems, type TrainingFormat } from "@/data/formatDetails";
 import CourseFaq from "@/components/CourseFaq.astro";
 import SessionPlace from "@/components/SessionPlace.astro";
 import { translateOffer } from "@/data/offerCopy";
@@ -82,7 +84,7 @@ const courseSlug = toPathSegment(course.data.urlSlug ?? baseSlug(course.id));
 const logo = category.data.certificationBody ? certificationLogos[category.data.certificationBody] : undefined;
 const badge = courseBadges[baseSlug(course.id)];
 const ownBadge = ownCourseBadges[baseSlug(course.id)];
-const formatDetails = getFormatDetails(locale);
+const formatDetails = getCourseFormatDetails(locale, course);
 // "Languages" fact: the course's own list (English first) plus any other language its upcoming dates are taught in.
 const factLanguages = languagesFact(course.data.languages, upcoming.map((s) => s.data.language), locale);
 
@@ -241,6 +243,7 @@ const headings = course.data.headings;
         <CourseName name={course.data.name} />
       </h1>
       {course.data.photo && <WorkshopPhoto id={course.data.photo} position={course.data.photoPosition} variant="strip" class="mt-8" />}
+      {course.data.screenshot && <CourseScreenshot {...course.data.screenshot} class="mt-8" />}
     </div>
   )}
   <div class="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-start">
@@ -392,7 +395,7 @@ const headings = course.data.headings;
                     )}
                   </div>
                   <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500"><SessionPlace session={session} /></p>
-                  {trainers.length > 0 && (
+                  {trainers.length > 0 && !(course.data.selfPacedCopy && session.data.format === "self-paced") && (
                     <div class="mt-2 flex flex-wrap gap-1.5">
                       {trainers.map((trainer) => (
                         <TrainerChip trainer={trainer} density="plain" linkable={false} showLabel />
@@ -515,6 +518,8 @@ const headings = course.data.headings;
   </div>
 </Section>
 
+{course.data.lookInside && <LookInsideCourse data={course.data.lookInside} />}
+
 {!isWorkshop && (
 <Section
   eyebrow={t("course.howToTake")}
@@ -599,7 +604,7 @@ const headings = course.data.headings;
                   {t("schedule.alwaysAvailable")}
                 </span>
               </div>
-              {selfPacedEntry.trainers.length > 0 && (
+              {selfPacedEntry.trainers.length > 0 && !course.data.selfPacedCopy && (
                 <div class="flex flex-wrap gap-1.5">
                   {selfPacedEntry.trainers.map((trainer) => (
                     <TrainerChip trainer={trainer} density="plain" linkable={false} showLabel />

@@ -95,6 +95,19 @@ export function getFormatDetails(locale: Locale): Record<TrainingFormat, FormatC
   return locale === "de" ? formatDetailsDe : formatDetailsEn;
 }
 
+// The format copy for one course: the shared copy, except that a course with
+// its own `selfPacedCopy` (FLIN) gets that in place of the shared self-paced
+// description, choose-if line and included items.
+export function getCourseFormatDetails(
+  locale: Locale,
+  course: { data: { selfPacedCopy?: { description: string; chooseIf: string; included: string[] } } }
+): Record<TrainingFormat, FormatCopy> {
+  const shared = getFormatDetails(locale);
+  const own = course.data.selfPacedCopy;
+  if (!own) return shared;
+  return { ...shared, "self-paced": { ...shared["self-paced"], ...own } };
+}
+
 // The "Included" list for one format of one course: the certification line
 // (unless the course sets `noCertificate`), the shared items, then the
 // course's own `includedExtra` items. A course's `certificateLine` replaces
