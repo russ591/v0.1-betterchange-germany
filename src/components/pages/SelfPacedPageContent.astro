@@ -8,7 +8,7 @@ import Section from "@/components/Section.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
-import { getFormatDetails, includedItems } from "@/data/formatDetails";
+import { getCourseFormatDetails, includedItems } from "@/data/formatDetails";
 import { germanizePrice } from "@/lib/prices";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
@@ -29,7 +29,7 @@ const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 const categorySlug = baseSlug(category.id);
 const courseSlug = toPathSegment(course.data.urlSlug ?? baseSlug(course.id));
-const details = getFormatDetails(locale)["self-paced"];
+const details = getCourseFormatDetails(locale, course)["self-paced"];
 ---
 
 <Breadcrumbs
@@ -61,7 +61,7 @@ const details = getFormatDetails(locale)["self-paced"];
         <div class="p-5">
           <p class="text-[length:var(--text-h3)] font-bold">{germanizePrice(selfPacedSession.data.price, locale)}</p>
           <p class="text-[length:var(--text-caption)] text-neutral-500">{t("schedule.exclVat")}</p>
-          {trainers.length > 0 && (
+          {trainers.length > 0 && !course.data.selfPacedCopy && (
             <div class="mt-4 flex flex-wrap gap-1.5">
               {trainers.map((trainer) => (
                 <TrainerChip trainer={trainer} density="plain" linkable={false} showLabel />
@@ -103,11 +103,18 @@ const details = getFormatDetails(locale)["self-paced"];
 </Section>
 
 <Section heading={t("selfPaced.faqHeading")} class="bg-mist-light">
-  <div class="max-w-2xl">
-    <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-5">
-      <p class="font-semibold">{t("selfPaced.faqCertificationQuestion")}</p>
-      <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{t("selfPaced.faqCertificationAnswer")}</p>
-    </div>
+  <div class="max-w-2xl space-y-4">
+    {
+      (course.data.selfPacedFaq.length > 0
+        ? course.data.selfPacedFaq
+        : [{ question: t("selfPaced.faqCertificationQuestion"), answer: t("selfPaced.faqCertificationAnswer") }]
+      ).map((item) => (
+        <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-5">
+          <p class="font-semibold">{item.question}</p>
+          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{item.answer}</p>
+        </div>
+      ))
+    }
   </div>
 </Section>
 

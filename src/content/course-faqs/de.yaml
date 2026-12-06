@@ -101,8 +101,8 @@ general:
     question: "Gibt es Rabatt bei mehreren Buchungen?"
     answer: >-
       Ja. Bei allen Flight-Levels-Kursen gilt 3 für 2: Wer drei Plätze für
-      denselben Kurs bucht, vor Ort oder online, zahlt nur zwei. Das gilt auch für
-      FLIN als Einzelbuchung.
+      denselben Kurs bucht, vor Ort oder online, zahlt nur zwei. Für FLIN gilt das
+      Angebot nicht, der Kurs kostet €99 pro Platz.
   - id: discount-kanban
     onlyCategories: [kanban]
     question: "Gibt es einen Rabatt bei mehreren Plätzen?"

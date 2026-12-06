@@ -1,0 +1,34 @@
+---
+// The course-in-a-browser screenshot strip for a self-paced course (FLIN),
+// in place of a workshop photo: a desktop/tablet version and a phone version,
+// both shown as they are (no grading, no softening).
+import { getImage } from "astro:assets";
+import { flinImage } from "@/lib/flinImages";
+
+interface Props {
+  desktop: string;
+  phone: string;
+  alt: string;
+  class?: string;
+}
+const { desktop, phone, alt, class: className } = Astro.props;
+const wide = await getImage({ src: flinImage(desktop), format: "webp", quality: 85, widths: [1104, 2208] });
+const narrow = await getImage({ src: flinImage(phone), format: "webp", quality: 85, widths: [342, 684] });
+const srcset = (img: Awaited<ReturnType<typeof getImage>>) => img.srcSet.attribute;
+---
+
+<figure class:list={["overflow-hidden rounded-[var(--radius-card)] border border-neutral-200 bg-neutral-100", className]}>
+  <picture>
+    <source media="(min-width: 640px)" srcset={srcset(wide)} sizes="(min-width: 1152px) 1104px, 100vw" />
+    <img
+      src={narrow.src}
+      srcset={srcset(narrow)}
+      sizes="100vw"
+      alt={alt}
+      width="342"
+      height="220"
+      class="block aspect-[342/220] w-full object-cover sm:aspect-[1104/360]"
+      loading="eager"
+    />
+  </picture>
+</figure>

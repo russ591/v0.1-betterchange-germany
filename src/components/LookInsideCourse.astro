@@ -1,0 +1,54 @@
+---
+// "A look inside the course" for a self-paced course (FLIN): three lesson
+// stills at 16:9 and a facts card built in HTML, four across on desktop and
+// two by two on a phone. All copy comes from the course's `lookInside`.
+import { Image } from "astro:assets";
+import Section from "@/components/Section.astro";
+import { flinImage } from "@/lib/flinImages";
+
+interface Props {
+  data: {
+    heading: string;
+    intro: string;
+    cards: { image: string; caption: string; alt: string }[];
+    facts: { chapters: string; steps: string; line: string; caption: string };
+  };
+}
+const { data } = Astro.props;
+// "chapters · steps · video lessons, ..." -> two counted labels plus the rest.
+const [chaptersLabel, stepsLabel, ...restParts] = data.facts.line.split(" · ");
+const rest = restParts.join(" · ");
+---
+
+<Section heading={data.heading} intro={data.intro}>
+  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+    {
+      data.cards.map((card) => (
+        <figure class="flex flex-col gap-2">
+          <div class="overflow-hidden rounded-[var(--radius-card)] border border-neutral-200 shadow-card">
+            <Image
+              src={flinImage(card.image)}
+              alt={card.alt}
+              widths={[320, 480, 640]}
+              sizes="(min-width: 960px) 270px, 50vw"
+              format="webp"
+              quality={80}
+              class="block aspect-video w-full object-cover"
+            />
+          </div>
+          <figcaption class="text-[length:var(--text-caption)] leading-snug text-neutral-600">{card.caption}</figcaption>
+        </figure>
+      ))
+    }
+    <div class="flex flex-col gap-2">
+      <div class="flex aspect-video flex-col justify-center rounded-[var(--radius-card)] border border-neutral-200 bg-mist-light p-4 shadow-card">
+        <p class="whitespace-nowrap text-[length:var(--text-small)] text-neutral-700">
+          <strong class="text-[length:var(--text-h3)] font-bold text-ink">{data.facts.chapters}</strong> {chaptersLabel}
+          &middot; <strong class="text-[length:var(--text-h3)] font-bold text-ink">{data.facts.steps}</strong> {stepsLabel}
+        </p>
+        <p class="mt-1 text-[length:var(--text-small)] leading-snug text-neutral-700">{rest}</p>
+      </div>
+      <p class="text-[length:var(--text-caption)] leading-snug text-neutral-600">{data.facts.caption}</p>
+    </div>
+  </div>
+</Section>

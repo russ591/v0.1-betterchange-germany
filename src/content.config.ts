@@ -79,6 +79,29 @@ const trainingCourse = defineCollection({
     // "Included" lists (per locale), for a course whose certificate is Better
     // Change's own: "Better Change certificate of completion" on KFT/A-KFT.
     certificateLine: z.string().optional(),
+    // A course's own self-paced copy, replacing the shared workshop-era text
+    // from src/data/formatDetails.ts for this course only (FLIN: online and
+    // self-paced only). `included` replaces the shared items; the certificate
+    // line is added as for every course. Per locale.
+    selfPacedCopy: z
+      .object({ description: z.string(), chooseIf: z.string(), included: z.array(z.string()) })
+      .optional(),
+    // The course's own FAQ on its /self-paced/ page, replacing the shared
+    // certification question. Per locale.
+    selfPacedFaq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
+    // Screenshot strip instead of a workshop photo (file names in
+    // src/assets/flin, without .png): desktop/tablet and phone versions.
+    screenshot: z.object({ desktop: z.string(), phone: z.string(), alt: z.string() }).optional(),
+    // "A look inside the course": image cards (file name in src/assets/flin)
+    // plus a facts card built in HTML, shown before "How this course runs".
+    lookInside: z
+      .object({
+        heading: z.string(),
+        intro: z.string(),
+        cards: z.array(z.object({ image: z.string(), caption: z.string(), alt: z.string() })),
+        facts: z.object({ chapters: z.string(), steps: z.string(), line: z.string(), caption: z.string() }),
+      })
+      .optional(),
     // Extra rows after Languages in the course page's fact list ("Group: up
     // to 12 people", "Before you come: ..."), per locale.
     extraFacts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
