@@ -8,12 +8,17 @@ import Section from "@/components/Section.astro";
 import Breadcrumbs from "@/components/Breadcrumbs.astro";
 import CTABanner from "@/components/CTABanner.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
+import SelfPacedWorkshop from "@/components/SelfPacedWorkshop.astro";
+import { getCollection } from "astro:content";
+import { isUpcomingOrSelfPaced } from "@/lib/dates";
 import { getCourseFormatDetails, includedItems } from "@/data/formatDetails";
 import { germanizePrice } from "@/lib/prices";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
+import SelfPacedFaq from "@/components/SelfPacedFaq.astro";
+import LevelPill from "@/components/LevelPill.astro";
 import type { TrainerEntry } from "@/lib/trainers";
 
 interface Props {
@@ -30,6 +35,14 @@ const prefix = locale === "de" ? "/de" : "";
 const categorySlug = baseSlug(category.id);
 const courseSlug = toPathSegment(course.data.urlSlug ?? baseSlug(course.id));
 const details = getCourseFormatDetails(locale, course)["self-paced"];
+// FL2D, FL3D and FLSA (selfPacedPage) get the rebuilt page; the comparison table
+// needs the next dated trainer-led session, the same one the course page uses.
+const courseHref = withSlash(`${prefix}/training/${categorySlug}/${courseSlug}`);
+const trainerSession = course.data.selfPacedPage
+  ? (await getCollection("training-schedules"))
+      .filter((s) => baseSlug(s.data.course.id) === baseSlug(course.id) && s.data.format !== "self-paced" && s.data.status === "available" && isUpcomingOrSelfPaced(s))
+      .sort((a, b) => (a.data.date?.valueOf() ?? 0) - (b.data.date?.valueOf() ?? 0))[0]
+  : undefined;
 ---
 
 <Breadcrumbs
@@ -41,10 +54,24 @@ const details = getCourseFormatDetails(locale, course)["self-paced"];
   ]}
 />
 
+{
+  course.data.selfPacedPage ? (
+    <SelfPacedWorkshop
+      course={course}
+      categoryName={category.data.name}
+      selfPacedSession={selfPacedSession}
+      trainerSession={trainerSession}
+      courseHref={courseHref}
+    />
+  ) : (
+    <>
 <Section class="bg-mist-light">
   <div class="grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-start">
     <div class="min-w-0">
-      <p class="eyebrow">{t("selfPaced.eyebrowPrefix")} &middot; {course.data.code}</p>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <p class="eyebrow">{t("selfPaced.eyebrowPrefix")} &middot; {course.data.code}</p>
+        <LevelPill level={course.data.level} locale={locale} />
+      </div>
       <h1 class="mt-4 text-[length:var(--text-h1)] leading-[var(--text-h1--line-height)]">
         {t("selfPaced.eyebrowPrefix")} {course.data.name}
       </h1>
@@ -103,19 +130,11 @@ const details = getCourseFormatDetails(locale, course)["self-paced"];
 </Section>
 
 <Section heading={t("selfPaced.faqHeading")} class="bg-mist-light">
-  <div class="max-w-2xl space-y-4">
-    {
-      (course.data.selfPacedFaq.length > 0
-        ? course.data.selfPacedFaq
-        : [{ question: t("selfPaced.faqCertificationQuestion"), answer: t("selfPaced.faqCertificationAnswer") }]
-      ).map((item) => (
-        <div class="rounded-[var(--radius-card)] border border-neutral-200 bg-surface p-5">
-          <p class="font-semibold">{item.question}</p>
-          <p class="mt-2 text-[length:var(--text-small)] text-neutral-600">{item.answer}</p>
-        </div>
-      ))
-    }
-  </div>
+  <SelfPacedFaq
+    own={course.data.selfPacedFaq.length > 0
+      ? course.data.selfPacedFaq
+      : [{ question: t("selfPaced.faqCertificationQuestion"), answer: t("selfPaced.faqCertificationAnswer") }]}
+  />
 </Section>
 
 <CTABanner
@@ -124,3 +143,6 @@ const details = getCourseFormatDetails(locale, course)["self-paced"];
   ctaLabel={t("schedule.startNow")}
   ctaHref={registrationHref(selfPacedSession, prefix)}
 />
+    </>
+  )
+}

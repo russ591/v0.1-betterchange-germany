@@ -1,0 +1,45 @@
+---
+// The FAQ of a self-paced page, as the same accordion as CourseFaq (plus signs),
+// with FAQPage structured data for exactly the questions shown. Order: the
+// course's own questions, the shared "Does the price include VAT?" entry, then
+// the payment question.
+import type { CollectionEntry } from "astro:content";
+import { getEntry } from "astro:content";
+import { resolveLocale, useTranslations } from "@/i18n/utils";
+
+interface Props {
+  own: { question: string; answer: string }[];
+}
+const { own } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const shared = (await getEntry("course-faqs", locale))!.data;
+const vat = shared.general.find((q) => q.id === "vat");
+const items = [
+  ...own,
+  ...(vat ? [{ question: vat.question, answer: vat.answer }] : []),
+  { question: t("selfPaced.faqPayQuestion"), answer: t("selfPaced.faqPayAnswer") },
+];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: items.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.answer } })),
+};
+---
+
+<div class="max-w-3xl divide-y divide-neutral-200 border-y border-neutral-200">
+  {
+    items.map((q) => (
+      <details class="group py-4">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[length:var(--text-body)] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          <span>{q.question}</span>
+          <span aria-hidden="true" class="shrink-0 text-xl leading-none text-neutral-400 transition-transform group-open:rotate-45">
+            +
+          </span>
+        </summary>
+        <p class="mt-3 max-w-2xl text-[length:var(--text-small)] leading-relaxed text-neutral-600">{q.answer}</p>
+      </details>
+    ))
+  }
+</div>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />

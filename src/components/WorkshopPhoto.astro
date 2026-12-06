@@ -13,17 +13,17 @@ import { resolveLocale } from "@/i18n/utils";
 interface Props {
   id: string;
   position?: string;
-  variant: "strip" | "hero" | "side";
+  variant: "strip" | "hero" | "side" | "card";
   class?: string;
 }
 const { id, position = "50% 40%", variant, class: className } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const photo = getWorkshopPhoto(id, locale);
-const heights = variant === "strip" ? "h-[220px] sm:h-[360px]" : variant === "side" ? "h-[260px] md:h-[340px]" : "h-[260px] md:h-[430px]";
-const sizes = variant === "strip" ? "(min-width: 1152px) 1104px, 100vw" : variant === "side" ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 46vw, 100vw";
+const heights = variant === "card" ? "aspect-[16/7]" : variant === "strip" ? "h-[220px] sm:h-[360px]" : variant === "side" ? "h-[260px] md:h-[340px]" : "h-[260px] md:h-[430px]";
+const sizes = variant === "card" ? "(min-width: 1152px) 540px, (min-width: 640px) 50vw, 100vw" : variant === "strip" ? "(min-width: 1152px) 1104px, 100vw" : variant === "side" ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 46vw, 100vw";
 ---
 
-<figure class:list={["overflow-hidden rounded-[var(--radius-card)] bg-neutral-200", className]}>
+<figure class:list={[variant === "card" ? "overflow-hidden bg-neutral-200" : "overflow-hidden rounded-[var(--radius-card)] bg-neutral-200", className]}>
   <Image
     src={photo.image}
     alt={photo.alt}

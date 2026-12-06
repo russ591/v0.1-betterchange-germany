@@ -93,7 +93,15 @@ const enriched = await Promise.all(
     // A closed row points at the course's next bookable date (the course
     // and registration pages carry the same pointer in their own form).
     const next = row.session.data.status === "sold-out" ? await nextAvailableSession(row.session) : undefined;
-    return { ...row, country, trainers, coursePath, next };
+    // Self-paced rows: "What's inside" goes to the course's self-paced page
+    // (FL2D, FL3D, FLSA) or, for FLIN, to its course page.
+    const insideHref =
+      row.session.data.format === "self-paced"
+        ? row.course.data.selfPacedPage
+          ? withSlash(`${coursePath}self-paced`)
+          : coursePath
+        : undefined;
+    return { ...row, country, trainers, coursePath, next, insideHref };
   })
 );
 
@@ -292,6 +300,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                   </a>
                 </>
               ) : (
+                <>
                 <a
                   href={registrationHref(row.session, prefix)}
                   {...registrationLinkAttrs(row.session)}
@@ -299,6 +308,15 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                 >
                   {t("schedule.bookNow")} →
                 </a>
+                  {row.insideHref && (
+                    <a
+                      href={row.insideHref}
+                      class="mt-2 block text-center text-[length:var(--text-caption)] font-semibold text-neutral-600 transition-colors hover:text-ink hover:underline"
+                    >
+                      {t("schedule.whatsInside")} →
+                    </a>
+                  )}
+                </>
               )}
             </div>
           );
@@ -392,13 +410,23 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                         </a>
                       </div>
                     ) : (
-                      <a
-                        href={registrationHref(row.session, prefix)}
-                        {...registrationLinkAttrs(row.session)}
-                        class="whitespace-nowrap font-semibold text-ink hover:underline"
-                      >
-                        {t("schedule.bookNow")} →
-                      </a>
+                      <div>
+                        <a
+                          href={registrationHref(row.session, prefix)}
+                          {...registrationLinkAttrs(row.session)}
+                          class="whitespace-nowrap font-semibold text-ink hover:underline"
+                        >
+                          {t("schedule.bookNow")} →
+                        </a>
+                        {row.insideHref && (
+                          <a
+                            href={row.insideHref}
+                            class="mt-1 block whitespace-nowrap text-[length:var(--text-caption)] font-semibold text-neutral-600 transition-colors hover:text-ink hover:underline"
+                          >
+                            {t("schedule.whatsInside")} →
+                          </a>
+                        )}
+                      </div>
                     )}
                   </td>
                 </tr>
