@@ -149,9 +149,9 @@ families:
       - id: self-paced
         question: "Ist auch ein Selbstlernkurs möglich?"
         answer: >-
-          Ja. Alle Flight-Levels-Kurse (FLIN, FL2D, FL3D und FLSA) gibt es auch als
-          Selbstlernkurs online, mit regelmäßigen Check-ins mit dem Trainer und
-          zeitlich unbegrenztem Zugang. Der Zugangslink kommt per E-Mail, sobald die
+          Ja. FLIN ist ein Selbstlernkurs online, und auch FL2D, FL3D und FLSA gibt
+          es als Selbstlernkurs, mit regelmäßigen Check-ins mit dem Trainer. Der
+          Zugang ist zeitlich unbegrenzt. Der Zugangslink kommt per E-Mail, sobald die
           Zahlung eingegangen ist (bei FL2D, FL3D und FLSA zusammen mit dem
           FLIN-Zugangslink).
   - id: kanban
