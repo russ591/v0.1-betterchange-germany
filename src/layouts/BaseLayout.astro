@@ -11,8 +11,11 @@ interface Props {
   /** Extra JSON-LD object(s) for this specific page (Course, Article, etc.),
    * rendered alongside the sitewide Organization schema below. */
   jsonLd?: object | object[];
-  /** Keeps a page out of search results — the /admin dashboard. */
-  noindex?: boolean;
+  /** Keeps a page out of search results. `true` writes "noindex, nofollow" (admin,
+   * thank-you pages). `"follow"` writes "noindex, follow", for pages that should not be
+   * indexed but whose links still count (the registration pages). A noindexed page
+   * outputs no hreflang or x-default links; `translations` still drives the language switcher. */
+  noindex?: boolean | "follow";
   /** Present only on pages that have a German/English counterpart -- maps
    * each available locale to that locale's absolute path for this same
    * page. Drives both the hreflang tags below and the header's language
@@ -27,6 +30,7 @@ const { title, description, ogImage = "/og-image.png", jsonLd, noindex = false, 
 const translations = rawTranslations
   ? (Object.fromEntries(Object.entries(rawTranslations).map(([lang, href]) => [lang, withSlash(href)])) as typeof rawTranslations)
   : undefined;
+const robotsContent = noindex ? (noindex === "follow" ? "noindex, follow" : "noindex, nofollow") : undefined;
 const locale = resolveLocale(Astro.currentLocale);
 const pageTitle = `${title} · Better Change`;
 const canonicalUrl = new URL(withSlash(Astro.url.pathname), Astro.site);
@@ -62,7 +66,7 @@ const organizationSchema = {
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {robotsContent && <meta name="robots" content={robotsContent} />}
 
     {
       // hreflang: tells search engines the English and German URLs are
@@ -70,11 +74,12 @@ const organizationSchema = {
       // x-default points at English since that's this site's default
       // locale for a visitor with no language preference match.
       translations &&
+        !noindex &&
         Object.entries(translations).map(([lang, href]) => (
           <link rel="alternate" hreflang={lang} href={new URL(href, Astro.site)} />
         ))
     }
-    {translations?.en && <link rel="alternate" hreflang="x-default" href={new URL(translations.en, Astro.site)} />}
+    {translations?.en && !noindex && <link rel="alternate" hreflang="x-default" href={new URL(translations.en, Astro.site)} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Better Change" />
