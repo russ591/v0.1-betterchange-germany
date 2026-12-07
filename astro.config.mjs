@@ -15,8 +15,9 @@ export default defineConfig({
   },
   // Left out of the sitemap: /admin, the 404 pages (Astro's built-in 404
   // exclusion only catches the bare /404; /de/404 is a distinct routed page),
-  // the four thank-you pages (also noindex), and the old KMP booking pages
-  // (kmp1-/kmp2-...), which now 301 to KFT and A-KFT.
+  // the four thank-you pages (also noindex), and every registration page under
+  // /training/register/ and /de/training/register/ (noindex, follow; this also
+  // covers the old kmp1-/kmp2- booking pages, which now 301 to KFT and A-KFT).
   integrations: [
     sitemap({
       filter: (page) => {
@@ -24,8 +25,9 @@ export default defineConfig({
         return (
           !path.includes("/admin") &&
           !/\/404\/?$/.test(path) &&
-          !/^(\/de)?(\/training\/register)?\/thank-you\/?$/.test(path) &&
-          !/^(\/de)?\/training\/register\/kmp[12]-/.test(path)
+          !/^\/thank-you\/?$/.test(path) &&
+          !/^\/de\/thank-you\/?$/.test(path) &&
+          !/^(\/de)?\/training\/register\//.test(path)
         );
       },
     }),
