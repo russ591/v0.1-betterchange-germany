@@ -19,7 +19,8 @@ import { getWorkshopCopy } from "@/data/workshopCopy";
 import TeamEnquiry from "@/components/TeamEnquiry.astro";
 import LevelPill from "@/components/LevelPill.astro";
 import { levelIcons, translateLevel } from "@/data/levelIcons";
-import { germanizePrice } from "@/lib/prices";
+import PriceDisplay from "@/components/PriceDisplay.astro";
+import { hasSeveralOwnPrices, priceFromIsOwn } from "@/lib/vatPrices";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
@@ -45,6 +46,13 @@ const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const prefix = locale === "de" ? "/de" : "";
 const categorySlug = baseSlug(category.id);
+// Courses whose priceFrom is a price of one of their own (not sister-site) sessions.
+const fromPrefixIds = new Set(
+  (await Promise.all(courses.map(async (c) => ((await hasSeveralOwnPrices(c.id)) ? c.id : null)))).filter((id): id is string => id !== null)
+);
+const ownPriceFrom = new Set(
+  (await Promise.all(courses.map(async (c) => ((await priceFromIsOwn(c.id, c.data.priceFrom)) ? c.id : null)))).filter((id): id is string => id !== null)
+);
 
 const logo = category.data.certificationBody ? certificationLogos[category.data.certificationBody] : undefined;
 
@@ -149,7 +157,7 @@ const courseDates = (id: string) =>
                   </p>
                 </div>
               </div>
-              {course.data.priceFrom && <span class="shrink-0 font-bold">{germanizePrice(course.data.priceFrom, locale)}</span>}
+              {course.data.priceFrom && <span class="shrink-0 font-bold"><PriceDisplay price={course.data.priceFrom} external={!ownPriceFrom.has(course.id)} prefix={fromPrefixIds.has(course.id) ? t("flsp.fromPrice") : ""} layout="stack" align="right" headlineClass="font-bold" /></span>}
             </a>
           ))
         }
@@ -294,8 +302,7 @@ const courseDates = (id: string) =>
                     <div class="flex items-center gap-5">
                       {course.data.priceFrom && (
                         <span class="font-bold">
-                          {germanizePrice(course.data.priceFrom, locale)}
-                          <span class="ml-1 text-[length:var(--text-caption)] font-normal text-neutral-500">{t("schedule.exclVat")}</span>
+                          <PriceDisplay price={course.data.priceFrom} external={!ownPriceFrom.has(course.id)} prefix={fromPrefixIds.has(course.id) ? t("flsp.fromPrice") : ""} layout="stack" align="right" headlineClass="font-bold" legacyLabel />
                         </span>
                       )}
                       <span class="font-semibold text-ink">{t("training.viewCourse")} <span aria-hidden="true">→</span></span>

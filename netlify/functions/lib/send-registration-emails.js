@@ -59,7 +59,7 @@ function getTransporter() {
 // passed straight through as an attachment when present, never re-derived.
 // `locale` ("en" | "de") only affects the booker confirmation; the owner
 // notification stays English regardless.
-export async function sendRegistrationEmails(data, { discountBreakdown, invoiceResult, locale = "en" } = {}) {
+export async function sendRegistrationEmails(data, { discountBreakdown, invoiceResult, locale = "en", netTotalCents } = {}) {
   const results = { confirmation: "not attempted", ownerNotification: "not attempted" };
 
   const transporter = getTransporter();
@@ -81,7 +81,7 @@ export async function sendRegistrationEmails(data, { discountBreakdown, invoiceR
         },
       ]
     : [];
-  const emailOpts = { invoiceAttached: Boolean(invoiceResult), discountBreakdown };
+  const emailOpts = { invoiceAttached: Boolean(invoiceResult), discountBreakdown, netTotalCents };
   const bookerEmailOpts = { ...emailOpts, locale, calendarUrl: buildGoogleCalendarUrl(data, locale) };
 
   if (data.email) {

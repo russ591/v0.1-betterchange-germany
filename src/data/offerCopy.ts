@@ -8,6 +8,8 @@
 // guessing at a translation.
 import type { Locale } from "@/lib/i18n";
 import { germanizePrice } from "@/lib/prices";
+import { vatPriceParts } from "@/lib/vat-core.js";
+import { ui } from "@/i18n/ui";
 
 const BULK_OFFER_EN = "🎁 Offer: 3 seats for the price of 2";
 const BULK_OFFER_DE = "🎁 Angebot: 3 Plätze zum Preis von 2";
@@ -57,13 +59,27 @@ function germanizeEnglishDate(input: string): string {
   return year ? `${day}. ${month} ${year}` : `${day}. ${month}`;
 }
 
-export function translateOffer(offer: string, locale: Locale): string {
-  if (locale !== "de") return offer;
-  if (offer === BULK_OFFER_EN) return BULK_OFFER_DE;
+// An early-bird price is a price like any other: for a session this site
+// sells itself it is shown including VAT with the net price beside it
+// (siteSettings.vat). `isExternal` sessions keep the text exactly as stored.
+function priceText(price: string, locale: Locale, isExternal: boolean): string {
+  const parts = vatPriceParts(price, locale, { isExternal });
+  if (!parts) return germanizePrice(price, locale);
+  return `${parts.gross} ${ui[locale]["price.inclVat"]} (${parts.net} ${ui[locale]["schedule.exclVat"]})`;
+}
+
+export function translateOffer(offer: string, locale: Locale, { isExternal = false }: { isExternal?: boolean } = {}): string {
   const match = offer.match(EARLY_BIRD_RE);
   if (match) {
     const [, price, date] = match;
-    return `🎁 Frühbucherpreis. Preis steigt nach dem ${germanizeEnglishDate(date)} auf ${germanizePrice(price, locale)}.`;
+    if (locale !== "de") {
+      return vatPriceParts(price, locale, { isExternal })
+        ? `🎁 Early Bird Price. \nPrice jumps to ${priceText(price, locale, isExternal)} after ${date}.`
+        : offer;
+    }
+    return `🎁 Frühbucherpreis. Preis steigt nach dem ${germanizeEnglishDate(date)} auf ${priceText(price, locale, isExternal)}.`;
   }
+  if (locale !== "de") return offer;
+  if (offer === BULK_OFFER_EN) return BULK_OFFER_DE;
   return offer;
 }

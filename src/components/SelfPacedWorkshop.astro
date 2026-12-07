@@ -13,7 +13,7 @@ import FormatComparison from "@/components/FormatComparison.astro";
 import LevelPill from "@/components/LevelPill.astro";
 import SelfPacedFaq from "@/components/SelfPacedFaq.astro";
 import { flinImage, widthsUpTo } from "@/lib/flinImages";
-import { germanizePrice } from "@/lib/prices";
+import PriceDisplay from "@/components/PriceDisplay.astro";
 import { translateOffer } from "@/data/offerCopy";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { withSlash, resolveLocale, useTranslations } from "@/i18n/utils";
@@ -78,8 +78,7 @@ const stepNumber = "flex h-7 w-7 shrink-0 items-center justify-center rounded-fu
           <p class="text-[length:var(--text-caption)] text-neutral-500">{t("selfPaced.beginWhenReady")}</p>
         </div>
         <div class="p-5">
-          <p class="text-[length:var(--text-h3)] font-bold">{germanizePrice(selfPacedSession.data.price, locale)}</p>
-          <p class="text-[length:var(--text-caption)] text-neutral-500">{t("schedule.exclVat")}</p>
+          <PriceDisplay price={selfPacedSession.data.price} external={selfPacedSession.data.isExternal} layout="stack" headlineClass="text-[length:var(--text-h3)] font-bold" legacyLabel legacyLabelClass="block text-[length:var(--text-caption)] font-normal text-neutral-500" />
           <div class="mt-4 flex items-center gap-3 rounded-[var(--radius-control)] bg-lime/20 p-3">
             <img src={portrait} alt="" width="44" height="44" class="h-11 w-11 shrink-0 rounded-full object-cover" />
             <p class="text-[length:var(--text-small)] leading-snug text-neutral-700">
@@ -95,7 +94,7 @@ const stepNumber = "flex h-7 w-7 shrink-0 items-center justify-center rounded-fu
             {t("schedule.startNow")} <span aria-hidden="true">→</span>
           </a>
           {selfPacedSession.data.offer && (
-            <p class="mt-3 text-[length:var(--text-caption)] text-neutral-500">{translateOffer(selfPacedSession.data.offer, locale)}</p>
+            <p class="mt-3 text-[length:var(--text-caption)] text-neutral-500">{translateOffer(selfPacedSession.data.offer, locale, { isExternal: selfPacedSession.data.isExternal })}</p>
           )}
           <a href={dates} class="mt-3 block text-[length:var(--text-caption)] font-semibold text-ink underline">
             {t("flsp.preferDates")} →

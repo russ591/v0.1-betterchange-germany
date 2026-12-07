@@ -34,7 +34,7 @@ Der Anbieter behält sich vor, Referenten auszutauschen oder das Programm gering
 
 ## § 4 Preise und Zahlung
 
-Alle angegebenen Preise verstehen sich zuzüglich der gesetzlichen Mehrwertsteuer (derzeit 19 %). Die Mehrwertsteuer wird in der Rechnung gesondert ausgewiesen.
+Die angegebenen Preise sind Endpreise und enthalten die gesetzliche Mehrwertsteuer (derzeit 19 %); daneben ist jeweils der Nettopreis angegeben. Die Mehrwertsteuer wird in der Rechnung gesondert ausgewiesen.
 
 ### Zahlung
 

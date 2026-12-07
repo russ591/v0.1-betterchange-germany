@@ -11,8 +11,8 @@ general:
   - id: vat
     question: "Does the price include VAT?"
     answer: >-
-      No. Prices are shown excluding VAT. German VAT (currently 19%) is added on the
-      invoice.
+      Yes. The main price shown includes German VAT (currently 19%), with the price
+      excluding VAT beside it for companies that budget net. The invoice shows both.
   - id: payment
     question: "How do I pay? Can my employer pay?"
     answer: >-
@@ -102,7 +102,7 @@ general:
     answer: >-
       Yes. On every Flight Levels course, three places cost the price of two: book
       three places on the same course, in person or online, and pay for two. The
-      offer does not apply to FLIN, which is €99 per place.
+      offer does not apply to FLIN, which is €117.81 per place including VAT.
   - id: discount-kanban
     onlyCategories: [kanban]
     question: "Is there a discount for booking several places?"

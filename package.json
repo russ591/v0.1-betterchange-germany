@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "npm run build:widerruf && npm run check:meta && npm run test:slash && npm run test:withdrawal && astro check && astro build && npm run check:links && npm run check:sitemap",
+    "build": "npm run build:widerruf && npm run check:meta && npm run test:slash && npm run test:withdrawal && npm run test:vat && astro check && astro build && npm run check:links && npm run check:sitemap",
     "build:widerruf": "node scripts/build-widerruf-notice.mjs",
     "test:withdrawal": "node --test scripts/test-withdrawal-emails.mjs",
+    "test:vat": "node --test scripts/test-vat.mjs",
     "check:meta": "node scripts/check-meta-lengths.mjs",
     "test:slash": "node --experimental-strip-types --test scripts/check-with-slash.mjs",
     "check:links": "node scripts/check-internal-links.mjs",

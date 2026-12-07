@@ -1,0 +1,49 @@
+---
+// One price, shown the PAngV way (§ 3): the price including VAT is the
+// headline and the net price sits beside it (inline) or below it (stack),
+// visibly smaller. Only prices this site charges itself change; a sister-site
+// session, a range or a "from DKK" string renders exactly as before, with its
+// old "excl. VAT" label when the caller says it had one. Rate, currency and
+// the on/off switch come from src/data/siteSettings.js.
+import { resolveLocale, useTranslations } from "@/i18n/utils";
+import { germanizePrice } from "@/lib/prices";
+import { vatPriceParts } from "@/lib/vat-core.js";
+
+interface Props {
+  /** The net price text from the data, e.g. "€2,190". */
+  price: string;
+  /** True for a sister-site session, or a priceFrom that only a sister-site session explains. */
+  external?: boolean;
+  /** inline: net beside the headline (wraps if it must); stack: net on its own line below. */
+  layout?: "inline" | "stack";
+  /** Classes for the headline (the VAT-inclusive price). */
+  headlineClass?: string;
+  /** Unchanged prices keep their old "excl. VAT" label only where they had one. */
+  legacyLabel?: boolean;
+  /** Classes for the old label on an unchanged price. */
+  legacyLabelClass?: string;
+  align?: "left" | "right";
+  /** "from" / "ab": put in front of the headline, only when the VAT-inclusive display applies. */
+  prefix?: string;
+  /** Size classes for the smaller net price. */
+  netClass?: string;
+}
+const { price, external = false, layout = "inline", headlineClass = "", legacyLabel = false, legacyLabelClass = "ml-1 text-[length:var(--text-caption)] font-normal text-neutral-500", align = "left", prefix = "", netClass = "text-[length:var(--text-caption)]" } = Astro.props;
+const locale = resolveLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const parts = vatPriceParts(price, locale, { isExternal: external });
+const stack = layout === "stack";
+---
+{
+  parts ? (
+    <span class={`${stack ? "flex flex-col" : "inline"} ${align === "right" ? "items-end text-right" : ""}`}>
+      <span class={headlineClass}>{prefix && <>{prefix}{" "}</>}<span class="whitespace-nowrap">{parts.gross}</span>{" "}<span class="whitespace-nowrap">{t("price.inclVat")}</span></span>
+      <span class={`${stack ? "block" : "ml-1.5"} ${netClass} font-normal text-neutral-500`}><span class="whitespace-nowrap">{parts.net}</span>{" "}<span class="whitespace-nowrap">{t("schedule.exclVat")}</span></span>
+    </span>
+  ) : (
+    <>
+      <span class={headlineClass}>{germanizePrice(price, locale)}</span>
+      {legacyLabel && <span class={legacyLabelClass}>{t("schedule.exclVat")}</span>}
+    </>
+  )
+}
