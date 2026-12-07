@@ -54,6 +54,11 @@ const flags = {
   se: flag(
     '<rect width="18" height="12" fill="#006aa7"/><rect x="5" width="2.4" height="12" fill="#fecc00"/><rect y="4.8" width="18" height="2.4" fill="#fecc00"/>'
   ),
+  hr: flag(
+    '<rect width="18" height="4" fill="#f00"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#171796"/>' +
+      '<path d="M6.9 3.6h4.2v3.6a2.1 2.1 0 0 1-4.2 0Z" fill="#fff" stroke="#8a8a8a" stroke-width=".25"/>' +
+      '<path d="M6.9 3.6h1.4v1.4H6.9ZM9.7 3.6h1.4v1.4H9.7ZM8.3 5h1.4v1.4H8.3ZM6.9 6.4h1.4v1.4H6.9ZM9.7 6.4h1.4v1.4H9.7ZM8.3 7.8h1.4v1.2a2.1 2.1 0 0 1-1.4-.2Z" fill="#f00"/>'
+  ),
   globe:
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9Z"/></svg>',
 } as const;
@@ -67,6 +72,14 @@ const entries: NetworkSiteEntry[] = [
     url: "https://www.betterchange-consulting.com/",
     domain: "betterchange-consulting.com",
     flag: "globe",
+  },
+  {
+    key: "se",
+    status: "live",
+    label: { en: "Sweden", de: "Schweden" },
+    url: "https://betterchange-consulting.se/",
+    domain: "betterchange-consulting.se",
+    flag: "se",
   },
   {
     key: "it",
@@ -85,7 +98,7 @@ const entries: NetworkSiteEntry[] = [
     flag: "nl",
   },
   { key: "es", status: "soon", label: { en: "Spain", de: "Spanien" }, domain: "", flag: "es" },
-  { key: "se", status: "soon", label: { en: "Sweden", de: "Schweden" }, domain: "", flag: "se" },
+  { key: "hr", status: "soon", label: { en: "Croatia", de: "Kroatien" }, domain: "", flag: "hr" },
 ];
 
 export function getNetworkSites(locale: Locale): NetworkSite[] {
