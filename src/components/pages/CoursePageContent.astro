@@ -36,7 +36,7 @@ import { translateLevel } from "@/data/levelIcons";
 import { languagesFact } from "@/lib/sessionLanguage";
 import { formatSessionDate, onlineDetail, isUpcomingDatedSession } from "@/lib/dates";
 import PriceDisplay from "@/components/PriceDisplay.astro";
-import { priceFromIsOwn } from "@/lib/vatPrices";
+import { hasSeveralOwnPrices, priceFromIsOwn } from "@/lib/vatPrices";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
 import TrainerChip from "@/components/TrainerChip.astro";
@@ -128,12 +128,14 @@ const whereNext = isWorkshop ? getWhereNext(baseSlug(course.id), locale) : undef
 let whereNextHref = "";
 let whereNextCourse: CollectionEntry<"training-courses"> | undefined;
 let whereNextPriceFromOwn = false;
+let whereNextFromPrefix = false;
 let whereNextSessions: CollectionEntry<"training-schedules">[] = [];
 if (whereNext) {
   const target = (await getCollection("training-courses", (c) => localeOfId(c.id) === locale)).find((c) => baseSlug(c.id) === whereNext.courseId);
   if (target) {
     whereNextCourse = target;
     whereNextPriceFromOwn = await priceFromIsOwn(target.id, target.data.priceFrom);
+    whereNextFromPrefix = whereNextPriceFromOwn && (await hasSeveralOwnPrices(target.id));
     whereNextSessions = (await getCollection("training-schedules", (x) => x.data.course.id === whereNext.courseId))
       .filter((x) => !x.data.isExternal && x.data.status === "available" && isUpcomingDatedSession(x))
       .sort((a, b) => a.data.date!.valueOf() - b.data.date!.valueOf());
@@ -793,7 +795,7 @@ const selfPacedForCards = upcoming.find((s) => s.data.format === "self-paced");
             </div>
             {whereNextCourse.data.priceFrom && (
               <span class="font-bold">
-                <PriceDisplay price={whereNextCourse.data.priceFrom} external={!whereNextPriceFromOwn} layout="stack" align="right" headlineClass="font-bold" legacyLabel />
+                <PriceDisplay price={whereNextCourse.data.priceFrom} external={!whereNextPriceFromOwn} prefix={whereNextFromPrefix ? t("flsp.fromPrice") : ""} layout="stack" headlineClass="font-bold" legacyLabel />
               </span>
             )}
           </div>

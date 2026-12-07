@@ -23,10 +23,12 @@ interface Props {
   /** Classes for the old label on an unchanged price. */
   legacyLabelClass?: string;
   align?: "left" | "right";
+  /** "from" / "ab": put in front of the headline, only when the VAT-inclusive display applies. */
+  prefix?: string;
   /** Size classes for the smaller net price. */
   netClass?: string;
 }
-const { price, external = false, layout = "inline", headlineClass = "", legacyLabel = false, legacyLabelClass = "ml-1 text-[length:var(--text-caption)] font-normal text-neutral-500", align = "left", netClass = "text-[length:var(--text-caption)]" } = Astro.props;
+const { price, external = false, layout = "inline", headlineClass = "", legacyLabel = false, legacyLabelClass = "ml-1 text-[length:var(--text-caption)] font-normal text-neutral-500", align = "left", prefix = "", netClass = "text-[length:var(--text-caption)]" } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const parts = vatPriceParts(price, locale, { isExternal: external });
@@ -35,7 +37,7 @@ const stack = layout === "stack";
 {
   parts ? (
     <span class={`${stack ? "flex flex-col" : "inline"} ${align === "right" ? "items-end text-right" : ""}`}>
-      <span class={headlineClass}><span class="whitespace-nowrap">{parts.gross}</span>{" "}<span class="whitespace-nowrap">{t("price.inclVat")}</span></span>
+      <span class={headlineClass}>{prefix && <>{prefix}{" "}</>}<span class="whitespace-nowrap">{parts.gross}</span>{" "}<span class="whitespace-nowrap">{t("price.inclVat")}</span></span>
       <span class={`${stack ? "block" : "ml-1.5"} ${netClass} font-normal text-neutral-500`}><span class="whitespace-nowrap">{parts.net}</span>{" "}<span class="whitespace-nowrap">{t("schedule.exclVat")}</span></span>
     </span>
   ) : (

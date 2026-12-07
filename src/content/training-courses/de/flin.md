@@ -39,7 +39,7 @@ whatYoullLearn:
 summary: 'Klare, leicht zugängliche Einführung in Flight Levels, was es ist, woher es kommt, welches organisatorische Problem es tatsächlich lösen soll, die drei Ebenen organisatorischer Agilität und was auf jeder davon typischerweise schiefläuft. Der Kurs ist als unterhaltsamer, risikoarmer Einstieg gedacht, um die Kernideen zu erkunden, bevor man sich auf einen tieferen Workshop einlässt, egal ob man ganz neu bei Flight Levels ist, sich auf FL2D oder FL3D vorbereitet oder einfach verstehen möchte, ob es für die eigene Organisation relevant ist. Selbstlernkurs, online, und die Voraussetzung für jeden weiteren Flight-Levels-Kurs.'
 sortOrder: 1
 metaTitle: "FLIN Flight Levels Einführung, online"
-metaDescription: "Flight-Levels-Grundlagen online im eigenen Tempo, auf Deutsch oder Englisch. €99, bei Buchung von FL2D, FL3D oder FLSA inklusive. Start jederzeit."
+metaDescription: "Flight-Levels-Grundlagen online im eigenen Tempo, auf Deutsch oder Englisch. €117,81 inkl. MwSt., bei FL2D, FL3D oder FLSA inklusive. Start jederzeit."
 screenshot:
   desktop: flin-course-browser
   phone: flin-course-browser-phone

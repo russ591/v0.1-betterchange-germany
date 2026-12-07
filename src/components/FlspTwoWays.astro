@@ -11,7 +11,7 @@ import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
 import { flinImage, widthsUpTo } from "@/lib/flinImages";
 import { formatSessionDate } from "@/lib/dates";
 import PriceDisplay from "@/components/PriceDisplay.astro";
-import { priceFromIsOwn } from "@/lib/vatPrices";
+import { hasSeveralOwnPrices, priceFromIsOwn } from "@/lib/vatPrices";
 import { formatIcons } from "@/data/formatDetails";
 import { resolveLocale, useTranslations } from "@/i18n/utils";
 
@@ -25,6 +25,8 @@ interface Props {
 const { course, trainerSession, selfPacedSession, selfPacedHref, class: className } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
 const priceFromOwn = await priceFromIsOwn(course.id, course.data.priceFrom);
+// "from" only when the course has several own prices; a sister-site price keeps its old text.
+const showFrom = !priceFromOwn || (await hasSeveralOwnPrices(course.id));
 const t = useTranslations(locale);
 const page = course.data.selfPacedPage!;
 const cardImg = flinImage(page.cardImage);
@@ -59,7 +61,7 @@ const button =
                 {t("flsp.noDates")}
                 {course.data.priceFrom && (
                   <>
-                    {" "}&middot; {t("flsp.fromPrice")}{" "}<PriceDisplay price={course.data.priceFrom} external={!priceFromOwn} headlineClass="font-bold text-ink" legacyLabel legacyLabelClass="ml-1" />
+                    {" "}&middot; {!priceFromOwn && <>{t("flsp.fromPrice")}{" "}</>}<PriceDisplay price={course.data.priceFrom} external={!priceFromOwn} prefix={priceFromOwn && showFrom ? t("flsp.fromPrice") : ""} headlineClass="font-bold text-ink" legacyLabel legacyLabelClass="ml-1" />
                   </>
                 )}
               </>

@@ -12,7 +12,7 @@ function ownSessionPrices() {
   ownPriceFromCache ??= getCollection("training-schedules").then((sessions) => {
     const map = new Map<string, Set<number>>();
     for (const s of sessions) {
-      if (s.data.isExternal) continue;
+      if (s.data.isExternal || s.data.status === "cancelled") continue;
       const cents = parseNetCents(s.data.price);
       if (cents === undefined) continue;
       const id = baseSlug(s.data.course.id);
@@ -22,6 +22,16 @@ function ownSessionPrices() {
     return map;
   });
   return ownPriceFromCache;
+}
+
+/**
+ * True when a course sells its own sessions at more than one price (FL2D:
+ * €2,190 trainer-led, €1,890 self-paced), so its `priceFrom` is a "from"
+ * price. A course with a single own price (FLIN, ICP-ACC, KFT, A-KFT) is not.
+ * Cancelled sessions do not count.
+ */
+export async function hasSeveralOwnPrices(courseId: string): Promise<boolean> {
+  return ((await ownSessionPrices()).get(baseSlug(courseId))?.size ?? 0) > 1;
 }
 
 /**

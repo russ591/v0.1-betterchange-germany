@@ -32,7 +32,7 @@ whatYoullLearn:
 summary: Get a clear, lightweight introduction to what Flight Levels is, where it came from, and the organisational problem it's actually designed to solve, the three levels of organisational agility, and what tends to go wrong at each one. It's designed as an entertaining, low-commitment way to explore the core ideas before committing to a deeper workshop, whether you're brand new to Flight Levels, preparing for FL2D or FL3D, or simply want to understand whether it applies to your own organisation. Self-paced and online, it's the prerequisite for every other Flight Levels course we run.
 sortOrder: 1
 metaTitle: "FLIN Flight Levels Introduction, Online"
-metaDescription: "Learn the Flight Levels basics online at your own pace, in English or German. €99, or included when you book FL2D, FL3D or FLSA. Start any time."
+metaDescription: "Learn the Flight Levels basics online at your own pace, in English or German. €117.81 incl. VAT, or included with FL2D, FL3D or FLSA. Start any time."
 screenshot:
   desktop: flin-course-browser
   phone: flin-course-browser-phone

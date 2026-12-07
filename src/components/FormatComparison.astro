@@ -7,7 +7,7 @@
 // the session data; the self-paced "How you learn" row is per course.
 import type { CollectionEntry } from "astro:content";
 import PriceDisplay from "@/components/PriceDisplay.astro";
-import { priceFromIsOwn } from "@/lib/vatPrices";
+import { hasSeveralOwnPrices, priceFromIsOwn } from "@/lib/vatPrices";
 import { formatIcons } from "@/data/formatDetails";
 import { resolveLocale, useTranslations } from "@/i18n/utils";
 
@@ -24,11 +24,12 @@ const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const code = course.data.code;
 const priceFromOwn = await priceFromIsOwn(course.id, course.data.priceFrom);
+const showFrom = !priceFromOwn || (await hasSeveralOwnPrices(course.id));
 // The price row renders through PriceDisplay (VAT-inclusive headline, net below);
 // every other row is plain text.
-type Cell = string | { price: string; external: boolean; prefix?: string };
+type Cell = string | { price: string; external: boolean; prefix?: string; inlinePrefix?: string };
 const price = (s?: CollectionEntry<"training-schedules">): Cell =>
-  s ? { price: s.data.price, external: s.data.isExternal } : course.data.priceFrom ? { price: course.data.priceFrom, external: !priceFromOwn, prefix: t("flsp.fromPrice") } : "";
+  s ? { price: s.data.price, external: s.data.isExternal } : course.data.priceFrom ? { price: course.data.priceFrom, external: !priceFromOwn, ...(priceFromOwn ? { inlinePrefix: showFrom ? t("flsp.fromPrice") : undefined } : { prefix: t("flsp.fromPrice") }) } : "";
 const rows: { label: string; trainer: Cell; self: Cell }[] = [
   { label: t("flsp.rowWhere"), trainer: t("flsp.trainerWhere"), self: t("flsp.selfWhere") },
   { label: t("flsp.rowWhen"), trainer: t("flsp.trainerWhen"), self: t("flsp.selfWhen") },
@@ -68,8 +69,8 @@ const btn =
         rows.map((row) => (
           <tr class="border-b border-neutral-100">
             <th scope="row" class={label}>{row.label}</th>
-            <td class={`${cell} text-neutral-700`}>{typeof row.trainer === "string" ? row.trainer : <>{row.trainer.prefix && <span class="block">{row.trainer.prefix}</span>}<PriceDisplay price={row.trainer.price} external={row.trainer.external} layout="stack" netClass="text-[10px] sm:text-[length:var(--text-caption)]" headlineClass="font-semibold text-ink" legacyLabel legacyLabelClass="ml-1" /></>}</td>
-            <td class={`${cell} bg-lime/10 text-neutral-700`}>{typeof row.self === "string" ? row.self : <>{row.self.prefix && <span class="block">{row.self.prefix}</span>}<PriceDisplay price={row.self.price} external={row.self.external} layout="stack" netClass="text-[10px] sm:text-[length:var(--text-caption)]" headlineClass="font-semibold text-ink" legacyLabel legacyLabelClass="ml-1" /></>}</td>
+            <td class={`${cell} text-neutral-700`}>{typeof row.trainer === "string" ? row.trainer : <>{row.trainer.prefix && <span class="block">{row.trainer.prefix}</span>}<PriceDisplay price={row.trainer.price} external={row.trainer.external} prefix={row.trainer.inlinePrefix} layout="stack" netClass="text-[10px] sm:text-[length:var(--text-caption)]" headlineClass="font-semibold text-ink" legacyLabel legacyLabelClass="ml-1" /></>}</td>
+            <td class={`${cell} bg-lime/10 text-neutral-700`}>{typeof row.self === "string" ? row.self : <>{row.self.prefix && <span class="block">{row.self.prefix}</span>}<PriceDisplay price={row.self.price} external={row.self.external} prefix={row.self.inlinePrefix} layout="stack" netClass="text-[10px] sm:text-[length:var(--text-caption)]" headlineClass="font-semibold text-ink" legacyLabel legacyLabelClass="ml-1" /></>}</td>
           </tr>
         ))
       }</Fragment>
