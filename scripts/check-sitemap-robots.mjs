@@ -8,7 +8,6 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const dist = process.argv[2] ?? fileURLToPath(new URL("../dist", import.meta.url));
-const SITE = "https://betterchange-consulting.de";
 
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -26,8 +25,12 @@ if (!existsSync(indexFile)) {
   console.error("check-sitemap-robots: dist/sitemap-index.xml not found (run astro build first)");
   process.exit(1);
 }
+const indexLocs = locs(indexFile);
+if (!indexLocs.length) { console.error("check-sitemap-robots: sitemap-index.xml lists no sitemaps"); process.exit(1); }
+// The site address comes from the sitemap itself, so the script works unchanged on any Better Change site.
+const SITE = new URL(indexLocs[0]).origin;
 const sitemapUrls = new Set();
-for (const loc of locs(indexFile)) {
+for (const loc of indexLocs) {
   const f = join(dist, new URL(loc).pathname);
   if (!existsSync(f)) { console.error(`sitemap file missing: ${loc}`); process.exit(1); }
   for (const u of locs(f)) sitemapUrls.add(norm(u));
