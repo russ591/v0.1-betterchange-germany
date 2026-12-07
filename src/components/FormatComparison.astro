@@ -6,7 +6,8 @@
 // is wide enough for the longest label at 320px, with smaller label text). The two buttons are the only links. Prices come from
 // the session data; the self-paced "How you learn" row is per course.
 import type { CollectionEntry } from "astro:content";
-import { germanizePrice } from "@/lib/prices";
+import PriceDisplay from "@/components/PriceDisplay.astro";
+import { priceFromIsOwn } from "@/lib/vatPrices";
 import { formatIcons } from "@/data/formatDetails";
 import { resolveLocale, useTranslations } from "@/i18n/utils";
 
@@ -22,9 +23,13 @@ const { course, trainerSession, selfPacedSession, trainerHref, selfPacedHref, se
 const locale = resolveLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const code = course.data.code;
-const price = (s?: CollectionEntry<"training-schedules">) =>
-  s ? `${germanizePrice(s.data.price, locale)} ${t("schedule.exclVat")}` : course.data.priceFrom ? `${t("flsp.fromPrice")} ${germanizePrice(course.data.priceFrom, locale)} ${t("schedule.exclVat")}` : "";
-const rows: { label: string; trainer: string; self: string }[] = [
+const priceFromOwn = await priceFromIsOwn(course.id, course.data.priceFrom);
+// The price row renders through PriceDisplay (VAT-inclusive headline, net below);
+// every other row is plain text.
+type Cell = string | { price: string; external: boolean; prefix?: string };
+const price = (s?: CollectionEntry<"training-schedules">): Cell =>
+  s ? { price: s.data.price, external: s.data.isExternal } : course.data.priceFrom ? { price: course.data.priceFrom, external: !priceFromOwn, prefix: t("flsp.fromPrice") } : "";
+const rows: { label: string; trainer: Cell; self: Cell }[] = [
   { label: t("flsp.rowWhere"), trainer: t("flsp.trainerWhere"), self: t("flsp.selfWhere") },
   { label: t("flsp.rowWhen"), trainer: t("flsp.trainerWhen"), self: t("flsp.selfWhen") },
   { label: t("flsp.rowLearn"), trainer: t("flsp.trainerLearn"), self: course.data.selfPacedPage!.howYouLearn },
@@ -63,8 +68,8 @@ const btn =
         rows.map((row) => (
           <tr class="border-b border-neutral-100">
             <th scope="row" class={label}>{row.label}</th>
-            <td class={`${cell} text-neutral-700`}>{row.trainer}</td>
-            <td class={`${cell} bg-lime/10 text-neutral-700`}>{row.self}</td>
+            <td class={`${cell} text-neutral-700`}>{typeof row.trainer === "string" ? row.trainer : <>{row.trainer.prefix && <span class="block">{row.trainer.prefix}</span>}<PriceDisplay price={row.trainer.price} external={row.trainer.external} layout="stack" netClass="text-[10px] sm:text-[length:var(--text-caption)]" headlineClass="font-semibold text-ink" legacyLabel legacyLabelClass="ml-1" /></>}</td>
+            <td class={`${cell} bg-lime/10 text-neutral-700`}>{typeof row.self === "string" ? row.self : <>{row.self.prefix && <span class="block">{row.self.prefix}</span>}<PriceDisplay price={row.self.price} external={row.self.external} layout="stack" netClass="text-[10px] sm:text-[length:var(--text-caption)]" headlineClass="font-semibold text-ink" legacyLabel legacyLabelClass="ml-1" /></>}</td>
           </tr>
         ))
       }</Fragment>

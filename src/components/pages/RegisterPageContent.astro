@@ -24,6 +24,10 @@ import { getTrainersForSessions } from "@/lib/trainers";
 import { nextAvailableSession } from "@/lib/nextSession";
 import { registrationHref } from "@/lib/registrationLink";
 import { translateOffer } from "@/data/offerCopy";
+import PriceDisplay from "@/components/PriceDisplay.astro";
+import { germanizePrice } from "@/lib/prices";
+import { formatCents, vatPriceParts, vatRateLabel } from "@/lib/vat-core.js";
+import { siteSettings } from "@/data/siteSettings.js";
 import { translateNotes } from "@/data/notesCopy";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import { getCollection } from "astro:content";
@@ -70,6 +74,15 @@ const trainerNotes = await Promise.all(
 );
 
 const unitPrice = parseFloat(session.data.price.replace(/[^0-9.]/g, "")) || 0;
+// VAT-inclusive display (siteSettings.vat): only for a session this site sells
+// itself, with a plain euro price. The booking form still sends the NET total
+// (hidden "total" field) and Lexware adds the VAT itself; everything below is
+// display only. vatRate 0 means "show the order summary as before".
+const vatParts = vatPriceParts(session.data.price, locale, { isExternal: session.data.isExternal });
+const vatOn = vatParts !== null;
+const vatRate = vatOn ? siteSettings.vat.ratePercent : 0;
+const vatLineLabel = t("register.vatLine").replace("{rate}", vatRateLabel(siteSettings.vat.ratePercent));
+const netDefault = germanizePrice(session.data.price, locale);
 const hasBulkOffer = /seats? for the price of/i.test(session.data.offer ?? "");
 // A date whose registration has closed (the listing cutoff in
 // src/lib/dates.ts: the evening before it starts) keeps its page, since
@@ -324,7 +337,7 @@ const scriptCopy = {
           isClosed && (
             <div class="flex items-center justify-between">
               <dt class="text-neutral-500">{t("schedule.price")}</dt>
-              <dd class="font-semibold">{session.data.price}</dd>
+              <dd class="font-semibold"><PriceDisplay price={session.data.price} external={session.data.isExternal} layout="stack" align="right" headlineClass="font-semibold" /></dd>
             </div>
           )
         }
@@ -338,8 +351,8 @@ const scriptCopy = {
         hidden={isClosed}
       >
         <div class="flex items-center justify-between text-[length:var(--text-body)] text-neutral-600" id="unit-price-row">
-          <span>{t("schedule.price")}</span>
-          <span id="order-unit-price">{session.data.price}</span>
+          <span>{vatOn ? t("register.priceNet") : t("schedule.price")}</span>
+          <span id="order-unit-price">{netDefault}</span>
         </div>
         {/* Kanban package: both courses with their dates and prices (filled
             by the page script while the package is ticked). */}
@@ -358,8 +371,8 @@ const scriptCopy = {
           <span id="order-seats">1</span>
         </div>
         <div class="mt-2 flex items-center justify-between text-[length:var(--text-body)] font-semibold">
-          <span>{t("register.subtotal")}</span>
-          <span id="order-subtotal">{session.data.price}</span>
+          <span>{vatOn ? t("register.subtotalNet") : t("register.subtotal")}</span>
+          <span id="order-subtotal">{netDefault}</span>
         </div>
         {/* Deductions live in their own pale-lime box so the cascade from
             subtotal to total reads as three levels (subtotal, what comes
@@ -370,7 +383,7 @@ const scriptCopy = {
           class="mt-2 rounded-[0.75rem] bg-lime/15 px-3 py-2.5 text-[length:var(--text-caption)] text-neutral-600 tabular-nums"
           hidden
         >
-          <p class="mb-1 font-semibold uppercase tracking-[0.04em]">{t("register.yourSavings")}</p>
+          <p class="mb-1 font-semibold uppercase tracking-[0.04em]">{vatOn ? t("register.yourSavingsNet") : t("register.yourSavings")}</p>
           <div id="offer-line" class="flex items-center justify-between" hidden>
             <span id="offer-line-label">{t("register.offerThreeForTwo")}</span>
             <span id="order-offer-amount"></span>
@@ -380,17 +393,37 @@ const scriptCopy = {
             <span id="order-discount-amount"></span>
           </div>
           <div class="mt-1.5 flex items-center justify-between font-semibold text-ink">
-            <span>{t("register.totalSaved")}</span>
+            <span>{vatOn ? t("register.totalSavedNet") : t("register.totalSaved")}</span>
             <span id="order-total-saved"></span>
           </div>
         </div>
-        <div class="mt-2 flex items-center justify-between border-t border-neutral-200 pt-2 text-[length:var(--text-h4)] font-bold">
-          <span>{t("register.total")}</span>
-          <span id="order-total">{session.data.price}</span>
-        </div>
-        <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{t("register.pricesExclVat")}</p>
+        {vatOn ? (
+          <>
+            <div class="mt-2 flex items-center justify-between border-t border-neutral-200 pt-2 text-[length:var(--text-body)] font-semibold">
+              <span>{t("register.totalExclVat")}</span>
+              <span id="order-total-net" class="tabular-nums">{netDefault}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[length:var(--text-body)] text-neutral-600">
+              <span>{vatLineLabel}</span>
+              <span id="order-vat" class="tabular-nums">{vatParts && formatCents(vatParts.vatCents, locale)}</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between gap-3 border-t border-neutral-300 pt-2 text-[length:var(--text-h4)] font-bold">
+              <span>{t("register.totalInclVat")}</span>
+              <span id="order-total" class="whitespace-nowrap tabular-nums">{vatParts?.gross}</span>
+            </div>
+            <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{t("register.invoiceNote")}</p>
+          </>
+        ) : (
+          <>
+            <div class="mt-2 flex items-center justify-between border-t border-neutral-200 pt-2 text-[length:var(--text-h4)] font-bold">
+              <span>{t("register.total")}</span>
+              <span id="order-total">{netDefault}</span>
+            </div>
+            <p class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{t("register.pricesExclVat")}</p>
+          </>
+        )}
         {session.data.offer && (
-          <p id="session-offer-note" class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{translateOffer(session.data.offer, locale)}</p>
+          <p id="session-offer-note" class="mt-1 text-[length:var(--text-caption)] text-neutral-500">{translateOffer(session.data.offer, locale, { isExternal: session.data.isExternal })}</p>
         )}
       </div>
 
@@ -837,6 +870,7 @@ const scriptCopy = {
   define:vars={{
     copy: scriptCopy,
     locale,
+    vatRate,
     packageData: {
       enabled: Boolean(isWorkshop && packagePartner && packageOptions.length > 0),
       discount: PACKAGE_DISCOUNT,
@@ -901,9 +935,18 @@ const scriptCopy = {
     currency: "EUR",
     maximumFractionDigits: 0,
   });
+  // Display formatter: whole euros without decimals ("€4,380"), cents only
+  // when the amount has them ("€5,212.20"). German swaps both separators
+  // ("€5.212,20"). Same rule as formatCents() in src/lib/vat-core.js.
+  const cents2 = new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
   function formatPrice(amount) {
-    const formatted = currencyFormatter.format(amount);
-    return locale === "de" ? formatted.replace(/,/g, ".") : formatted;
+    const cents = Math.round(amount * 100);
+    const formatted = cents % 100 === 0 ? currencyFormatter.format(cents / 100) : cents2.format(cents / 100);
+    return locale === "de" ? formatted.replace(/[.,]/g, (c) => (c === "," ? "." : ",")) : formatted;
+  }
+  // VAT on a net amount, rounded half-up to the cent (vatCents() in vat-core.js).
+  function vatOf(netEuros) {
+    return Math.floor((Math.round(netEuros * 100) * vatRate) / 100 + 0.5 + 1e-9) / 100;
   }
 
   // Purely a live preview for the customer — the actual discount is
@@ -1067,7 +1110,17 @@ const scriptCopy = {
     totalSavedEl.textContent = `-${formatPrice(totalSaved)}`;
     savingsBoxEl.hidden = totalSaved <= 0;
 
-    orderTotalEl.textContent = formatPrice(afterOffer - discountAmount);
+    // Final net amount (after offer and code), rounded to the cent first: it is
+    // what Lexware puts on the invoice, and VAT is worked out from it.
+    const netTotal = Math.round((afterOffer - discountAmount) * 100) / 100;
+    if (vatRate > 0) {
+      const vat = vatOf(netTotal);
+      document.getElementById("order-total-net").textContent = formatPrice(netTotal);
+      document.getElementById("order-vat").textContent = formatPrice(vat);
+      orderTotalEl.textContent = formatPrice(Math.round((netTotal + vat) * 100) / 100);
+    } else {
+      orderTotalEl.textContent = formatPrice(netTotal);
+    }
   }
 
   function showDiscountFeedback(message, tone) {

@@ -12,7 +12,7 @@ import SelfPacedWorkshop from "@/components/SelfPacedWorkshop.astro";
 import { getCollection } from "astro:content";
 import { isUpcomingOrSelfPaced } from "@/lib/dates";
 import { getCourseFormatDetails, includedItems } from "@/data/formatDetails";
-import { germanizePrice } from "@/lib/prices";
+import PriceDisplay from "@/components/PriceDisplay.astro";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
@@ -86,8 +86,7 @@ const trainerSession = course.data.selfPacedPage
           <p class="text-[length:var(--text-caption)] text-neutral-500">{t("selfPaced.beginWhenReady")}</p>
         </div>
         <div class="p-5">
-          <p class="text-[length:var(--text-h3)] font-bold">{germanizePrice(selfPacedSession.data.price, locale)}</p>
-          <p class="text-[length:var(--text-caption)] text-neutral-500">{t("schedule.exclVat")}</p>
+          <PriceDisplay price={selfPacedSession.data.price} external={selfPacedSession.data.isExternal} layout="stack" headlineClass="text-[length:var(--text-h3)] font-bold" legacyLabel legacyLabelClass="block text-[length:var(--text-caption)] font-normal text-neutral-500" />
           {trainers.length > 0 && !course.data.selfPacedCopy && (
             <div class="mt-4 flex flex-wrap gap-1.5">
               {trainers.map((trainer) => (

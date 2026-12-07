@@ -55,7 +55,7 @@ selfPacedFaq:
   - question: "Ist FLIN vor FL2D, FL3D oder FLSA nötig?"
     answer: "Ja. Bei der Buchung eines dieser Workshops ist FLIN inklusive, der Link kommt mit der Anmeldung. Die Workshops bauen darauf auf: FL2D beginnt zum Beispiel mit einem Warm-up zum FLIN-Stoff, deshalb lohnt es sich, den Kurs vorher durchzuarbeiten."
   - question: "Lässt sich FLIN auch einzeln buchen?"
-    answer: "Ja, für €99 zzgl. MwSt., ganz ohne Workshop, und in beliebigem Tempo durchzuarbeiten."
+    answer: "Ja, für €117,81 inkl. MwSt. (€99 zzgl. MwSt.), ganz ohne Workshop, und in beliebigem Tempo durchzuarbeiten."
   - question: "Was wird benötigt?"
     answer: "Ein Browser und am besten ein Drucker für das PDF-Workbook. Stift und Papier tun es auch."
 lookInside:

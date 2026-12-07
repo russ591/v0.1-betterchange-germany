@@ -11,8 +11,8 @@ general:
   - id: vat
     question: "Does the price include VAT?"
     answer: >-
-      No. Prices are shown excluding VAT. German VAT (currently 19%) is added on the
-      invoice.
+      Yes. The main price shown includes German VAT (currently 19%), with the price
+      excluding VAT beside it for companies that budget net. The invoice shows both.
   - id: payment
     question: "How do I pay? Can my employer pay?"
     answer: >-

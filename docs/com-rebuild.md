@@ -17,6 +17,10 @@ Decided 3 Dec 2026:
 - **Germany paragraph on the This is us / Fellows page:** "Better Change in Germany. For training in Germany, including courses in German and in-person workshops in Berlin, visit betterchange-consulting.de, run by Fellow Russell Hill."
 - **Sweden.** If .se goes live before the rebuild, Sweden goes into the new .com's Countries list.
 
+## Must carry over (prices)
+
+Decided 7 Dec 2026: if the rebuilt .com sells to consumers, prices follow the same rule as .de. The VAT rate, the currency it applies to and an on/off switch for VAT-inclusive display live in one place, `src/data/siteSettings.js` (`vat.showInclusive`, `vat.ratePercent`, `vat.currency`), read by `PriceDisplay.astro`, the registration summary, the booking emails and the course structured data. Copies of this site (Sweden, the new .com) set their own rate or switch the display off there; the price maths is `src/lib/vat-core.js`. Prices in the content stay net, gross is calculated, and sessions sold by another site are never converted.
+
 ## Open decisions
 
 None yet.
@@ -32,4 +36,5 @@ Dated one-line entries for changes on .de that the rebuild should know about.
 - 2026-12-04: the Better Change badge is one design at every size (no `small` variant), with a 1 px non-scaling rim floor; copy it as is.
 - 2026-12-03: .de now teaches its own Kanban courses (KFT, A-KFT) with a Better Change identity badge (`CourseBadge.astro`, always the logo dot outline from `blobShape.ts`) and an in-page team enquiry panel (`TeamEnquiry.astro`); .com still lists Kanban University courses, so decide whether .com follows, and copy the badge and panel if it does.
 - 2026-12-04: .de gained workshop photos in the house style (`docs/workshop-photo-style.md`, `scripts/workshop-photo-grade.py`, `WorkshopPhoto.astro`) and a date format for multi-day online sessions ("6–9 September 2027 · four half days, 9:00–13:00"); copy both conventions if .com shows training sessions or workshop photos.
+- 2026-12-07: .de shows prices including VAT (net price beside them) for its own sessions; rate, currency and the on/off switch are in `src/data/siteSettings.js`, so .com and .se set their own (see "Must carry over (prices)").
 - 2026-12-07: `BaseLayout`'s `noindex` prop also takes `"follow"` (`noindex, follow`, no hreflang or x-default on noindexed pages); .de uses it for booking pages and keeps them out of the sitemap. Copy the option and `scripts/check-sitemap-robots.mjs` (sitemap and robots tags must agree) for .com.

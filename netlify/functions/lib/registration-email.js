@@ -4,6 +4,8 @@
 // email service required).
 
 import { WIDERRUF_NOTICE } from "./widerruf-notice.generated.js";
+import { siteSettings } from "../../../src/data/siteSettings.js";
+import { breakdown, formatCents, parseNetCents, vatRateLabel } from "../../../src/lib/vat-core.js";
 
 export function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => (
@@ -45,6 +47,8 @@ const BOOKER_COPY = {
     price: "Price excl. VAT (MwSt.)",
     discount: "Discount",
     total: "Total excl. VAT (MwSt.)",
+    vat: (rate) => `VAT (${rate}%)`,
+    totalInclVat: "Total incl. VAT",
     calendar: "Add to Google Calendar",
     attendees: "Attendees",
     next: "What happens next?",
@@ -76,6 +80,8 @@ const BOOKER_COPY = {
     price: "Preis zzgl. MwSt.",
     discount: "Rabatt",
     total: "Gesamt zzgl. MwSt.",
+    vat: (rate) => `MwSt. (${rate} %)`,
+    totalInclVat: "Gesamt inkl. MwSt.",
     calendar: "In Google Kalender eintragen",
     attendees: "Teilnehmende",
     next: "Wie geht es weiter?",
@@ -111,6 +117,21 @@ function nextStepLogistics(data, c) {
 function formatAmount(value, locale) {
   const text = String(value ?? "");
   return locale === "de" ? text.replace(/,/g, ".") : text;
+}
+
+// VAT lines for the booking emails (PAngV: the total including VAT is the
+// price the booker sees first). The hidden "total" field and Lexware stay net;
+// this only adds what the invoice shows anyway. `netTotalCents` is the final
+// net amount after offer and discount code when the caller knows it with cents
+// (submission-created.js); otherwise it is read from the net total in the
+// email data. Returns null when VAT-inclusive display is switched off in
+// src/data/siteSettings.js or there is no readable net total.
+export function vatSummary(data, { discountBreakdown = null, netTotalCents = undefined } = {}) {
+  if (!siteSettings.vat.showInclusive) return null;
+  const net = netTotalCents ?? parseNetCents(discountBreakdown ? discountBreakdown.total : data.total);
+  if (net === undefined || net < 0) return null;
+  const b = breakdown(net, siteSettings.vat.ratePercent);
+  return { ...b, rateLabel: vatRateLabel(siteSettings.vat.ratePercent) };
 }
 
 // The withdrawal page (§ 356a BGB). The AGB's withdrawal notice names this
@@ -202,11 +223,12 @@ export function buildRegistrationEmailSubject(data, locale = "en") {
   return bookerCopy(locale).subject(data.course);
 }
 
-export function buildRegistrationEmailHtml(data, { invoiceAttached = false, discountBreakdown = null, calendarUrl = null, locale = "en" } = {}) {
+export function buildRegistrationEmailHtml(data, { invoiceAttached = false, discountBreakdown = null, netTotalCents = undefined, calendarUrl = null, locale = "en" } = {}) {
   const c = bookerCopy(locale);
   const attendees = buildAttendeeList(data);
   const firstName = (data.name || "").split(" ")[0];
   const money = (v) => escapeHtml(formatAmount(v, locale));
+  const vat = vatSummary(data, { discountBreakdown, netTotalCents });
 
   const attendeeRows = attendees
     .map(
@@ -246,10 +268,16 @@ export function buildRegistrationEmailHtml(data, { invoiceAttached = false, disc
                     discountBreakdown
                       ? `<tr><td style="padding:4px 0;color:#737373;">${c.price}</td><td style="padding:4px 0;color:#0a0a0a;">${money(discountBreakdown.price)}</td></tr>
                   <tr><td style="padding:4px 0;color:#737373;">${c.discount}</td><td style="padding:4px 0;color:#0a0a0a;">-${money(discountBreakdown.discount)}</td></tr>
-                  <tr><td style="padding:4px 0;color:#737373;">${c.total}</td><td style="padding:4px 0;color:#0a0a0a;font-weight:600;">${money(discountBreakdown.total)}</td></tr>`
+                  <tr><td style="padding:4px 0;color:#737373;">${c.total}</td><td style="padding:4px 0;color:#0a0a0a;font-weight:${vat ? "400" : "600"};">${vat ? escapeHtml(formatCents(vat.netCents, locale)) : money(discountBreakdown.total)}</td></tr>`
                       : data.total
-                        ? `<tr><td style="padding:4px 0;color:#737373;">${c.total}</td><td style="padding:4px 0;color:#0a0a0a;font-weight:600;">${money(data.total)}</td></tr>`
+                        ? `<tr><td style="padding:4px 0;color:#737373;">${c.total}</td><td style="padding:4px 0;color:#0a0a0a;font-weight:${vat ? "400" : "600"};">${vat ? escapeHtml(formatCents(vat.netCents, locale)) : money(data.total)}</td></tr>`
                         : ""
+                  }
+                  ${
+                    vat
+                      ? `<tr><td style="padding:4px 0;color:#737373;">${c.vat(vat.rateLabel)}</td><td style="padding:4px 0;color:#0a0a0a;">${escapeHtml(formatCents(vat.vatCents, locale))}</td></tr>
+                  <tr><td style="padding:10px 0 4px;color:#0a0a0a;font-weight:700;font-size:16px;border-top:1px solid #e4e4e4;">${c.totalInclVat}</td><td style="padding:10px 0 4px;color:#0a0a0a;font-weight:700;font-size:18px;border-top:1px solid #e4e4e4;">${escapeHtml(formatCents(vat.grossCents, locale))}</td></tr>`
+                      : ""
                   }
                 </table>
 
@@ -300,8 +328,9 @@ export function buildOwnerNotificationSubject(data) {
   return `New registration: ${data.course || "a training course"} — ${data.name || "unknown"}`;
 }
 
-export function buildOwnerNotificationHtml(data, { discountBreakdown = null } = {}) {
+export function buildOwnerNotificationHtml(data, { discountBreakdown = null, netTotalCents = undefined } = {}) {
   const attendees = buildAttendeeList(data);
+  const vat = vatSummary(data, { discountBreakdown, netTotalCents });
 
   const attendeeRows = attendees
     .map(
@@ -338,10 +367,16 @@ export function buildOwnerNotificationHtml(data, { discountBreakdown = null } = 
                     discountBreakdown
                       ? `<tr><td style="padding:4px 0;color:#737373;">Price excl. VAT (MwSt.)</td><td style="padding:4px 0;color:#0a0a0a;">${escapeHtml(discountBreakdown.price)}</td></tr>
                   <tr><td style="padding:4px 0;color:#737373;">Discount</td><td style="padding:4px 0;color:#0a0a0a;">-${escapeHtml(discountBreakdown.discount)}</td></tr>
-                  <tr><td style="padding:4px 0;color:#737373;">Total excl. VAT (MwSt.)</td><td style="padding:4px 0;color:#0a0a0a;font-weight:600;">${escapeHtml(discountBreakdown.total)}</td></tr>`
+                  <tr><td style="padding:4px 0;color:#737373;">Total excl. VAT (MwSt.)</td><td style="padding:4px 0;color:#0a0a0a;font-weight:${vat ? "400" : "600"};">${escapeHtml(vat ? formatCents(vat.netCents, "en") : discountBreakdown.total)}</td></tr>`
                       : data.total
-                        ? `<tr><td style="padding:4px 0;color:#737373;">Total excl. VAT (MwSt.)</td><td style="padding:4px 0;color:#0a0a0a;font-weight:600;">${escapeHtml(data.total)}</td></tr>`
+                        ? `<tr><td style="padding:4px 0;color:#737373;">Total excl. VAT (MwSt.)</td><td style="padding:4px 0;color:#0a0a0a;font-weight:${vat ? "400" : "600"};">${escapeHtml(vat ? formatCents(vat.netCents, "en") : data.total)}</td></tr>`
                         : ""
+                  }
+                  ${
+                    vat
+                      ? `<tr><td style="padding:4px 0;color:#737373;">VAT (${vat.rateLabel}%)</td><td style="padding:4px 0;color:#0a0a0a;">${escapeHtml(formatCents(vat.vatCents, "en"))}</td></tr>
+                  <tr><td style="padding:10px 0 4px;color:#0a0a0a;font-weight:700;font-size:16px;border-top:1px solid #e4e4e4;">Total incl. VAT</td><td style="padding:10px 0 4px;color:#0a0a0a;font-weight:700;font-size:18px;border-top:1px solid #e4e4e4;">${escapeHtml(formatCents(vat.grossCents, "en"))}</td></tr>`
+                      : ""
                   }
                   ${data["discount-code"] ? `<tr><td style="padding:4px 0;color:#737373;">Discount code</td><td style="padding:4px 0;color:#0a0a0a;">${escapeHtml(data["discount-code"])}</td></tr>` : ""}
                   ${data.notes ? `<tr><td style="padding:4px 0;color:#737373;vertical-align:top;">Notes</td><td style="padding:4px 0;color:#0a0a0a;">${escapeHtml(data.notes)}</td></tr>` : ""}
@@ -365,8 +400,9 @@ export function buildOwnerNotificationHtml(data, { discountBreakdown = null } = 
 </html>`;
 }
 
-export function buildOwnerNotificationText(data, { discountBreakdown = null } = {}) {
+export function buildOwnerNotificationText(data, { discountBreakdown = null, netTotalCents = undefined } = {}) {
   const attendees = buildAttendeeList(data);
+  const vat = vatSummary(data, { discountBreakdown, netTotalCents });
   const lines = [
     "New registration received",
     "",
@@ -381,11 +417,12 @@ export function buildOwnerNotificationText(data, { discountBreakdown = null } = 
       ? [
           `Price excl. VAT (MwSt.): ${discountBreakdown.price}`,
           `Discount: -${discountBreakdown.discount}`,
-          `Total excl. VAT (MwSt.): ${discountBreakdown.total}`,
+          `Total excl. VAT (MwSt.): ${vat ? formatCents(vat.netCents, "en") : discountBreakdown.total}`,
         ]
       : data.total
-        ? [`Total excl. VAT (MwSt.): ${data.total}`]
+        ? [`Total excl. VAT (MwSt.): ${vat ? formatCents(vat.netCents, "en") : data.total}`]
         : []),
+    ...(vat ? [`VAT (${vat.rateLabel}%): ${formatCents(vat.vatCents, "en")}`, `Total incl. VAT: ${formatCents(vat.grossCents, "en")}`] : []),
     data["discount-code"] ? `Discount code: ${data["discount-code"]}` : null,
     data.notes ? `Notes: ${data.notes}` : null,
     "",
@@ -450,8 +487,9 @@ export function buildWaitlistNotificationText(data) {
     .join("\n");
 }
 
-export function buildRegistrationEmailText(data, { invoiceAttached = false, discountBreakdown = null, calendarUrl = null, locale = "en" } = {}) {
+export function buildRegistrationEmailText(data, { invoiceAttached = false, discountBreakdown = null, netTotalCents = undefined, calendarUrl = null, locale = "en" } = {}) {
   const c = bookerCopy(locale);
+  const vat = vatSummary(data, { discountBreakdown, netTotalCents });
   const attendees = buildAttendeeList(data);
   const firstName = (data.name || "").split(" ")[0];
   const money = (v) => formatAmount(v, locale);
@@ -471,11 +509,12 @@ export function buildRegistrationEmailText(data, { invoiceAttached = false, disc
       ? [
           `${c.price}: ${money(discountBreakdown.price)}`,
           `${c.discount}: -${money(discountBreakdown.discount)}`,
-          `${c.total}: ${money(discountBreakdown.total)}`,
+          `${c.total}: ${vat ? formatCents(vat.netCents, locale) : money(discountBreakdown.total)}`,
         ]
       : data.total
-        ? [`${c.total}: ${money(data.total)}`]
+        ? [`${c.total}: ${vat ? formatCents(vat.netCents, locale) : money(data.total)}`]
         : []),
+    ...(vat ? [`${c.vat(vat.rateLabel)}: ${formatCents(vat.vatCents, locale)}`, `${c.totalInclVat}: ${formatCents(vat.grossCents, locale)}`] : []),
     "",
     calendarUrl ? `${c.calendar}: ${calendarUrl}` : null,
     calendarUrl ? "" : null,

@@ -48,7 +48,7 @@ selfPacedFaq:
   - question: "Do I need FLIN before FL2D, FL3D or FLSA?"
     answer: "Yes. It's included when you book any of them, and the link comes with your booking. The workshops build on it: FL2D, for example, opens with a warm-up on the FLIN material, so it's worth working through it beforehand."
   - question: "Can I take FLIN on its own?"
-    answer: "Of course. Book it here for €99 plus VAT and work through it whenever suits you. No workshop needed."
+    answer: "Of course. Book it here for €117.81 including VAT (€99 excl. VAT) and work through it whenever suits you. No workshop needed."
   - question: "What do I need?"
     answer: "A web browser, and ideally a printer for the PDF workbook. A pen and a piece of paper will do too."
 lookInside:

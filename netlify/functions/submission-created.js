@@ -13,6 +13,7 @@
 import { generateInvoicePdf } from "./lib/lexware-client.js";
 import { resolveDiscount, computeDiscountBreakdown, parseDiscountField } from "./lib/discount.js";
 import { incrementUsage } from "./lib/discount-store.js";
+import { parseNetCents } from "../../src/lib/vat-core.js";
 import { sendRegistrationEmails, sendWaitlistNotification, sendWithdrawalEmails } from "./lib/send-registration-emails.js";
 
 export const handler = async (event) => {
@@ -70,7 +71,18 @@ export const handler = async (event) => {
     ? `generated (${invoiceResult.testMode ? "draft, TEST_MODE" : "finalized"}, id ${invoiceResult.invoiceId})`
     : "skipped or failed — see earlier log lines";
 
-  const emailResults = await sendRegistrationEmails(data, { locale, discountBreakdown, invoiceResult });
+  // Final net amount in cents (after the offer and the discount code), the
+  // amount Lexware puts on the invoice, for the VAT lines in the emails. The
+  // hidden "total" field and the invoice itself are untouched and stay net.
+  const orderNetCents = parseNetCents(data.total);
+  const netTotalCents =
+    orderNetCents === undefined
+      ? undefined
+      : discount
+        ? Math.round((orderNetCents * (100 - discount.percentageForLexware)) / 100)
+        : orderNetCents;
+
+  const emailResults = await sendRegistrationEmails(data, { locale, discountBreakdown, invoiceResult, netTotalCents });
 
   return { statusCode: 200, body: JSON.stringify({ invoice: invoiceStatus, ...emailResults }) };
 };

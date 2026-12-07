@@ -58,7 +58,7 @@ const en: WorkshopCopy = {
     heading: "Join a public workshop",
     inPerson: "In person in Berlin",
     liveOnline: "Live online",
-    terms: "€990 per person, plus VAT; up to 12 people",
+    terms: "€1,178.10 per person incl. VAT (€990 excl. VAT); up to 12 people",
     button: "Book a place",
   },
   teamCard: {
@@ -96,7 +96,7 @@ const de: WorkshopCopy = {
     heading: "Offener Workshop",
     inPerson: "Vor Ort in Berlin",
     liveOnline: "Live online",
-    terms: "€990 pro Person zzgl. MwSt.; höchstens 12 Personen",
+    terms: "€1.178,10 pro Person inkl. MwSt. (€990 zzgl. MwSt.); höchstens 12 Personen",
     button: "Platz buchen",
   },
   teamCard: {

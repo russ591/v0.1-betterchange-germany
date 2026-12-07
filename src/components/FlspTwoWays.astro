@@ -10,7 +10,8 @@ import { Image } from "astro:assets";
 import WorkshopPhoto from "@/components/WorkshopPhoto.astro";
 import { flinImage, widthsUpTo } from "@/lib/flinImages";
 import { formatSessionDate } from "@/lib/dates";
-import { germanizePrice } from "@/lib/prices";
+import PriceDisplay from "@/components/PriceDisplay.astro";
+import { priceFromIsOwn } from "@/lib/vatPrices";
 import { formatIcons } from "@/data/formatDetails";
 import { resolveLocale, useTranslations } from "@/i18n/utils";
 
@@ -23,6 +24,7 @@ interface Props {
 }
 const { course, trainerSession, selfPacedSession, selfPacedHref, class: className } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
+const priceFromOwn = await priceFromIsOwn(course.id, course.data.priceFrom);
 const t = useTranslations(locale);
 const page = course.data.selfPacedPage!;
 const cardImg = flinImage(page.cardImage);
@@ -50,14 +52,14 @@ const button =
             trainerSession ? (
               <>
                 {t("flsp.next")}{" "}<strong class="text-ink">{formatSessionDate(trainerSession, course, "long", locale, false)}, {city}</strong>
-                &middot; <strong class="text-ink">{germanizePrice(trainerSession.data.price, locale)}</strong> {t("schedule.exclVat")}
+                &middot; <PriceDisplay price={trainerSession.data.price} external={trainerSession.data.isExternal} headlineClass="font-bold text-ink" legacyLabel legacyLabelClass="ml-1" />
               </>
             ) : (
               <>
                 {t("flsp.noDates")}
                 {course.data.priceFrom && (
                   <>
-                    {" "}&middot; {t("flsp.fromPrice")}{" "}<strong class="text-ink">{germanizePrice(course.data.priceFrom, locale)}</strong> {t("schedule.exclVat")}
+                    {" "}&middot; {t("flsp.fromPrice")}{" "}<PriceDisplay price={course.data.priceFrom} external={!priceFromOwn} headlineClass="font-bold text-ink" legacyLabel legacyLabelClass="ml-1" />
                   </>
                 )}
               </>
@@ -91,7 +93,7 @@ const button =
           <strong class="text-ink">{t("flsp.startAnytime")}</strong>
           {selfPacedSession && (
             <>
-              {" "}&middot; <strong class="text-ink">{germanizePrice(selfPacedSession.data.price, locale)}</strong> {t("schedule.exclVat")}
+              {" "}&middot; <PriceDisplay price={selfPacedSession.data.price} external={selfPacedSession.data.isExternal} headlineClass="font-bold text-ink" legacyLabel legacyLabelClass="ml-1" />
             </>
           )}
         </p>

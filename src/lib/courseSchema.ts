@@ -9,6 +9,8 @@ import type { CollectionEntry } from "astro:content";
 import type { Locale } from "@/lib/i18n";
 import { withSlash } from "@/lib/withSlash";
 import { inLanguageCode } from "@/lib/sessionLanguage";
+import { vatPriceParts } from "@/lib/vat-core.js";
+import { siteSettings } from "@/data/siteSettings.js";
 
 const COURSE_MODE = { "in-person": "Onsite", "live-online": "Online", "self-paced": "Online" } as const;
 
@@ -63,6 +65,24 @@ export function priceFields(raw: string) {
   return { priceSpecification: { "@type": "PriceSpecification", minPrice: min, maxPrice: max, priceCurrency: currency } };
 }
 
+/**
+ * Offer price fields for a session. A session this site sells itself (see
+ * siteSettings.vat) is priced with VAT: `price` is the gross amount (2606.1)
+ * and a PriceSpecification carries the same price and currency with
+ * `valueAddedTaxIncluded: true`. Sister-site sessions keep priceFields().
+ */
+export function sessionOfferPrice(session: { data: { price: string; isExternal: boolean } }) {
+  const parts = vatPriceParts(session.data.price, "en", { isExternal: session.data.isExternal });
+  if (!parts) return priceFields(session.data.price);
+  const price = parts.grossCents / 100;
+  const priceCurrency = siteSettings.vat.currency;
+  return {
+    price,
+    priceCurrency,
+    priceSpecification: { "@type": "PriceSpecification", price, priceCurrency, valueAddedTaxIncluded: true },
+  };
+}
+
 interface Options {
   course: CollectionEntry<"training-courses">;
   sessions: CollectionEntry<"training-schedules">[];
@@ -96,7 +116,7 @@ export function buildCourseSchema({ course, sessions, site, locale }: Options) {
         ...(inPerson && { location: placeFor(session.data.location) }),
         offers: {
           "@type": "Offer",
-          ...priceFields(session.data.price),
+          ...sessionOfferPrice(session),
           url: session.data.isExternal
             ? session.data.externalUrl!
             : new URL(withSlash(`${prefix}/training/register/${session.id}`), site).toString(),
