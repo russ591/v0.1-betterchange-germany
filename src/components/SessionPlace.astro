@@ -30,7 +30,7 @@ const isOnline = session.data.location.trim().toLowerCase() === "online";
   (showPlace || label) && (
     <span class={`inline-flex flex-wrap items-center gap-x-3 gap-y-0.5 ${className}`}>
       {showPlace && (
-        <span class="inline-flex items-center gap-1">
+        <span class="inline-flex items-center gap-1 whitespace-nowrap">
           {!isOnline && <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="shrink-0">
             <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
             <circle cx="12" cy="10" r="2.3" />
@@ -39,7 +39,7 @@ const isOnline = session.data.location.trim().toLowerCase() === "online";
         </span>
       )}
       {label && (
-        <span class="inline-flex items-center gap-1 font-semibold text-ink">
+        <span class="inline-flex items-center gap-1 whitespace-nowrap font-semibold text-ink">
           <LanguageBubble language={language} />
           <span>{label}</span>
         </span>
