@@ -301,6 +301,8 @@ export const en = {
   "register.enterCode": "Enter code",
   "register.apply": "Apply",
   "register.anythingWeShouldKnow": "Anything we should know? (optional)",
+  "register.country": "Country",
+  "register.country": "Land",
   "register.consentLabel":
     "I agree to my data being used to process this registration, in line with the [privacy policy](privacy).",
   "register.waitlistConsentLabel":
