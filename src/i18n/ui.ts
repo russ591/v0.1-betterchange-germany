@@ -88,7 +88,8 @@ export const en = {
   "schedule.showAllPrefix": "Show all",
   "schedule.showAllSuffix": "sessions",
   "schedule.showFewer": "Show fewer",
-  "schedule.filterCountry": "Country",
+  "schedule.filterCountry": "Location",
+  "schedule.filterLanguage": "Language",
   "schedule.filterTrainer": "Trainer",
 
   "badge.inPerson": "In-person",
@@ -300,6 +301,7 @@ export const en = {
   "register.enterCode": "Enter code",
   "register.apply": "Apply",
   "register.anythingWeShouldKnow": "Anything we should know? (optional)",
+  "register.country": "Country",
   "register.consentLabel":
     "I agree to my data being used to process this registration, in line with the [privacy policy](privacy).",
   "register.waitlistConsentLabel":
@@ -475,7 +477,8 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "schedule.showAllPrefix": "Alle",
   "schedule.showAllSuffix": "Termine anzeigen",
   "schedule.showFewer": "Weniger anzeigen",
-  "schedule.filterCountry": "Land",
+  "schedule.filterCountry": "Ort",
+  "schedule.filterLanguage": "Sprache",
   "schedule.filterTrainer": "Trainer:in",
   "schedule.exclVat": "zzgl. MwSt.",
   "price.inclVat": "inkl. MwSt.",
@@ -681,6 +684,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "register.enterCode": "Code eingeben",
   "register.apply": "Anwenden",
   "register.anythingWeShouldKnow": "Sonstige Hinweise (optional)",
+  "register.country": "Land",
   "register.consentLabel":
     "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Bearbeitung dieser Anmeldung verwendet werden.",
   "register.waitlistConsentLabel":
