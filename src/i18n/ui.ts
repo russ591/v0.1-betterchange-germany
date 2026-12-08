@@ -302,7 +302,6 @@ export const en = {
   "register.apply": "Apply",
   "register.anythingWeShouldKnow": "Anything we should know? (optional)",
   "register.country": "Country",
-  "register.country": "Land",
   "register.consentLabel":
     "I agree to my data being used to process this registration, in line with the [privacy policy](privacy).",
   "register.waitlistConsentLabel":
@@ -685,6 +684,7 @@ const deOverrides: Partial<Record<UIKey, string>> = {
   "register.enterCode": "Code eingeben",
   "register.apply": "Anwenden",
   "register.anythingWeShouldKnow": "Sonstige Hinweise (optional)",
+  "register.country": "Land",
   "register.consentLabel":
     "Ich bin damit einverstanden, dass meine Daten gemäß der [Datenschutzerklärung](privacy) zur Bearbeitung dieser Anmeldung verwendet werden.",
   "register.waitlistConsentLabel":
