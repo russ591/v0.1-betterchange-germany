@@ -8,7 +8,7 @@
 // had a country filter, only two had the mobile breakpoint fix), which is
 // exactly the inconsistency this component now exists to prevent.
 //
-// Country isn't a schema field -- it's parsed off the end of the
+// Location (labelled "Location", the value is the country or "Online") isn't a schema field -- it's parsed off the end of the
 // free-text `location` string (e.g. "Berlin, Germany" -> "Germany"), same
 // as full-schedule.astro did before consolidation.
 //
@@ -23,6 +23,7 @@ import CourseName from "@/components/CourseName.astro";
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import Badge from "@/components/Badge.astro";
+import LanguageBubble from "@/components/LanguageBubble.astro";
 import SessionPlace from "@/components/SessionPlace.astro";
 import TrainerChip from "@/components/TrainerChip.astro";
 import { certificationLogos } from "@/data/certifications";
@@ -35,6 +36,7 @@ import { baseSlug } from "@/lib/i18n";
 import { resolveLocale, useTranslations, withSlash } from "@/i18n/utils";
 import { getTrainersForSessions, type TrainerEntry } from "@/lib/trainers";
 import { nextAvailableSession } from "@/lib/nextSession";
+import { languageName, type SessionLanguage } from "@/lib/sessionLanguage";
 
 interface Row {
   session: CollectionEntry<"training-schedules">;
@@ -43,6 +45,8 @@ interface Row {
 }
 
 type FilterKind = "topic" | "country" | "trainer";
+// The Language filter has no entry of its own: it travels with "country"
+// (Location), because the two together answer "where and in what language".
 
 interface Props {
   rows: Row[];
@@ -121,7 +125,18 @@ const allTrainers = showTrainerFilter
     )
   : [];
 
-const hasAnyFilter = showTopicFilter || showCountryFilter || showTrainerFilter;
+// Language rides with the Location filter: shown only where that filter is
+// configured, and only when the rows hold more than one language. English
+// first (always its own button), the rest by display name.
+const languageCodes = [...new Set(enriched.map((r) => r.session.data.language as SessionLanguage))];
+const showLanguageFilter = filters.includes("country") && languageCodes.length > 1;
+const languages = showLanguageFilter
+  ? languageCodes
+      .map((code) => ({ code, name: languageName(code, locale) }))
+      .sort((a, b) => (a.code === "en" ? -1 : b.code === "en" ? 1 : a.name.localeCompare(b.name, locale)))
+  : [];
+
+const hasAnyFilter = showTopicFilter || showCountryFilter || showLanguageFilter || showTrainerFilter;
 
 function badgeFor(row: Row) {
   const own = ownCourseBadges[baseSlug(row.course.id)];
@@ -186,6 +201,26 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
         </div>
       )}
 
+      {showLanguageFilter && (
+        <div class="rounded-[var(--radius-control)] border border-neutral-200 lg:border-0">
+          <button type="button" class="filter-toggle flex w-full cursor-pointer items-center justify-between gap-2 px-4 py-3 lg:hidden" data-panel={`${id}-panel-language`} aria-expanded="false">
+            <span class="text-[length:var(--text-caption)] font-semibold uppercase tracking-[0.1em] text-neutral-500">
+              {t("schedule.filterLanguage")}<span class="filter-summary-count font-normal normal-case tracking-normal text-neutral-400" />
+            </span>
+            <span class="chevron h-4 w-4 shrink-0 text-neutral-400 transition-transform" set:html={chevron} />
+          </button>
+          <p class="hidden px-4 pb-3 text-[length:var(--text-caption)] font-semibold uppercase tracking-[0.1em] text-neutral-500 lg:block lg:px-0 lg:pb-0">{t("schedule.filterLanguage")}</p>
+          <div id={`${id}-panel-language`} class="hidden flex-wrap gap-2 px-4 pb-4 pt-1 lg:flex lg:p-0 lg:pt-2">
+            {languages.map((language) => (
+              <button type="button" data-filter-group="language" data-filter-value={language.code} class="filter-btn mb-2 mr-2 inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-pill)] border border-neutral-300 bg-surface px-4 py-1.5 text-[length:var(--text-small)] font-semibold text-neutral-700 transition-colors hover:border-ink hover:text-ink lg:mb-0">
+                <LanguageBubble language={language.code} />
+                {language.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {showTrainerFilter && (
         <div class="rounded-[var(--radius-control)] border border-neutral-200 lg:border-0">
           <button type="button" class="filter-toggle flex w-full cursor-pointer items-center justify-between gap-2 px-4 py-3 lg:hidden" data-panel={`${id}-panel-trainer`} aria-expanded="false">
@@ -225,6 +260,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
               hidden={isExtra(i)}
               data-topic={row.category.id}
               data-country={row.country}
+              data-language={row.session.data.language}
               data-trainers={row.trainers.map(trainerKey).join(" ")}
             >
               <div class="flex items-start gap-2.5">
@@ -344,6 +380,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                   hidden={isExtra(i)}
                   data-topic={row.category.id}
                   data-country={row.country}
+              data-language={row.session.data.language}
                   data-trainers={row.trainers.map(trainerKey).join(" ")}
                 >
                   <td class="px-4 py-4 sm:px-5">
@@ -484,6 +521,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
       const active = {
         topic: new Set(),
         country: new Set(),
+        language: new Set(),
         trainer: new Set(),
       };
 
@@ -507,11 +545,13 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
         rows.forEach((row) => {
           const topic = row.dataset.topic ?? "";
           const country = row.dataset.country ?? "";
+          const language = row.dataset.language ?? "en";
           const trainers = (row.dataset.trainers ?? "").split(" ").filter(Boolean);
           const topicMatch = active.topic.size === 0 || active.topic.has(topic);
           const countryMatch = active.country.size === 0 || active.country.has(country);
+          const languageMatch = active.language.size === 0 || active.language.has(language);
           const trainerMatch = active.trainer.size === 0 || trainers.some((t) => active.trainer.has(t));
-          const show = topicMatch && countryMatch && trainerMatch;
+          const show = topicMatch && countryMatch && languageMatch && trainerMatch;
           const beyondLimit = collapsed && Number(row.dataset.rowIndex ?? 0) >= collapsedLimit;
           row.hidden = !show || beyondLimit;
           if (show) visible++;
