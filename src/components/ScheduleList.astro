@@ -28,7 +28,7 @@ import TrainerChip from "@/components/TrainerChip.astro";
 import { certificationLogos } from "@/data/certifications";
 import { courseBadges, ownCourseBadges } from "@/data/courseBadges";
 import CourseBadge from "@/components/CourseBadge.astro";
-import { formatSessionDate } from "@/lib/dates";
+import { formatSessionDate, onlineDetail } from "@/lib/dates";
 import { registrationHref, registrationLinkAttrs } from "@/lib/registrationLink";
 import { toPathSegment } from "@/lib/urlSlug";
 import { baseSlug } from "@/lib/i18n";
@@ -325,13 +325,23 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
 
       <div class="hidden overflow-x-auto rounded-[var(--radius-card)] border border-neutral-200 bg-surface lg:block" id={`${id}-desktop`}>
         <table class="w-full text-left text-[length:var(--text-small)]">
+          {/* Fixed percentage hints keep the columns where the unfiltered table
+              puts them whichever rows a filter leaves visible (table-layout
+              stays auto, so nothing can overflow). */}
+          <colgroup>
+            <col style="width: 28%" />
+            <col style="width: 21%" />
+            <col style="width: 20%" />
+            <col style="width: 18%" />
+            <col style="width: 13%" />
+          </colgroup>
           <thead>
             <tr class="border-b border-neutral-200 bg-ink text-surface">
-              <th class="px-4 py-3 font-medium sm:px-5">{t("schedule.course")}</th>
-              <th class="px-4 py-3 font-medium sm:px-5">{t("schedule.date")}</th>
-              <th class="px-4 py-3 font-medium sm:px-5">{t("schedule.location")}</th>
-              <th class="px-4 py-3 font-medium sm:px-5">{t("schedule.format")}</th>
-              <th class="px-4 py-3 sm:px-5" />
+              <th class="px-4 py-3 font-medium lg:px-3 xl:px-5">{t("schedule.course")}</th>
+              <th class="px-4 py-3 font-medium lg:px-3 xl:px-5">{t("schedule.date")}</th>
+              <th class="px-4 py-3 font-medium lg:px-3 xl:px-5">{t("schedule.location")}</th>
+              <th class="px-4 py-3 font-medium lg:px-3 xl:px-5">{t("schedule.format")}</th>
+              <th class="px-4 py-3 lg:px-3 xl:px-5" />
             </tr>
           </thead>
           <tbody>
@@ -346,7 +356,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                   data-country={row.country}
                   data-trainers={row.trainers.map(trainerKey).join(" ")}
                 >
-                  <td class="px-4 py-4 sm:px-5">
+                  <td class="min-w-[14rem] px-4 py-4 lg:px-3 xl:px-5">
                     <div class="flex items-start gap-2.5">
                       {b?.kind === "own" && (
                         <span class="flex h-7 w-7 shrink-0 items-center justify-center">
@@ -368,27 +378,34 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                           <a href={row.coursePath} class="font-semibold hover:underline"><CourseName name={row.course.data.name} /></a>
                         </div>
                         {row.trainers.length > 0 && (
-                          <div class="mt-1 flex flex-wrap gap-1.5">
+                          <div class="mt-1 flex flex-wrap gap-1.5 whitespace-nowrap">
                             {row.trainers.map((trainer) => <TrainerChip trainer={trainer} density="plain" linkedinFallback={false} />)}
                           </div>
                         )}
                       </div>
                     </div>
                   </td>
-                  <td class="whitespace-nowrap px-4 py-4 font-medium sm:px-5">
-                    {formatSessionDate(row.session, row.course, "long", locale)}
+                  <td class="px-4 py-4 font-medium lg:px-3 xl:px-5">
+                    {/* The date line never breaks; an online workshop's detail
+                        ("Four half days, 9:00-13:00") sits beneath it and may
+                        wrap, so it can't stretch the column. */}
+                    <span class="block whitespace-nowrap">{formatSessionDate(row.session, row.course, "long", locale, false)}</span>
+                    {onlineDetail(row.session, locale) && (
+                      <span class="block text-[length:var(--text-caption)] font-normal text-neutral-500">{onlineDetail(row.session, locale)}</span>
+                    )}
                     {row.next && (
                       <a
                         href={registrationHref(row.next, prefix)}
                         class="mt-1 block text-[length:var(--text-caption)] font-semibold text-ink transition-colors hover:underline"
                       >
-                        {`${nextAvailableParts(row.next, row.course).prefix} ${nextAvailableParts(row.next, row.course).date} →`}
+                        {nextAvailableParts(row.next, row.course).prefix}{" "}
+                        <span class="whitespace-nowrap">{nextAvailableParts(row.next, row.course).date} →</span>
                       </a>
                     )}
                   </td>
-                  <td class="px-4 py-4 text-neutral-600 sm:px-5"><SessionPlace session={row.session} /></td>
-                  <td class="px-4 py-4 sm:px-5">
-                    <Badge format={row.session.data.format} />
+                  <td class="px-4 py-4 text-neutral-600 lg:px-3 xl:px-5"><SessionPlace session={row.session} /></td>
+                  <td class="px-4 py-4 lg:px-3 xl:px-5">
+                    <Badge format={row.session.data.format} class="!whitespace-normal" />
                   </td>
                   {/* Closed: "Booking closed" (inert, red) takes "Book now"'s
                       place with the waitlist link tucked beneath it, since the
@@ -397,7 +414,7 @@ const chevron = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stro
                       the two paths sit in different columns and every column
                       keeps at most a two-line block, which keeps the row's
                       centre where it is on open rows. */}
-                  <td class="px-4 py-4 text-right sm:px-5">
+                  <td class="px-4 py-4 text-right lg:px-3 xl:px-5">
                     {row.session.data.status === "sold-out" ? (
                       <div>
                         <span class="block whitespace-nowrap font-semibold text-de-red">{t("badge.soldOut")}</span>
