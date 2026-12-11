@@ -91,10 +91,9 @@ const entries: NetworkSiteEntry[] = [
   },
   {
     key: "nl",
-    status: "live",
+    status: "soon",
     label: { en: "Netherlands", de: "Niederlande" },
-    url: "https://www.betterchange-consulting.nl/",
-    domain: "betterchange-consulting.nl",
+    domain: "",
     flag: "nl",
   },
   { key: "es", status: "soon", label: { en: "Spain", de: "Spanien" }, domain: "", flag: "es" },
