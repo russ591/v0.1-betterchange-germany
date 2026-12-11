@@ -14,7 +14,7 @@ approachParagraphs:
   - "Unser Netzwerk erstreckt sich über ganz Europa. Wir arbeiten zweisprachig auf Englisch und Deutsch, liefern vor Ort und online, und bringen mehr als 30 Jahre kombinierte Praxiserfahrung in jedes Engagement ein."
   - "Wir sind keine große Unternehmensberatung. Wir sind ein bewusst kleines, hochwertiges Netzwerk, in dem stets mit Menschen gearbeitet wird, die ihr Handwerk beherrschen."
 networkNoteHeading: "Teil eines internationalen Netzwerks."
-networkNoteBody: "Better Change ist ein Netzwerk von Coaches und Trainer:innen mit Fellows in ganz Europa und darüber hinaus. Die ursprüngliche Heimat für internationale und dänische Trainings ist [betterchange-consulting.com](com). Diese Seite ist das deutsche Zuhause des Netzwerks, dazu kommen Seiten für [Schweden](se), [Italien](it) und [die Niederlande](nl); Spanien und Kroatien sind in Vorbereitung."
+networkNoteBody: "Better Change ist ein Netzwerk von Coaches und Trainer:innen mit Fellows in ganz Europa und darüber hinaus. Die ursprüngliche Heimat für internationale und dänische Trainings ist [betterchange-consulting.com](com). Diese Seite ist das deutsche Zuhause des Netzwerks, dazu kommen Seiten für [Schweden](se) und [Italien](it); die Niederlande, Spanien und Kroatien sind in Vorbereitung."
 stats:
   - label: "Sprachen"
     value: "DE+"

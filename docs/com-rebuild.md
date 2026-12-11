@@ -23,7 +23,7 @@ Decided 7 Dec 2026: if the rebuilt .com sells to consumers, prices follow the sa
 
 ## Must carry over (Countries menu)
 
-Decided 7 Dec 2026: the rebuilt .com's Countries menu lists the same sites in the same order as .de: Germany, International & Denmark, Sweden (live, betterchange-consulting.se), Italy, Netherlands, then coming soon: Spain and Croatia. Take the list from `src/data/networkSites.ts`, including the Croatian flag.
+Decided 7 Dec 2026: the rebuilt .com's Countries menu lists the same sites in the same order as .de: Germany, International & Denmark, Sweden (live, betterchange-consulting.se), Italy, then coming soon: Netherlands, Spain and Croatia (the Netherlands moved to coming soon on 11 Dec 2026). Take the list from `src/data/networkSites.ts`, including the Croatian flag.
 
 ## Open decisions
 
@@ -44,3 +44,4 @@ Dated one-line entries for changes on .de that the rebuild should know about.
 - 2026-12-07: .de shows prices including VAT (net price beside them) for its own sessions; rate, currency and the on/off switch are in `src/data/siteSettings.js`, so .com and .se set their own (see "Must carry over (prices)").
 - 2026-12-07: `BaseLayout`'s `noindex` prop also takes `"follow"` (`noindex, follow`, no hreflang or x-default on noindexed pages); .de uses it for booking pages and keeps them out of the sitemap. Copy the option and `scripts/check-sitemap-robots.mjs` (sitemap and robots tags must agree) for .com.
 - 2026-12-08: the .de training schedule filter is Topic, Location (was "Country"; its values include "Online"), Language (flag-in-bubble pills, `LanguageBubble.astro`, from each session's `language`) and Trainer. The rebuilt .com schedule needs the same Location and Language filters, and so does every country site (.se, .it, .dk and the rest), since each lists online and local dates in several languages; copy `LanguageBubble.astro`, `sessionLanguage.ts` and the filter group from `ScheduleList.astro`.
+- 2026-12-11: the Netherlands is "coming soon" in `src/data/networkSites.ts` (no link, empty domain; betterchange-consulting.nl is empty and no Dutch site is planned for now). The network repository picks this up at its next catch-up.
